@@ -1,11 +1,11 @@
 # Contributing to Grokagora
 
-We welcome corrections, independent checks of published measurements, documentation improvements and proposals for experiments. Each repository can add instructions specific to its build or dataset.
+We welcome corrections, independent checks of published measurements, documentation improvements and proposals for experiments across science and industry. Robotics is our first field. Each repository can add instructions specific to its build or dataset.
 
 ## Choose a starting point
 
 - **Correct a result.** Link to the exact file and revision. Identify the trial, explain the discrepancy and show how you calculated the expected value. Keep the original observation available for comparison.
-- **Propose an experiment.** [Open a research proposal](https://github.com/grokagora/.github/issues/new?template=research.yml). Cite the primary source, state a prediction and name a baseline. Describe a result that would count against your prediction.
+- **Propose an experiment.** [Open a research proposal](https://github.com/grokagora/.github/issues/new?template=research.yml). Name the field, explain the problem and cite the source or observation that inspired your idea. If you’re borrowing a method from another field, explain what might carry over. Describe how someone else could check your prediction and what would count against it.
 - **Report a defect.** Include a small, reproducible example, the environment and the effect on users. Use the [security policy](https://github.com/grokagora/.github/blob/main/SECURITY.md) for sensitive reports.
 - **Improve a page.** Small corrections can go straight to a pull request. Discuss larger changes in an issue before investing substantial work.
 
@@ -19,7 +19,7 @@ We welcome corrections, independent checks of published measurements, documentat
 
 ## Reporting an experiment
 
-Record the task, simulator or hardware version, input data, random seeds, units and scoring rule. Run the baseline and candidate under matched conditions. Include regressions, exceptions and unsuccessful attempts in the results. Explain how you chose test cases and whether any were used to tune the method.
+Describe the question, assumptions and procedure in enough detail for someone else to repeat the test. For a simulation, include the software version, inputs, random seeds, units and scoring rule. When comparing two methods, run them under matched conditions. Include regressions, exceptions and unsuccessful attempts in the results. Explain how you chose test cases and whether any were used to tune the method.
 
 Distinguish observations from interpretations. Label simulated results and state what remains untested. If a paper inspired a local experiment, explain how the design differs from the original study.
 
