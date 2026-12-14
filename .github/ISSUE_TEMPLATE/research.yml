@@ -1,0 +1,30 @@
+name: Propose a research experiment
+description: Turn a paper, dataset or observation into a testable robotics question.
+labels: [research]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: What prompted the experiment?
+      description: Link to a primary source, give a citation or describe an original observation.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: What do you predict?
+      description: Name the task, the change to test and the outcome you expect.
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: How could we test it?
+      description: Suggest a baseline, a metric and a result that would count against the prediction.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Resources and limitations
+      description: Mention any data access, licensing, compute or safety constraints that may affect the experiment.

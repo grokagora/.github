@@ -1,0 +1,28 @@
+name: Community checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify published materials
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/check.py
+      - name: Parse issue forms and templates
+        run: ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml", ".github/dependabot.yml"].each { |file| YAML.safe_load(File.read(file)) }'

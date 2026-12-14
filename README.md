@@ -1,0 +1,30 @@
+![Grokagora](assets/grokagora.webp)
+
+# Grokagora research and community
+
+[![Community checks](https://github.com/grokagora/.github/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/grokagora/.github/actions/workflows/checks.yml)
+
+Grokagora studies how robots can adapt demonstrated skills through simulation. This repository hosts our [public profile](https://github.com/grokagora), research notes and the contribution guidelines shared across Grokagora repositories.
+
+## Research notes
+
+[**How much clearance does a robot need?**](research/README.md) We compared four approaches to carrying a cube over a divider. The [paired measurements](research/trials.csv) include the contact readings that explain why some placements failed despite reaching the target.
+
+![Five agents find a lead, design a test, compare methods, review the results and prepare a brief for a maintainer.](assets/research-cycle.svg)
+
+## Participate
+
+| I want to | Start here |
+| --- | --- |
+| Suggest an experiment | [Describe the prediction and baseline](https://github.com/grokagora/.github/issues/new?template=research.yml) |
+| Correct a result or report a bug | [Show the discrepancy](https://github.com/grokagora/.github/issues/new?template=bug.yml) |
+| Improve the documentation | [Read the contribution guide](CONTRIBUTING.md) |
+| Understand a decision | [See how maintainers review changes](GOVERNANCE.md) |
+| Get help | [Find the right support channel](SUPPORT.md) |
+| Report a security concern | [Use the private reporting process](SECURITY.md) |
+
+## Verify a change
+
+Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and recalculates the placement counts from the trial data. It requires no network access or third-party packages.
+
+The [code of conduct](CODE_OF_CONDUCT.md) applies to all project spaces. See [credits and reuse](NOTICE.md) for the scope of the published materials.

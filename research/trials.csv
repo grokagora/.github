@@ -1,0 +1,17 @@
+comparison,trial,seed,layout,wall_cm,reading_cm,reference_reading_cm,baseline_carry_cm,baseline_lift_peak_cm,baseline_path_cm,baseline_final_error_cm,baseline_contact_sample,baseline_clean,candidate_carry_cm,candidate_lift_peak_cm,candidate_path_cm,candidate_final_error_cm,candidate_contact_sample,candidate_clean
+Reference calibration,1,8920,straight,10.3,8.8,18.0,12.25,12.227,83.06,0.438,1,0,13.75,13.727,86.05,0.524,0,1
+Reference calibration,2,8124,diagonal,13.5,15.0,21.0,18.5,18.478,126.44,0.926,0,1,17.0,16.981,123.45,0.902,0,1
+Reference calibration,3,8138,straight,16.1,17.6,21.0,21.0,20.979,109.22,0.759,0,1,19.5,19.479,106.22,0.724,0,1
+Reference calibration,4,8662,diagonal,21.7,20.2,18.0,23.5,23.43,140.3,0.706,1,0,25.0,24.94,143.38,1.265,0,1
+Relative lift,1,8133,straight,9.9,,,23.978,23.959,116.04,0.844,0,1,14.378,14.355,96.83,0.63,0,1
+Relative lift,2,8226,diagonal,11.7,,,23.978,23.919,144.34,1.222,0,1,16.178,16.159,128.69,0.925,0,1
+Relative lift,3,8444,straight,15.3,,,23.978,23.958,132.65,1.088,0,1,19.778,19.757,124.32,0.974,0,1
+Relative lift,4,8029,diagonal,22.1,,,23.978,23.907,138.4,0.363,1,0,26.578,26.522,143.68,1.305,0,1
+Local clearance,1,8843,straight,8.7,,,11.95,11.925,95.44,0.631,0,1,11.95,11.925,95.44,0.631,0,1
+Local clearance,2,8801,diagonal,12.1,,,15.35,15.33,128.49,0.894,0,1,15.1,15.079,127.99,0.854,0,1
+Local clearance,3,8328,straight,17.3,,,20.55,20.529,116.47,0.888,0,1,20.3,20.281,115.97,0.869,1,0
+Local clearance,4,8850,diagonal,21.7,,,24.95,24.894,145.46,1.237,0,1,24.95,24.894,145.46,1.237,0,1
+Adaptive clearance,1,8323,straight,9.1,,,12.35,12.327,102.4,0.718,0,1,12.35,12.327,102.4,0.718,0,1
+Adaptive clearance,2,8469,diagonal,13.7,,,16.95,16.916,131.52,0.965,0,1,16.7,16.671,131.02,0.924,0,1
+Adaptive clearance,3,8490,straight,17.5,,,20.75,20.729,113.7,0.704,0,1,20.25,20.23,112.7,0.729,0,1
+Adaptive clearance,4,8900,diagonal,21.3,,,24.55,24.512,150.23,1.498,0,1,23.8,23.758,148.75,1.125,1,0

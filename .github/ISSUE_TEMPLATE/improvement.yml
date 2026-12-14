@@ -1,0 +1,23 @@
+name: Suggest an improvement
+description: Propose a change to a workflow, a feature or documentation.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe who encounters the problem and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful change look like?
+      description: Give a concrete example that someone could use to check the result.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Share a workaround you tried or a tradeoff worth considering.

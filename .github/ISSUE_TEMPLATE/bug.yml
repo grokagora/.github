@@ -1,0 +1,35 @@
+name: Report a bug
+description: Share a reproducible problem with code, data or documentation.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove credentials, private data and identifying details from examples and logs.
+        [Report security vulnerabilities privately](https://github.com/grokagora/.github/security/advisories/new) or email security@grokagora.com.
+  - type: input
+    id: context
+    attributes:
+      label: Where did the problem occur?
+      description: Include the page URL, file path, version or commit that identifies the affected work.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Give the shortest sequence of steps, including any relevant inputs or settings.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the exact error message or a small example of the discrepancy.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: If relevant, list the operating system, browser, runtime or simulator version.
