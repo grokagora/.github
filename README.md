@@ -4,9 +4,11 @@
 
 [![Community checks](https://github.com/grokagora/.github/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/grokagora/.github/actions/workflows/checks.yml)
 
-Grokagora studies how robots can adapt demonstrated skills through simulation. This repository hosts our [public profile](https://github.com/grokagora), research notes and the contribution guidelines shared across Grokagora repositories.
+Grokagora is an independent research lab exploring what AI can discover beyond human intuition. Our [research thesis](research/thesis.md) asks how researchers across science and industry can find and test ideas they might otherwise miss.
 
-## Research notes
+This repository hosts our [public profile](https://github.com/grokagora), research notes and the contribution guidelines shared across Grokagora repositories.
+
+## Our first field is robotics
 
 [**How much clearance does a robot need?**](research/README.md) We compared four approaches to carrying a cube over a divider. The [paired measurements](research/trials.csv) include the contact readings that explain why some placements failed despite reaching the target.
 
@@ -17,9 +19,11 @@ Grokagora studies how robots can adapt demonstrated skills through simulation. T
 
 ## Participate
 
+We welcome questions from any field. Describe the problem, a possible way to solve it and how someone else could check the result.
+
 | I want to | Start here |
 | --- | --- |
-| Suggest an experiment | [Describe the prediction and baseline](https://github.com/grokagora/.github/issues/new?template=research.yml) |
+| Suggest an experiment | [Describe your question and how to test it](https://github.com/grokagora/.github/issues/new?template=research.yml) |
 | Correct a result or report a bug | [Show the discrepancy](https://github.com/grokagora/.github/issues/new?template=bug.yml) |
 | Improve the documentation | [Read the contribution guide](CONTRIBUTING.md) |
 | Understand a decision | [See how maintainers review changes](GOVERNANCE.md) |

@@ -1,16 +1,20 @@
 ![Grokagora](https://raw.githubusercontent.com/grokagora/.github/main/assets/grokagora.webp)
 
-## How does a robot adapt a skill when the scene changes?
+## What can AI discover that we’d never think to look for?
 
-Grokagora is an independent robotics research lab. We study what a robot can reuse from a demonstration when the next task looks slightly different.
+Grokagora is an independent research lab. We can often check a solution we’d never come up with ourselves. We’re exploring whether AI can find those solutions by connecting ideas across science and industry.
 
-Our first experiment starts with a cube and a divider. A gripper learns to lift the cube over the divider. We then change the height and ask whether the gripper should repeat the original lift or preserve the clearance it learned.
+[Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 
-The cube reached the target in **32 of 32 runs**. We detected divider contact in **5 runs**. Measuring only the final position would have hidden every one of those contacts.
+## Robotics is our first field
+
+A gripper learns to lift a cube over a divider. When the divider changes height, should the gripper repeat the lift or preserve the clearance it learned?
+
+Across four comparisons in simulation, the cube reached its target in **32 of 32 runs**. We detected divider contact in **5 runs**. Measuring only the final position would have hidden every one of those contacts.
 
 [Read the experiment](https://github.com/grokagora/.github/tree/main/research) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
 
-## From a research lead to a test
+## How we test a lead
 
 Five agents share the work. The scout can search X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
 
@@ -21,8 +25,8 @@ Five agents share the work. The scout can search X with Grok. The researcher che
 
 Each brief names the baseline, the conditions and the limits of the evidence. These early results cover a simulated gripper and one object. We have yet to test the methods on physical hardware.
 
-## Work with the lab
+## Bring a question from your field
 
-A useful proposal gives us a prediction we can test. What should the robot do differently, what should we compare it with, and what observation would change your mind?
+Could a rule for sharing work among computer processors help a factory deliver more orders on time? That’s one question we’d like to test. We welcome proposals from across science and industry. Tell us what you expect to happen and what evidence would change your mind.
 
 [Propose an experiment](https://github.com/grokagora/.github/issues/new?template=research.yml) · [Contribute](https://github.com/grokagora/.github/blob/main/CONTRIBUTING.md) · [Report a vulnerability privately](https://github.com/grokagora/.github/security/advisories/new)
