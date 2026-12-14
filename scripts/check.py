@@ -17,7 +17,10 @@ def check_links():
     for page in ROOT.rglob("*.md"):
         if ".git" in page.parts:
             continue
-        for link in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+        content = page.read_text(encoding="utf-8")
+        links = re.findall(r"\]\(([^)\s]+)\)", content)
+        links.extend(re.findall(r'<(?:source|img)\b[^>]*\bsrc(?:set)?="([^"]+)"', content))
+        for link in links:
             base = page.parent
             for prefix in (RAW, REPO + "/blob/main/", REPO + "/tree/main/"):
                 if link.startswith(prefix):
@@ -84,6 +87,17 @@ def check_trials():
     table = re.findall(r"^\| .+? \| \d+/\d+ \| \d+/\d+ \|$", report, re.M)
     if not expected or table != expected:
         raise ValueError("Placement table differs from the trial data\n" + "\n".join(expected))
+
+    calibration = pairs["Reference calibration"]
+    for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
+        diagram = ET.parse(ROOT / "assets" / layout)
+        for group, label, scores in zip(("raw-trials", "calibrated-trials"),
+                                        ("baseline", "candidate"), zip(*calibration)):
+            marks = diagram.findall(f".//*[@id='{group}']/{{*}}use")
+            total = diagram.findtext(f".//*[@id='{label}']")
+            expected_marks = ["#clean" if clean else "#contact" for clean in scores]
+            if [m.get("href") for m in marks] != expected_marks or total != f"{sum(scores)}/{len(scores)}":
+                raise ValueError(f"{layout} differs from the {label} calibration trials")
 
     runs = 2 * len(seeds)
     profile = (ROOT / "profile/README.md").read_text(encoding="utf-8")

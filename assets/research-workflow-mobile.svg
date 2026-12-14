@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="938" viewBox="0 0 552 938" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Grokagora research workflow — reference calibration</title>
+  <desc id="description">A scout and researcher define a test. In four matched MuJoCo scenes, the raw sensor reading led to divider contact on trials one and four. All four calibrated placements were clean. A reviewer checks the evidence before the marketer drafts a brief for a human publication decision.</desc>
+
+  <rect width="552" height="938" fill="#f7faf9"/>
+  <g fill="#fff" stroke="#9eb4b1" stroke-width="1.6">
+    <rect x="20" y="20" width="230" height="114" rx="5"/>
+    <rect x="302" y="20" width="230" height="114" rx="5"/>
+    <rect x="20" y="676" width="230" height="114" rx="5"/>
+    <rect x="302" y="676" width="230" height="114" rx="5"/>
+  </g>
+  <path d="M250 77h42M417 134v42M135 625v41M250 733h42M417 790v42" stroke="#396966" stroke-width="2.6"/>
+  <path d="M288 70v14l12-7zM410 172h14l-7 12zM128 662h14l-7 12zM288 726v14l12-7zM410 828h14l-7 12z" fill="#396966"/>
+  <g fill="#102f30" font-size="28" font-weight="bold">
+    <text x="38" y="67">Scout</text>
+    <text x="320" y="67">Researcher</text>
+    <text x="38" y="723">Reviewer</text>
+    <text x="320" y="723">Marketer</text>
+  </g>
+  <g fill="#3c5455" font-size="23">
+    <text x="38" y="103">Find leads on X</text>
+    <text x="320" y="103">Define the test</text>
+    <text x="38" y="759">Verify the trials</text>
+    <text x="320" y="759">Draft the brief</text>
+  </g>
+  <rect x="20" y="842" width="512" height="76" rx="5" fill="#103f3d"/>
+  <text x="276" y="889" font-size="25" fill="#fff" text-anchor="middle"><tspan font-weight="bold">Human review</tspan> · Publish or revise</text>
+
+  <g transform="translate(20 186) scale(1.084746) translate(-364 -96)">
+    <rect x="364" y="96" width="472" height="404" rx="5" fill="#fff" stroke="#437974" stroke-width="2"/>
+    <path d="M365 102q0-5 5-5h460q5 0 5 5v94H365z" fill="#e1efec"/>
+    <text x="392" y="139" fill="#103f3d" font-size="28" font-weight="bold">Tester</text>
+    <text x="808" y="137" text-anchor="end" fill="#235c57" font-size="23">MuJoCo</text>
+    <text x="392" y="173" font-size="23" fill="#294e4c">Reference calibration · 4 scenes</text>
+
+    <path d="M392 252h416M392 325h416M392 399h416" stroke="#ccdad8" stroke-width="1.6"/>
+    <g font-size="20" fill="#4a6263" text-anchor="middle">
+      <text x="392" y="235" text-anchor="start">Sensor input</text>
+      <text x="559" y="235">1</text>
+      <text x="603" y="235">2</text>
+      <text x="647" y="235">3</text>
+      <text x="691" y="235">4</text>
+      <text x="808" y="235" text-anchor="end">Clean</text>
+    </g>
+    <g font-size="23" fill="#153635">
+      <text x="392" y="297">Raw</text>
+      <text x="392" y="370">Calibrated</text>
+      <g font-size="26" text-anchor="end" font-weight="bold">
+        <text x="808" y="298" id="baseline">2/4</text>
+        <text x="808" y="371" id="candidate">4/4</text>
+      </g>
+    </g>
+    <defs>
+      <rect id="clean" x="-12" y="-12" width="24" height="24" fill="#127367"/>
+      <path id="contact" d="M-11-11h22v22h-22zM-11 11l22-22" fill="#fff" stroke="#a04622" stroke-width="2.6"/>
+    </defs>
+    <g id="raw-trials" transform="translate(0 289)">
+      <use href="#contact" x="559"/>
+      <use href="#clean" x="603"/>
+      <use href="#clean" x="647"/>
+      <use href="#contact" x="691"/>
+    </g>
+    <g id="calibrated-trials" transform="translate(0 362)">
+      <use href="#clean" x="559"/>
+      <use href="#clean" x="603"/>
+      <use href="#clean" x="647"/>
+      <use href="#clean" x="691"/>
+    </g>
+    <use href="#clean" transform="translate(402 449) scale(.84)"/>
+    <use href="#contact" transform="translate(596 449) scale(.84)"/>
+    <g font-size="21" fill="#304e4d">
+      <text x="423" y="457">Clean trial</text>
+      <text x="618" y="457">Divider contact</text>
+    </g>
+  </g>
+</svg>
