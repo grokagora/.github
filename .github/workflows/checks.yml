@@ -24,5 +24,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I scripts/check.py
-      - name: Parse issue forms and templates
-        run: ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml", ".github/dependabot.yml"].each { |file| YAML.safe_load(File.read(file)) }'
+      - name: Check issue forms, dependency settings and citation metadata
+        run: ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml", ".github/dependabot.yml", "CITATION.cff"].each { |file| YAML.safe_load(File.read(file)) }'

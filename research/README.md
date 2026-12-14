@@ -42,3 +42,9 @@ Each row in [trials.csv](trials.csv) records a pair in trial order. The seed det
 The `baseline_` and `candidate_` prefixes distinguish the two runs. Contact sampling at 25 Hz can miss brief collisions. A shorter gripper path alone says little about energy use or execution time.
 
 These initial measurements cover one simulated object and a scripted gripper. With four scenes per comparison, the results describe these placements only. Performance on physical robots remains untested.
+
+## Cite or question a result
+
+Use [the citation file](../CITATION.cff) for the dataset description. On GitHub, press `y` while viewing the trial file to get a link to that exact revision. Include the comparison name and trial number so readers can find the pair you used.
+
+[Ask about a measurement](https://github.com/grokagora/.github/issues/new?template=question.md) or [report a discrepancy](https://github.com/grokagora/.github/issues/new?template=bug.yml).

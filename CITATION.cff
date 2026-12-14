@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+title: "How much clearance does a robot need? Paired cube placements in MuJoCo"
+message: "If you refer to these measurements, please cite this dataset and include the revision you used."
+authors:
+  - name: Grokagora
+date-released: "2026-12-14"
+url: "https://github.com/grokagora/.github/tree/main/research"
+repository-artifact: "https://github.com/grokagora/.github/blob/main/research/trials.csv"
+keywords:
+  - robot learning
+  - manipulation
+  - motion planning
+  - simulation
