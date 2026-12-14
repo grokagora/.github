@@ -14,7 +14,10 @@ The cube reached the target in **32 of 32 runs**. We detected divider contact in
 
 Five agents share the work. The scout can search X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
 
-![The scout finds a lead, the researcher checks the source, the tester runs paired simulations, the reviewer checks gains and regressions, and the marketer drafts a brief for human review.](https://raw.githubusercontent.com/grokagora/.github/main/assets/research-cycle.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.svg">
+  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
+</picture>
 
 Each brief names the baseline, the conditions and the limits of the evidence. These early results cover a simulated gripper and one object. We have yet to test the methods on physical hardware.
 

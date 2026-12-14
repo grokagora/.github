@@ -10,7 +10,10 @@ Grokagora studies how robots can adapt demonstrated skills through simulation. T
 
 [**How much clearance does a robot need?**](research/README.md) We compared four approaches to carrying a cube over a divider. The [paired measurements](research/trials.csv) include the contact readings that explain why some placements failed despite reaching the target.
 
-![Five agents find a lead, design a test, compare methods, review the results and prepare a brief for a maintainer.](assets/research-cycle.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.svg">
+  <img src="assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
+</picture>
 
 ## Participate
 
