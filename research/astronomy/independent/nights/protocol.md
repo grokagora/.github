@@ -1,0 +1,17 @@
+# C024 on the remaining DECam nights
+
+**15 December 2026.** Lock this protocol and [the forecasts](predictions.csv) before retrieving any of the test pixels or catalog sources. Retain all 27 exposures on the 17 UTC dates marked inside the detector in the [prior screen](../c024/coverage.csv) after removing the two November 2020 dates. Some nights overlap the date range of the original orbit. Report the 2018 and later samples separately. This is a fixed test on archival data, with no claim that others have never used the frames.
+
+## Predictions
+
+Use the [16 inputs](../crosscheck/run.py) already measured. These are the nine published positions at their original weights, the 2015 pair and July 2016 position, two CFHT nightly means and two November 2020 positions at 0.20″ per coordinate. Use T14 for CFHT. Predict from W84 at each mid-exposure time with the planetary model. Do not refit after opening test images. The [astrometry](registration/METHOD.md) and [motion check](motion/plan.md) are secondary. Neither may rescue a failed primary trial.
+
+## Nightly screen
+
+1. Verify the exposure, detector, band and time. Smooth each calibrated image using a circular Gaussian with the reported FWHM divided by 2.355. Subtract the median and divide by 1.4826 times the median absolute deviation on valid pixels in a 240″ square around the prediction, clipped at the detector boundary. Require at least 95% valid kernel weight. Reject missing or unusable images and report the reason. A primary night needs all its listed frames.
+2. Combine frames along the predicted motion. Search a single common sky offset per night on a 0.1″ grid, within an ellipse along the first frame's predicted principal axes. Use semi-axes of three times the respective formal uncertainty plus 0.6″ for astrometry and sampling. At each offset, sum the bilinearly interpolated scores and divide by the square root of the frame count. Require joint coverage of at least 90% of the grid. Pick the maximum before applying any veto.
+3. Require a combined score of at least 6. On multi-frame nights also require at least two frames and at least half the total, rounded up, to score at least 3 there. A passing single exposure can support a position only.
+4. Check for a persistent source in the PS1 DR2 r, i and z skycell stacks around the same position in each exposure. Use the same filter as the [prior PS1 screen](../ps1/measure.py). Flag a possible fixed source if any reference band has a peak of at least 5 within 1″ of any of the selected positions. Require valid reference coverage in at least two bands at every position. An unavailable check is inconclusive.
+5. Apply the same rules to a grid of 224 control tracks per night, adding all east and north combinations of −56″ through +56″ at 8″ intervals except (0,0). Discard controls with insufficient coverage. Record how many pass and how many pass at least as strongly as the target. For a supported night require at least 60 usable controls and no more than 5% of usable controls passing at least as strongly. Scores and control fractions are local comparisons, not calibrated false-alarm probabilities.
+
+For evidence of repeated recovery require at least four supported nights in two or more calendar years, including at least two dates after November 2020. Report all dates, all vetoes, and geometry and sensitivity limitations even if this rule fails. Check post-2020 motion and residuals separately and disclose contamination. No automatic identification or submission follows from a pass.
