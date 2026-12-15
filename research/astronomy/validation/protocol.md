@@ -1,0 +1,13 @@
+# C023 test on six unused DECam exposures
+
+Keep the same Sun-plus-planets fit through the 14 archive positions and the two October 2017 measurements, each of the latter weighted at 0.15″ per axis. Continue to withhold July 2016 and G37. Use all six 2018 rows with blank detection fields in the release's DECam coverage list. This choice uses published coverage and prior non-recovery information. We have yet to check detections or detector footprints in these six exposures.
+
+Before opening measurements, compute topocentric predictions at each mid-exposure time. Record the closest NSC DR2 measurement and accept a positional match within 1.0″ with zero flags. Record all hits, including repeated stationary objects. Compare the same criterion at 100 sky positions on a 10 by 10 grid with coordinates ±5, ±15, ±25, ±35 and ±45 arcseconds in both directions. Check whether each prediction actually landed on an active detector. An uncovered position supplies no evidence about the trajectory. Positions less than one night apart do not establish another night of motion.
+
+## Coverage and displacement checks
+
+All six candidates missed the mapped DR10 CCDs on first inspection. The NSC service returned a database capacity error. We will test the same footprint service on the two exposures with known detections from the same September nights. The geometry test and archive availability come before interpreting an empty catalog search.
+
+Separately, compare the observed October 2017 pair to artificial pairs with its measured displacement but different sky positions. We know the July and December residuals already. This is a retrospective sensitivity check. Fit the original 14 alone. Center the artificial October midpoints on its prediction, using the two principal axes of the mean October position covariance. Use a fixed square grid from −3 to +3 formal standard deviations, in 0.1 steps along both axes. Preserve the observed differenced motion by shifting both observations equally in the tangent plane.
+
+Measure agreement at all six withheld coordinates using squared Mahalanobis distance with full linearized prediction covariance and independent measurement noise. Start with the original error model, treating July as 0.088″ per axis and G37 as 0.30″ per axis. Also test 0.15″ and 0.60″ for G37, and 0.10″ shared per night across all stations' measurements on each UTC night in addition to the nominal noise. Report the count of grid points matching or improving on the actual pair, agreement with a full refit, and sensitivity to noise. The grid density and spacing are arbitrary. A rank in this grid is not a probability.

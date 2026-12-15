@@ -22,6 +22,12 @@ This result concerns the association of existing measurements with an existing c
 
 The original 14 positions' root mean square error rose from 0.262″ to 0.269″. Omitting each of them in turn gave July errors of 0.108″ to 0.808″. The source team's refit excluded a potential fixed-source blend on 11 November 2018 at MJD 58433.23215. Dropping that same row gives 0.138″ in July and 0.011″ and 0.038″ in December.
 
+## Six additional frames
+
+The [detector check](validation/README.md) places the predicted position outside the mapped detectors in all six unused 2018 exposures. They provide no new night of evidence. A separate displacement test shows that even a small shift to the October pair can improve the fit. The agreement is encouraging but does not uniquely identify the source.
+
+We also [checked C024 and C224](followup/README.md). C024 has a possible earlier pair that warrants independent measurement. The proposed C224 match repeats at a fixed location.
+
 ## Where the evidence stops
 
 We selected the July detection using the original predicted path. OpenRSI already flagged the December pair, called LA2749, and reported that shifted paths could also fit it. Both points were still listed as isolated when we queried the [Minor Planet Center](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/wamo/) on 15 December 2026. A tracklet is a short series of observations. Its isolated status does not establish that the object is unknown. The prediction checks are retrospective. We cannot assign a reliable false-match probability.

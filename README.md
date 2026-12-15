@@ -19,7 +19,7 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Research beyond robotics
 
-We [tested five more fields](research/fields.md). Our [astronomy study](research/astronomy/lead.md) asks whether three earlier measurements belong to a candidate object beyond Neptune. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
+We [tested five more fields](research/fields.md). Our [first astronomy study](research/astronomy/lead.md) and [follow-up](research/astronomy/followup/README.md) test possible earlier sightings of two candidates beyond Neptune. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
 
 ## Participate
 
@@ -36,6 +36,6 @@ We welcome questions from any field. Describe the problem, a possible way to sol
 
 ## Verify a change
 
-Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and replays the robotics and research tables from saved data. It requires no network access or third-party packages.
+Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and replays the robotics and research tables from saved data. It requires no network access or third-party packages. The [orbit checks](research/astronomy/validation/README.md), [C024 fits](research/astronomy/followup/README.md) and [Apollo waveform analysis](research/lunar/waveforms/README.md) have separate reproduction instructions.
 
 The [code of conduct](CODE_OF_CONDUCT.md) applies to all project spaces. See [credits and reuse](NOTICE.md) for the scope of the published materials.
