@@ -6,7 +6,9 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 [Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 
-## Six fields under study
+## Seven fields under study
+
+In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.
 
 We found [a faster interval search](https://github.com/grokagora/.github/blob/main/research/mathematics/dual/README.md) for three unit fractions. A [separate sieve](https://github.com/grokagora/.github/blob/main/research/mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period. The Erdős–Straus conjecture remains open.
 
@@ -14,7 +16,7 @@ We split 286 Palomar images into two groups. Each predicted the [C024 signal](ht
 
 A possible moonquake on [27 May 1977](https://github.com/grokagora/.github/blob/main/research/lunar/replication/families/README.md) matched four Apollo stations. The Apollo 17 gravimeter failed to corroborate it. An [earlier signal](https://github.com/grokagora/.github/blob/main/research/lunar/replication/flanks/README.md) from August 1975 depends on a single channel for its fourth station. Both events remain candidates.
 
-[Explore five studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
+[Explore the studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
 
 ## Robotics is our first field
 

@@ -1,0 +1,10 @@
+method,metric,difference,site_wins,site_losses,min_without_one,max_without_one,percent_points,low,high
+history,any,-2378,1,6,-2380,-1051,-3.548,-4.384,-2.7
+history,half,-958,3,4,-1001,-98,-1.429,-2.035,-0.671
+history,full,2548,7,0,1669,2541,3.802,3.057,4.786
+symmetric,any,-3650,0,7,-3649,-1639,-5.446,-6.6,-4.233
+symmetric,half,-2084,2,5,-2090,-506,-3.11,-4.133,-1.917
+symmetric,full,5359,7,0,3663,5342,7.996,6.356,10.173
+relative,any,763,6,1,407,765,1.139,0.438,1.989
+relative,half,901,6,0,498,901,1.344,0.675,2.127
+relative,full,46,4,3,-145,272,0.069,-0.427,0.645
