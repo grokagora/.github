@@ -1,5 +1,7 @@
 # C024 passed on seven of 17 nights, only one after 2020
 
+A [further comparison using older DECam images](deblend/README.md) weakened the October signal. The July velocity fit fell short against shifted fields. No new positions entered the orbit.
+
 **15 December 2026 · The test for repeated recovery fell short.** Six of seven nights in 2018 supported the predicted positions. Only 30 September 2025 passed among the ten later nights. The [rule set before inspecting the images](protocol.md) required at least four nights in two or more years, including at least two nights after November 2020.
 
 The 2018 observations fall inside the time span of the original [OpenRSI Astronomy measurements](../../followup/c024.csv). They help check the proposed track. They cannot extend it into 2025. The September match comes from one exposure and gives no measurement of motion. **We would keep the 2025 position provisional and leave it out of an orbit update.**

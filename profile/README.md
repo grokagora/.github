@@ -8,6 +8,10 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Six fields under study
 
+A [candidate moonquake on 9 August 1975](https://github.com/grokagora/.github/blob/main/research/lunar/replication/README.md) passed two tests across four Apollo stations. It matches the known A7 source and has no entry within 30 minutes in the expanded catalog. A separate noise warning affects one station.
+
+In number theory we found [an infinite family of counterexamples to a printed condition](https://github.com/grokagora/.github/blob/main/research/mathematics/divisors/README.md) and [compared two sieve extensions](https://github.com/grokagora/.github/blob/main/research/mathematics/advance/README.md). The Erdős–Straus conjecture remains open.
+
 We tested the proposed paths of two candidates beyond Neptune. [C024 passed on four additional nights](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/README.md) at two telescopes. In [17 more nights](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/nights/README.md) six dates passed in 2018 and just one after 2020. We needed two later nights. [The Zwicky Transient Facility at Palomar](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/late/README.md) shows signals in 2024 and 2026, but the required 2024–2025 repeat failed. C023 passed a motion test in 2023 but missed the October 2025 threshold. Both associations need independent verification.
 
 [Explore five studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.

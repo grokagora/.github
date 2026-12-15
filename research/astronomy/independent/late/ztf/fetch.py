@@ -60,11 +60,10 @@ def fetch(connection, row, compressed=False):
         tmp.unlink(missing_ok=True)
 
 
-def main():
+def fetch_all(queue):
     import certifi
 
     CACHE.mkdir(exist_ok=True)
-    queue = rows()
     context = ssl.create_default_context(cafile=certifi.where())
     for attempt, timeout in enumerate((10, 15, 20)):
         connection = http.client.HTTPSConnection("irsa.ipac.caltech.edu", timeout=timeout, context=context)
@@ -88,4 +87,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    fetch_all(rows())

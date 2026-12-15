@@ -112,6 +112,7 @@ def check_orbit_tests():
     base = ROOT / "research/astronomy/independent"
     subprocess.run([sys.executable, "-I", base / "nights/check.py"], check=True)
     subprocess.run([sys.executable, "-I", base / "late/check.py"], check=True)
+    subprocess.run([sys.executable, "-I", base / "nights/deblend/check.py"], check=True)
 
     def records(path):
         with (base / path).open(newline="", encoding="utf-8") as stream:
@@ -145,10 +146,14 @@ def check_orbit_tests():
 
 
 def check_studies():
-    for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics"):
+    for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics",
+                  "mathematics/divisors", "mathematics/advance"):
         print(f"Checking {study}", flush=True)
         script = ROOT / "research" / study / "run.py"
         subprocess.run([sys.executable, "-I", script, "--check"], check=True)
+
+    for study in ("lunar/replication", "lunar/replication/specificity"):
+        subprocess.run([sys.executable, "-I", ROOT / "research" / study / "check.py"], check=True)
 
 
 if __name__ == "__main__":
