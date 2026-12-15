@@ -108,6 +108,40 @@ def check_trials():
     print(f"Checked {runs} runs, {hits} on target, {contacts} with contact")
 
 
+def check_orbit_tests():
+    base = ROOT / "research/astronomy/independent"
+
+    def records(path):
+        with (base / path).open(newline="", encoding="utf-8") as stream:
+            return list(csv.DictReader(stream))
+
+    trials = records("c024/trials.csv")
+    passed = [(r["east"], r["north"]) for r in trials if r["outcome"] == "pass"]
+    if len(trials) != 289 or passed != [("0", "0")]:
+        raise ValueError("C024 control counts changed")
+    target, = [r for r in trials if r["outcome"] == "pass"]
+    if round(float(target["motion_error"]), 3) != 0.056:
+        raise ValueError("C024 displacement changed")
+
+    for path, key, n, expected in (("strips", ("strip",), 21, "1"),
+                                   ("october", ("east", "north"), 121, "0")):
+        grid = records(f"c023/{path}.csv")
+        center, = [r for r in grid if all(r[k] == "0" for k in key)]
+        if len(grid) != n or center["passed"] != expected:
+            raise ValueError(f"C023 {path} test changed")
+
+    for candidate, n in (("C023", 22), ("C024", 14)):
+        tracks = [r for r in records("ps1/tracks.csv") if r["candidate"] == candidate]
+        best = max(tracks, key=lambda row: float(row["score"]))
+        if len(tracks) != 41 or best["cross_arcsec"] != "0" or int(best["nights"]) != n:
+            raise ValueError(f"{candidate} Pan-STARRS ranking changed")
+        nights = [r for r in records("ps1/nights.csv") if r["candidate"] == candidate and int(r["used"])]
+        mean = sum(float(r["central_score"]) for r in nights) / len(nights)
+        if len(nights) != n or abs(mean - float(best["score"])) > 1e-5:
+            raise ValueError(f"{candidate} nightly scores disagree with the reported mean")
+    print("Verified the DECam outcomes and Pan-STARRS rankings")
+
+
 def check_studies():
     for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics"):
         print(f"Checking {study}", flush=True)
@@ -119,4 +153,5 @@ if __name__ == "__main__":
     check_links()
     check_diagrams()
     check_trials()
+    check_orbit_tests()
     check_studies()

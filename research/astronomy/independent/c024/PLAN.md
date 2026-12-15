@@ -1,0 +1,13 @@
+# C024 blind DECam test
+
+Lock this file and [the predictions](primary.csv) before inspecting any new source detections or pixels. The two longest released calibrated science exposures with the nominal position on a CCD on unused UTC dates in our NOIRLab corridor search are 953779 and 954075. They have the same VR band, the same CCD and nearly identical pointing, allowing a direct test of the fixed-source alternative. Neither date appears in the ten rows of the pinned OpenRSI C024 DECam coverage table. That does not prove no one else tried them. No other nights count toward this test.
+
+Use all nine published positions at their quoted weights and the three proposed positions 497114, 497124 and 554309 with 0.20″ uncertainty per coordinate. Use the existing perturbed orbit and W84 midpoint observer model. No further fitting or recentering before scoring.
+
+1. Retrieve the two version 1 science frames on N22, CCDNUM 53. Use 0.08° square cutouts centered on the common midpoint (45.575746°, 12.933980°) or equivalent data from the same CCD. Confirm the exposure, band, CCD and midpoint to within one second. Missing images, nonfinite search data or wrong headers mean unavailable evidence.
+2. Smooth with a Gaussian of width header FWHM / 2.355 pixels. From the smoothed image subtract the median and divide by 1.4826 times its median absolute deviation. These scores are empirical contrasts, not Gaussian significances.
+3. Independently take the largest score at pixel centers within 3.0″ of each prediction. Both scores must reach 5.0. Refine each maximum on the original 13 by 13 pixel stamp by unweighted least squares for a circular Gaussian with that same fixed width, free positive height, constant sky and free center. Reject unstable fits or centroids more than 3 pixels from the maximum or outside the 3.0″ circle. No second choice.
+4. Require the two east and north centroid residual vectors relative to the predicted positions to differ by at most 0.80″ in Euclidean length. Each centroid must have maximum score below 4.0 within 1.0″ of that same sky position on the opposite night.
+5. Apply all cuts unchanged at 288 control tracks. Add every pair of integer multiples of 8″ from −64″ to +64″ in east and north to both predictions, excluding (0, 0). Divide east shifts by cos(dec) in the RA conversion. Report missing controls, survivors and the raw target scores regardless of outcome. Controls describe background confusion, not a discovery probability.
+
+A pass would support the predicted motion on two withheld nights. It would establish neither uniqueness nor a new designation. A failure would not exclude the orbit.

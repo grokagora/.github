@@ -8,6 +8,8 @@ This result concerns the association of existing measurements with an existing c
 
 ![Two calibrated DECam images on a common sky grid, showing a possible earlier detection of C023](pixels/motion.png)
 
+**[Later motion test](independent/c023/README.md)** · The joint test across 31 exposures on 17 September 2023 passed. A separate October 2025 pair failed.
+
 ## Why it merits review
 
 1. **Motion.** On 25 October 2017, two detections 15.43 minutes apart were about 4″ from the predicted positions in almost exactly the same direction. The difference between their observed and predicted motion vectors was 0.034″. None of 74 shifted windows matched within 0.4″. Only 37 control windows had eligible detections in both exposures. We chose the cuts after seeing the target. [Catalog query and controls](c023/README.md)

@@ -19,7 +19,7 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Research beyond robotics
 
-We [tested five more fields](research/fields.md). Our [first astronomy study](research/astronomy/lead.md) and [follow-up](research/astronomy/followup/README.md) test possible earlier sightings of two candidates beyond Neptune. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
+We [tested five more fields](research/fields.md). Our [astronomy follow-up](research/astronomy/independent/README.md) tests two candidates beyond Neptune using previously unused nights at three telescopes. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
 
 ## Participate
 
