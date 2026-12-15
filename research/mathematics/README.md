@@ -1,5 +1,7 @@
 # How many formulas cover the same fractions?
 
+**Eight primes.** We [proved the unique optimum](extension/README.md) among all sets of eight distinct primes above 3 in the polynomial sieve, and showed why an optimum can be computed for any fixed number of primes.
+
 **Follow-up results.** A [divisor test for odd progressions](divisors/README.md) gives counterexamples to a printed coprimality condition. We also [proved the seven-prime optimum](advance/README.md) for a polynomial sieve and tested the two suggested extensions. Adding 29 beats adding 31.
 
 The [Erdős–Straus conjecture](https://arxiv.org/abs/1107.1010) asks whether every integer `n ≥ 2` admits positive integers `x, y, z` with `4/n = 1/x + 1/y + 1/z`. We tested a finite question. Within the family below, what is the smallest set of formulas covering every residue class the full family can reach?

@@ -1,5 +1,7 @@
 # A candidate A7 moonquake on 9 August 1975
 
+**Follow-up.** The three-station August result survives removing the Apollo 12 vertical channel. The [four-station result depends on the Apollo 14 Y channel](flanks/README.md), which has a [mission-report caveat](prior/README.md). The match persists from minutes 20 to 29 but misses an additional leading-minute test. Across [36 earlier dates](transfer/README.md) and [36 dates near known events and their controls](transfer/neighbors/README.md), none of 212 further unlisted times passed the primary two-window rule.
+
 **Four Apollo stations recorded a waveform consistent with another event from the known A7 deep moonquake cluster.** The best alignment starts at **14:49:15.5 UTC** on day 221. This timestamp places the reference on the record. The physical origin time is unknown. We found no entry within 30 minutes in the [13,057-event expanded Apollo catalog](https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm).
 
 The strongest test used 25 previously unexamined days. We searched Apollo 15 and 16, fixed the [75 unlisted times](earlier/picks.csv) and then measured Apollo 12 and 14. We also tested a later part of the signal, the coda, with no adjustment to time or polarity. **Only the 9 August candidate passed both the two-window and four-station rules.** A known A7 event on day 249 also passed both in a separate check of cataloged times. [All scores](earlier/results.csv) include the misses.

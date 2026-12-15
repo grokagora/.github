@@ -1,5 +1,7 @@
 # Signals along C024’s predicted path in 2024 and 2026
 
+**Update.** A [paired comparison](ztf/exchange/README.md) using 44 of the existing Palomar images gave a displacement close to the forecast. The strongest comparison came from jointly fitting all years. The 2025 holdout still fell short.
+
 **15 December 2026 · The required 2024–2025 repeat failed.** We tested 192 images from the Zwicky Transient Facility at Palomar for [OpenRSI Astronomy’s C024](https://ale-astronomy.org/blog/old-light-new-worlds/), a candidate beyond Neptune. In 2024 and 2026 the predicted path scored higher than all 120 nearby comparison paths. The 2025 score was below our threshold. We designated 2026 as a separate check in advance, so it cannot replace 2025.
 
 ![The 2024 and 2026 combined images show a central peak stronger than all nearby paths. Seven controls equal or exceed the 2025 peak.](ztf/stacks.png)

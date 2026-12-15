@@ -1,5 +1,7 @@
 # Choosing the seven primes in the Erdős–Straus sieve
 
+The [eight-prime extension](../extension/README.md) now compares every eight-prime choice and proves the unique optimum for that size. The original seven-prime calculation follows.
+
 **The first seven primes after 3 uniquely maximize the mean gap in this sieve. Extending them by 29 beats extending them by 31.** These address two predictions in [§4.1 of the 2014 preprint](https://arxiv.org/pdf/1406.6307#page=11) for prime factors. The paper predicted the first result and the opposite ordering for the two extensions. The calculation below proves a statement about one class of polynomial identities. The Erdős–Straus conjecture remains open.
 
 | Primes added to 5, 7, 11, 13, 17, 19 | Period | Unresolved classes | Mean gap |
