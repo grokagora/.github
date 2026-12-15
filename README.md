@@ -17,6 +17,10 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
   <img src="assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
 </picture>
 
+## Research beyond robotics
+
+We [tested five more fields](research/fields.md). Our [astronomy study](research/astronomy/lead.md) asks whether three earlier measurements belong to a candidate object beyond Neptune. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
+
 ## Participate
 
 We welcome questions from any field. Describe the problem, a possible way to solve it and how someone else could check the result.
@@ -32,6 +36,6 @@ We welcome questions from any field. Describe the problem, a possible way to sol
 
 ## Verify a change
 
-Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and recalculates the placement counts from the trial data. It requires no network access or third-party packages.
+Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and replays the robotics and research tables from saved data. It requires no network access or third-party packages.
 
 The [code of conduct](CODE_OF_CONDUCT.md) applies to all project spaces. See [credits and reuse](NOTICE.md) for the scope of the published materials.
