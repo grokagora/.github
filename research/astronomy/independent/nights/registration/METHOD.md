@@ -1,0 +1,8 @@
+# Secondary C024 astrometry
+
+Use all 27 remaining on-detector exposures after removing the 2020 pair. The forecasts and the primary decision belong to the parent experiment. This check compares astrometry and cannot promote a frame into an independent discovery.
+
+1. Retrieve Gaia DR3 comparison stars within 0.125° of each night’s first prediction. Propagate both proper-motion components from J2016.0 to the individual exposure midpoints, including the declination factor in right ascension. Do not use sources from the central 8″ for registration. Use a wider buffer to keep registration stamps clear of that region.
+2. Fit unsaturated stellar profiles and compare their image coordinates with the propagated Gaia positions. Fit a clipped affine correction in the local sky plane. Require eight or more stars after rejection. Use leave-one-out stellar residuals to assess calibration and record the per-axis scatter. Reject a calibration with a median leave-one-out radial error above 0.35″.
+3. At each usable prediction search the corrected 1″ disk for the highest Gaussian-smoothed pixel. Measure a circular Gaussian PSF on the original pixels using the median width from the retained stars. Leave the centroid free to move outside the disk and flag such fits. Report the fit noise, empirical calibration scatter, corrected offset, original header offset and offset against the earlier twelve-position prediction.
+4. Flag a weak peak below five local robust noise units, unstable fits, poor PSF agreement and possible contamination. Report all attempts. No result from this calculation overrides the primary image and control test. Formal uncertainties exclude selection bias, correlations, trailing and residual systematic errors.
