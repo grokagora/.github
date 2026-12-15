@@ -2,7 +2,7 @@
 
 **Pilot results and follow-up · 15 December 2026**
 
-Our strongest lead is [C024](astronomy/independent/README.md), a candidate beyond Neptune reported by OpenRSI Astronomy. Two DECam measurements a day apart show motion within 0.056″ of the forecast. Two CFHT nights also passed. In a [further 17-night test](astronomy/independent/nights/README.md), six nights passed in 2018 and only one after 2020. We needed two later nights to establish repeated recovery. Both C024 and C023 still need independent identification.
+Our strongest lead is [C024](astronomy/independent/README.md), a candidate beyond Neptune reported by OpenRSI Astronomy. Two DECam measurements a day apart show motion within 0.056″ of the forecast. Two CFHT nights also passed. In a [further 17-night test](astronomy/independent/nights/README.md), six nights passed in 2018 and only one after 2020. We needed two later nights to establish repeated recovery. A separate [Palomar test](astronomy/independent/late/README.md) found signals in 2024 and 2026. The required 2024–2025 repeat failed. Both C024 and C023 still need independent identification.
 
 ![C024 field in November 2020](astronomy/independent/c024/motion.png)
 

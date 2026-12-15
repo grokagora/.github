@@ -22,9 +22,9 @@ def request(endpoint, *args, data=None):
                                     *args, f'{BASE}/{endpoint}'], input=data)
 
 
-def lookup():
+def lookup(folder=HERE):
     first = {}
-    with (HERE / 'predictions.csv').open() as stream:
+    with (folder / 'predictions.csv').open() as stream:
         for row in csv.DictReader(stream):
             first.setdefault(row['utc_mid'][:10], (row['ra_deg'], row['dec_deg']))
     centers = {point: date for date, point in first.items()}
@@ -42,21 +42,21 @@ def lookup():
     return sorted(rows, key=lambda r: (r['date'], r['band']))
 
 
-def cutout(row, fetch):
-    path = CACHE / f"{row['date']}-{row['band']}.fits"
+def cutout(row, fetch, cache=CACHE, size=SIZE):
+    path = cache / f"{row['date']}-{row['band']}.fits"
     if not path.exists() and fetch:
         data = request(f"fitscut.cgi?red={row['filename']}&ra={row['ra']}&dec={row['dec']}"
-                       f"&size={SIZE}&format=fits")
+                       f"&size={size}&format=fits")
         with fits.open(io.BytesIO(data)) as hdus:
-            if hdus[0].data.shape != (SIZE, SIZE):
+            if hdus[0].data.shape != (size, size):
                 raise ValueError(f'Bad reference {path.name}')
         path.with_suffix('.part').write_bytes(data)
         path.with_suffix('.part').replace(path)
     # Hash science pixels. The server may regenerate the FITS header.
     pixels, header = fits.getdata(path, header=True)
     center = WCS(header).world_to_pixel_values(float(row['ra']), float(row['dec']))
-    if (pixels.shape != (SIZE, SIZE) or header['FPA.FILTER'].split('.')[0] != row['band']
-            or not all(abs(v - SIZE / 2) < 1.5 for v in center)):
+    if (pixels.shape != (size, size) or header['FPA.FILTER'].split('.')[0] != row['band']
+            or not all(abs(v - size / 2) < 1.5 for v in center)):
         raise ValueError(f'Wrong sky patch for {path.name}')
     digest = hashlib.sha256(pixels.astype('>f4').tobytes()).hexdigest()
     if row.get('pixels_sha256', digest) != digest:

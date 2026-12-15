@@ -79,8 +79,8 @@ def decam(row):
     return sample
 
 
-def reference(date, band, positions):
-    data, header = fits.getdata(CACHE / 'ps1' / f'{date}-{band}.fits', header=True)
+def reference(date, band, positions, cache=CACHE):
+    data, header = fits.getdata(cache / 'ps1' / f'{date}-{band}.fits', header=True)
     if header['FPA.FILTER'].split('.')[0] != band:
         raise ValueError(f'Wrong reference filter for {date}')
     values = filtered(data)
