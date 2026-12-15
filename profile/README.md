@@ -8,7 +8,7 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Six fields under study
 
-We tested the proposed paths of two candidates beyond Neptune. [C024 passed on four additional nights](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/README.md) at two telescopes. C023 passed a motion test in 2023 but missed the October 2025 threshold. Both associations need independent verification.
+We tested the proposed paths of two candidates beyond Neptune. [C024 passed on four additional nights](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/README.md) at two telescopes. In [17 more nights](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/nights/README.md) six dates passed in 2018 and just one after 2020. We needed two later nights. C023 passed a motion test in 2023 but missed the October 2025 threshold. Both associations need independent verification.
 
 [Explore five studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
 

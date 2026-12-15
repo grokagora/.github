@@ -4,6 +4,14 @@
 
 These results concern the association of existing observations. Both candidates still need an independent reduction and a check of current identifications. We have made no submission or discovery claim.
 
+## Only one of ten later nights passed
+
+In [17 further DECam nights](nights/README.md), C024 passed on six of seven dates in 2018. On 12 October the measured motion over an hour differed from the prediction by 0.102″. These dates lie within the original time span.
+
+Only **30 September 2025** passed among the ten dates after November 2020. A single exposure cannot establish motion. The October peak coincided with light in older images, so we excluded it. We required two later nights and got one. The proposed extension to 2025 remains unverified.
+
+![September and October 2025 DECam images beside older Pan-STARRS images of the same sky](nights/fields.png)
+
 ## C024 moved between the two predicted positions
 
 ![Two fixed patches on consecutive November 2020 nights show the source moving from one to the other](c024/motion.png)
@@ -42,7 +50,7 @@ We also asked whether the shifts measured in those earlier images predicted offs
 
 ## Identity and priority
 
-The [Minor Planet Center isolated-tracklet search](itf/README.md) recovered the known LA2749 control and no new matching pair. We checked [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/) on the four C024 and two C023 nights with candidate peaks. The [queries](catalog.py) used a 0.1° radius, increased to 0.2° on 13 November 2020 after an empty response. No nominal position was within 81″. Some catalog uncertainties were much larger than the search radius, and repeated queries returned different lists of poorly constrained objects. This cannot exclude other identifications.
+The [Minor Planet Center isolated-tracklet search](itf/README.md) recovered the known LA2749 control and no new matching pair. We checked [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/) on the initial four C024 and two C023 nights with candidate peaks. The [queries](catalog.py) used a 0.1° radius, increased to 0.2° on 13 November 2020 after an empty response. No nominal position was within 81″ in that sample. The [seven subsequent checks](nights/catalog/README.md) found a nearest nominal separation of 28.212″. Some catalog uncertainties were much larger than the search radius, and repeated queries returned different lists of poorly constrained objects. This cannot exclude other identifications.
 
 The test images are independent of the measurements used for our initial fit. We cannot establish what every other researcher has examined. Checksums and local commit order document our workflow. They do not constitute an externally timestamped preregistration. The next useful evidence would be astrometry from a separate reduction of the released images and a designation check by a qualified observer.
 

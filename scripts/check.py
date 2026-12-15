@@ -110,6 +110,7 @@ def check_trials():
 
 def check_orbit_tests():
     base = ROOT / "research/astronomy/independent"
+    subprocess.run([sys.executable, "-I", base / "nights/check.py"], check=True)
 
     def records(path):
         with (base / path).open(newline="", encoding="utf-8") as stream:
