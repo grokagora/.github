@@ -1,5 +1,7 @@
 # Can timing pick out a recurring moonquake source?
 
+**27 May 1977.** An [A22-like match](replication/families/README.md) passed horizontal and vertical checks across the passive seismic network. The independent Apollo 17 gravimeter missed the signal despite detecting all five usable calibration events. Its status remains open.
+
 **A separate [four-station search](replication/README.md) found a candidate A7 event on 9 August 1975.** It passed both follow-up tests on a fresh set of dates. The earlier A1 candidate below remains unclassified.
 
 **Two lunar cycles improved the overall ranking, but the first three picks all missed.** On 2,139 events from 1976–77, the two-cycle score placed a known cluster A1 moonquake ahead of a different event in 75.5% of positive–negative pairs. The one-cycle baseline scored 66.4%. Both methods found four A1 events in the first 53 among rows with a blank original type.

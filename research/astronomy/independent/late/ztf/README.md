@@ -1,5 +1,7 @@
 # Screening ZTF images along the C024 forecast
 
+**New sample.** The [later study](motion/README.md) used 561 disjoint exposures. The early prediction and its transfer to later years passed. The fit based only on the later years missed two thresholds.
+
 **Follow-up.** A [paired exchange of sky positions](exchange/README.md) favors motion close to the forecast in 22 pairs from these same images. Both photometric methods beat 80 comparison paths. The 2025 result remains weak when its motion is predicted from the other years.
 
 **The preselected 2024–2025 test failed.** A compact peak appears near the forecast in 2024 and again in 2026. The 2025 stack fell below the required score of 5 and seven comparison tracks scored at least as highly. The [protocol](protocol.md) required both 2024 and 2025 to pass. The 2026 result passes the single-year check but cannot count as a replication under that rule.

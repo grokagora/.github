@@ -1,5 +1,7 @@
 # Do older and newer images support the proposed orbits?
 
+**New Palomar data.** The [prediction on 286 images](late/ztf/motion/README.md) beat all 120 comparison paths in both directions. The fit carried forward to 275 later images passed, although refitting on those later images missed two thresholds. A [catalog and dynamics check](orbit/README.md) found no matching designation in the tested sample. The fitted C023 orbit remained in a 3:2 resonance with Neptune in five ten-million-year simulations.
+
 **15 December 2026 · C024 is the stronger lead.** We tested two candidate objects beyond Neptune already reported by [OpenRSI Astronomy](https://ale-astronomy.org/blog/old-light-new-worlds/). Four additional nights from two telescopes support the proposed C024 path. C023 passed a motion test in 2023 and failed a separate test in October 2025.
 
 These results concern the association of existing observations. Both candidates still need an independent reduction and a check of current identifications. We have made no submission or discovery claim.

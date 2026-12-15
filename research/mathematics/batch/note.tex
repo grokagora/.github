@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A power saving for the Erdos-Straus interval search},pdfauthor={Grokagora}}
+\definecolor{ink}{HTML}{143C39}
+\definecolor{ochre}{HTML}{965512}
+\newcommand{\head}[1]{\par\bigskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\running}[1]{\noindent\textcolor{ink}{\small\bfseries GROKAGORA\quad / \quad NUMBER THEORY}\hfill{\small\textcolor{ochre}{#1}}\par\smallskip\hrule\medskip}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\running{Research note\quad 15 December 2026}
+{\color{ink}\huge\bfseries A power saving for the Erd\H os--Straus\\[3pt] interval search\par}
+\medskip
+{\large A factorization-free algorithm using binary quadratic forms\par}
+
+\head{1\quad Result and scope}
+\textbf{Theorem.} Given an integer $N\ge2$, one can decide for every prime $n\le N$ whether
+\[
+  \frac4n=\frac1x+\frac1y+\frac1z\qquad (x,y,z\text{ positive integers})
+\]
+and exhibit a solution whenever one exists, in $O(N^{5/4})$ arithmetic operations and $O(N)$ words of space. The algorithm requires no prime factorization. It can restrict the output to $(N,2N]$ by running up to $2N$.
+
+Operations are on integers with $O(\log N)$ bits. We count addition, multiplication, comparison and division with remainder as unit operations. We allow $O(\log N)$ operations for an extended gcd, modular inversion or integer square root. Schoolbook arithmetic thus gives $O(N^{5/4}\log^2 N)$ bit operations on a random-access machine, including logarithmic addressing costs.
+
+\head{The bottleneck}
+In the notation of \href{https://arxiv.org/pdf/2608.24035v2#page=18}{[1, Algorithm 3]}, the expensive part of the interval search needs the divisor pairs
+\[
+              ef=4du^2+1,\qquad ud\le N,\qquad e\le f.
+\]
+Scanning possible $e$ separately for each $u$ takes quadratic work. The hybrid method in [1, Theorem 3.21] gives an upper bound of order $N^2\log^2 N\exp(-c(\log N)^{2/3})$ for some $c>0$. This is $N^{2-o(1)}$. Section 7 of [1] asks for a quasi-linear algorithm. Our bound saves a fixed power of $N$. The quasi-linear question remains open.
+
+\head{Idea}
+For smaller $d$, put the desired pair into a positive definite integral matrix
+\[
+       \begin{pmatrix}e&2du\\2du&df\end{pmatrix}
+       \qquad\text{of determinant } d.
+\]
+After a change of basis, a short vector recovers $e$ and a second column recovers $u$ modulo $e$. We enumerate the reduced matrices together over many $d$. For larger $d$, the original congruence scan becomes cheap because $u$ must be small.
+
+This is a bound for a complete search. It neither settles the conjecture nor measures wall-clock speed against a specialized verification program.
+
+\newpage
+\running{Reduction to two searches}
+\head{2\quad Why the two searches suffice}
+We give the reduction for clarity, following the two types in \href{https://arxiv.org/pdf/1107.1010#page=12}{[2, Section 2]}. Throughout, all parameters are positive integers. A prime $n$ divides at least one denominator by cross multiplication. If it divides all three, cancellation expresses $4$ as a sum of three reciprocals of positive integers, which is impossible.
+
+Remove one factor $n$ from each denominator divisible by it, then divide all three results by their common gcd $d$. Write the resulting triple as $(r,s,t)$, with the original exceptional denominator first (the only multiple of $n$ in Type I, the only nonmultiple in Type II). The equations become
+\[
+ 4drst=st+nrt+nrs\quad\text{or}\quad 4drst=nst+rt+rs.
+\]
+In each case every variable divides the product of the other two, using coprimality with $n$ for denominators originally prime to $n$. As $\gcd(r,s,t)=1$, every prime occurring in the triple occurs in exactly two entries with the same exponent. Thus $(r,s,t)=(ub,uc,bc)$ with $u\le b$ after interchanging $s,t$ if needed.
+
+\head{Type I\quad One denominator divisible by $n$}
+The equation is $4ubcd=n(u+b)+c$. It gives
+\[
+ f=4ucd-n>0,\quad bf=nu+c,\quad f\mid 4u^2d+1.
+\]
+For the last assertion substitute $n=4ucd-f$ into $bf=nu+c$ to get $(b+u)f=(4u^2d+1)c$. Since $n$ is prime and $n\nmid c$, we have $\gcd(f,c)=\gcd(n,c)=1$.
+
+The two denominators free of $n$ contribute at least $3/n$, so $ucd\le2n/3$ and $ud\le N$. For each divisor pair, try both choices of $f$. Mark each $n\equiv-f\pmod{4ud}$ with $2\le n\le N$. Then $c=(n+f)/(4ud)$ and $b=(nu+c)/f$ are integers since $nu+c=(4u^2d+1)c-uf$. The resulting $(nubd,ucd,bcd)$ proves the identity.
+
+\head{Type II\quad Two denominators divisible by $n$}
+Now $4ubcd=u+b+nc$. Thus $e=(u+b)/c$ is integral and $4ubd=n+e$. The two multiples of $n$ contribute at most $2/n$, so $ubd\le n/2$. For each $u\le b$, $ub\le N$ and $e\mid u+b$, mark $n\equiv-e\pmod{4ub}$. Taking $c=(u+b)/e$ and $d=(n+e)/(4ub)$ gives the denominators $(ubd,nucd,nbcd)$.
+
+\newpage
+\running{Completeness of the divisor enumeration}
+\head{3\quad Split by the size of $d$}
+For $L=N,\lfloor N/2\rfloor,\ldots,1$, generate pairs with $ud\le L$ but pass on only those with $L/2<ud\le L$. Set $S=\lfloor\sqrt L\rfloor$. Throughout, we allow repeated visits to a pair. This will cost only the amount bounded in Section 4.
+
+\textbf{Large $d>S$.} For each $u\le L/(S+1)$ scan odd $e\le\sqrt{4u^2\lfloor L/u\rfloor+1}$ with $\gcd(e,2u)=1$. Visit $S<d\le L/u$ in the progression
+\[
+        d\equiv -(2u)^{-2}\pmod e,\qquad 4du^2+1\ge e^2.
+\]
+Use the sole residue $0$ for modulus one. These are precisely the desired pairs on this side of the split.
+
+\textbf{Small $d\le S$.} Given a desired pair, the matrix $H=\left(\begin{smallmatrix}e&2du\\2du&df\end{smallmatrix}\right)$ is positive definite with determinant $d$. It is integrally equivalent by a determinant-one change of basis to a reduced matrix
+\[
+ Q=\begin{pmatrix}A&B\\B&C\end{pmatrix},\qquad 2|B|\le A\le C,\qquad AC-B^2=d.
+\]
+Indeed take a shortest nonzero integral vector for $H$. It is primitive, so extend it to an oriented integral basis of determinant one. Adding multiples of the first column to the second gives $|B|\le A/2$, and shortest length gives $A\le C$. Thus $H=V^\top QV$ for some integral $V$ of determinant one.
+
+Enumerate all such reduced $Q$ and primitive first columns $v=(x,y)^\top$ satisfying
+\[
+    e=v^\top Qv\le E_d=\left\lfloor\sqrt{4d\lfloor L/d\rfloor^2+1}\right\rfloor,
+    \qquad \gcd(e,2d)=1.
+\]
+One sign of $v$ suffices as both columns can be negated. Use any $w$ with $\det(v,w)=1$ and put $k=v^\top Qw$. All other completions replace $w$ by $w+jv$, so $k\bmod e$ is independent of the completion. For the original matrix $k\equiv2du\pmod e$. Visit all
+\[
+  1\le u\le L/d,\qquad u\equiv k(2d)^{-1}\pmod e,
+  \qquad 4du^2+1\ge e^2.
+\]
+Start with the least positive representative and test the inequality at each visit. This finds the original $u$. Conversely $e(w^\top Qw)-k^2=d$ gives $d(4du^2+1)\equiv0\pmod e$, and cancellation proves $f=(4du^2+1)/e$ is integral. This covers all pairs without factoring $d$, $e$ or $4du^2+1$ into primes.
+
+\newpage
+\running{Operation count}
+\head{4\quad The cost in a single range}
+We show that the enumeration for $ud\le L$ costs $O(L^{5/4})$ operations including duplicate visits. First count the loops, treating modular inverses as constant cost. We account for them below. Write $\lambda=\log(2L)$.
+
+\textbf{Large $d$.} The outer scan has $O(\sum_{u\le\sqrt L}\sqrt{uL})=O(L^{5/4})$ iterations. For each $(u,e)$ start the progression at the first admissible integer. The number of terms is at most $1+L/(ue)$, whose second term costs $O(L\lambda^2)$ in total.
+
+\textbf{Reduced forms.} For $d\le D$ we have $3AC/4\le d\le AC$. Enumerate $A\le\sqrt{4D/3}$, $|B|\le A/2$, and $A\le C\le(D+B^2)/A$. This costs
+\[
+ O\left(\sum_{A\le\sqrt{4D/3}} A(1+D/A)\right)=O(D^{3/2}).
+\]
+In particular there are $O(D^{3/2})$ forms in each block $D/2<d\le D$, even including ties. Use $D=S,S/2,S/4,\ldots$ down to the last block meeting $d\ge1$ for counting.
+
+\textbf{Vectors.} We have $v^\top Qv\ge(Ax^2+Cy^2)/2$. Loop inside $|x|\le\sqrt{2E_d/A}$, $|y|\le\sqrt{2E_d/C}$. Both $A,C\le4d/3$ and $E_d\asymp L/\sqrt d$ for $d\le\sqrt L$. Hence each box has $O(E_d/\sqrt{AC})=O(L/d)$ points, including the cost of the boundary. The block costs $O(L\sqrt D)$.
+
+\textbf{Progressions.} Each primitive vector leads to at most $1+L/(de)$ visits. To count the second term, the axes contribute at most four primitive vectors per form. Elsewhere $e\ge\sqrt{AC}|xy|\ge\sqrt d|xy|$. The harmonic sum over the box gives
+\[
+ \sum_{\text{primitive }v}\frac1e\ \ll\ 1+\frac{\lambda^2}{\sqrt d}.
+\]
+Thus all progressions for a block cost $O(L\sqrt D+L\lambda^2)$. Summing geometrically for the first term and over $O(\lambda)$ blocks for the second gives $O(L^{5/4}+L\lambda^3)=O(L^{5/4})$.
+
+\newpage
+\running{Arithmetic, verification and sources}
+\head{5\quad Finishing the bound}
+\textbf{Inverses.} On the large-$d$ side $2u\le2\sqrt L$. On the small-$d$ side $2d\le2\sqrt L$ and $|x|,|y|\le3\sqrt L$. Store a table of inverses for all residues modulo every $m\le3\sqrt L+3$, including a flag for nonunits. It costs $O(L)$ space and $O(L\log(2L))$ operations by Euclid, and can be filled lazily. For $a=2u$ or $2d$, use $j=e^{-1}\bmod a$ from the table. Then
+\[
+         a^{-1}\equiv(1-je)/a\pmod e.
+\]
+This division is exact. The same table gives $t=x^{-1}\bmod |y|$ and $w=((xt-1)/y,t)^\top$ if $y\ne0$. At $y=0$ we use $v=(1,0)^\top$, $w=(0,1)^\top$. Integer square roots are needed only a bounded number of times per form or outer $u$. Their total cost is $O(L^{3/4}\log(2L))$.
+
+\textbf{Marking.} Each accepted Type I visit marks $O(N/L)$ integers since $ud>L/2$. The total is $O(\sum_L NL^{1/4})=O(N^{5/4})$. For Type II, fix $u\le\sqrt N$, run $c\le N/u+u$ and take $2u\le ce\le N/u+u$, setting $b=ce-u$. In each box $u\asymp U$, $b\asymp V$ with $u\le b$, the number of triples is $O(UV\log(2N))$ by summing $O(V/c)$ over $c\le O(V)$. Marking costs $O(N/(UV))$ per triple. The $O(\log^2(2N))$ boxes thus cost $O(N\log^3(2N))$, including the empty-loop overhead of $O(N\log(2N))$. A prime sieve and a direct array with one witness per input fit the claimed bounds. All intermediates have polynomial size. \hfill$\square$
+
+\head{6\quad Reproduction}
+The \href{https://github.com/grokagora/.github/tree/main/research/mathematics/batch}{code and audit} compare full witness sets with direct divisibility tests at 19 limits. At $N=10{,}000$ the searches agree on 318,788 distinct Type I pairs indexed by $(u,d,e,f)$ and 363,352 Type II triples. All 1,229 primes have exact witnesses. This checks the implementation at finite sizes. The proof supplies the general bound.
+
+\small
+\textcolor{ink}{\textbf{Sources}}\par
+[1] \href{https://arxiv.org/abs/2608.24035v2}{\emph{Sieve dimension and search depth for the Erd\H os--Straus conjecture}, arXiv:2608.24035v2}, especially Sections 3.6 and 7.\par
+[2] \href{https://arxiv.org/abs/1107.1010}{\emph{Counting the number of solutions to the Erd\H os--Straus equation on unit fractions}, arXiv:1107.1010}, especially Propositions 2.3 and 2.7.
+\end{document}

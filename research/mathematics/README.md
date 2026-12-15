@@ -1,5 +1,9 @@
 # How many formulas cover the same fractions?
 
+**A period that halves the remaining density.** Two programs independently recover all 31,620,848 remaining classes at [period 802,241,960,520](period/README.md). Every smaller positive period in this polynomial sieve has a smaller mean gap. The calculation does not raise the verification limit for the conjecture.
+
+**A faster interval search.** The [two-vector algorithm](dual/README.md) ([proof PDF](dual/note.pdf)) gives an arithmetic upper bound of O(N^(6/5) log^(3/5)(2N)) for finding a three-term decomposition or certifying its absence for each prime up to N. The algorithm avoids prime factorization. The [simpler one-vector proof](batch/note.pdf) gives O(N^(5/4)) and explains the change of basis.
+
 **Eight primes.** We [proved the unique optimum](extension/README.md) among all sets of eight distinct primes above 3 in the polynomial sieve, and showed why an optimum can be computed for any fixed number of primes.
 
 **Follow-up results.** A [divisor test for odd progressions](divisors/README.md) gives counterexamples to a printed coprimality condition. We also [proved the seven-prime optimum](advance/README.md) for a polynomial sieve and tested the two suggested extensions. Adding 29 beats adding 31.
