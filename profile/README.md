@@ -8,7 +8,7 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Six fields under study
 
-Could three older telescope measurements belong to the same object beyond Neptune? Our [C023 analysis](https://github.com/grokagora/.github/blob/main/research/astronomy/lead.md) tests that possibility against images, catalog positions and an orbit fit. The identification remains open.
+We found possible earlier sightings of two existing candidates beyond Neptune. [C023](https://github.com/grokagora/.github/blob/main/research/astronomy/lead.md) predicts three other measurements within 0.14″ after adding two positions. [C024](https://github.com/grokagora/.github/blob/main/research/astronomy/followup/README.md) may appear in images as far back as 2015. Both associations need independent verification.
 
 [Explore five studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
 

@@ -1,8 +1,10 @@
 # Grokagora research beyond robotics
 
-**First runs · 15 December 2026**
+**Pilot results and follow-up · 15 December 2026**
 
 Our strongest lead is a [possible earlier sighting of C023](astronomy/lead.md), an object already proposed by the OpenRSI Astronomy team. Their archive lists two October 2017 images without a detection. We found two sources moving as expected and used them to predict positions on two other nights. The match warrants an independent check before anyone claims an identification.
+
+A second [archival search](astronomy/followup/README.md) turned up three possible earlier observations of C024. Two of them show motion over 23.57 minutes, within 0.083″ of the predicted displacement. If all three belong to C024 the observed span would grow from 385 to 1,081 days. We rejected a possible C224 match after it reappeared at the same sky position a year later.
 
 ![Two exposures of the C023 field](astronomy/pixels/motion.png)
 
@@ -10,9 +12,9 @@ Our strongest lead is a [possible earlier sighting of C023](astronomy/lead.md), 
 
 | Field | What we ran | Decision |
 | --- | --- | --- |
-| [Astronomy](astronomy/lead.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested C023 in separate DECam observations. | Prioritize C023. An orbit fitted with two additional positions predicts three other measurements within 0.14″ each. All were selected retrospectively. |
-| [Lunar seismology](lunar/README.md) | Ranked Apollo events using two lunar cycles. On 2,139 held-out labels the ranking score rose from 0.664 to 0.755, but its first three picks missed. | Check waveforms for event 1977-147-1843 against known A1 and unrelated events before interpreting the unlabeled cases. |
-| [Mathematics](mathematics/README.md) | Searched for short sets of formulas for the Erdős–Straus problem. At modulus 9,240, 13 formulas cover 1,884 of 1,920 coprime classes. | The lower bound is certified within the tested family. Investigate the 36 remaining classes with a different representation. The general conjecture remains open. |
+| [Astronomy](astronomy/lead.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested C023 in separate DECam observations. | Prioritize C023 and C024 for independent astrometry. [Six other C023 images](astronomy/validation/README.md) missed the predicted position. All orbit checks are retrospective. |
+| [Lunar seismology](lunar/README.md) | Ranked Apollo events using two lunar cycles. On 2,139 held-out labels the ranking score rose from 0.664 to 0.755, but its first three picks missed. | Leave 1977-147-1843 unclassified. Six of 16 unrelated events matched the [reference waveform](lunar/waveforms/README.md) at least as closely. |
+| [Mathematics](mathematics/README.md) | Searched for short sets of formulas for the Erdős–Straus problem. At modulus 9,240, 13 formulas cover 1,884 of 1,920 coprime classes. | A [broader search](mathematics/README.md#a-second-search-on-the-36-misses) resolves two more. At modulus 120,120 it reproduces the published 192 remaining classes. The general conjecture remains open. |
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |
 | [Coastal oceanography](coastal/README.md) | Compared three gauges over 13 Junes. Two gauges beat Atlantic City alone but lost to Cape May alone in a second sample. | Keep the stronger single-site baseline. The selected events have no established cause. |
 

@@ -27,9 +27,9 @@ We ranked the 751 events from 1976–77 with blank updated types separately. [Re
 | 2 | 1977-230-0623 | 14LPY, 16LPX, 16LPY |
 | 3 | 1977-147-1843 | 12LPX, 12LPY, 12LPZ |
 
-For a diagnostic check, start with **1977-147-1843**. Its three recorded long-period components at Apollo 12 overlap the grade A reference **1975-276-0623**. Compare the waveforms blind against that reference and unrelated events of similar signal quality. Discard the proposed link if the three components do not agree more closely with A1 than with controls. The highest-ranked row has only a short-period detection marked visible, unusual for a deep moonquake.
+We chose **1977-147-1843** for a [waveform comparison](waveforms/README.md) because its three Apollo 12 long-period components overlap the grade A reference **1975-276-0623**. Six of 16 unrelated events matched that reference at least as closely. Two further references did no better for the candidate. We leave the event unclassified and drop the proposed A1 link from our priorities.
 
-No waveforms were tested. These are review targets only. Catalog labels may reflect past use of timing, repeated events need not be independent, and events that remained unclassified may be harder to identify than our holdout.
+The first two rows remain timing leads only. The highest-ranked row has just a short-period detection marked visible, unusual for a deep moonquake. Catalog labels may reflect past use of timing, repeated events need not be independent, and events that remained unclassified may be harder to identify than our holdout.
 
 ## Reproduce
 

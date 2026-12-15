@@ -52,3 +52,36 @@ Run from this directory with Python 3.12 and the standard library. Omit `--check
 ```sh
 python3.12 -I run.py --check
 ```
+
+## A second search on the 36 misses
+
+**Two of the 36 classes have formulas outside our first family.** We recover the cases 1,201 and 6,001 in [equations 7 and 8 of a 2011 paper](https://www.csm.ro/reviste/Revue_Mathematique/pdfs/2011/1/Ionascu.pdf#page=6). At modulus 120,120 our calculation reproduces the count in [section 4.1 of a 2014 preprint](https://arxiv.org/pdf/1406.6307#page=11). This is a replication. The minimum of 13 above applies only to the initial family.
+
+| Modulus | Classes to revisit | Newly covered | Unresolved | Square classes among unresolved |
+| ---: | ---: | ---: | ---: | ---: |
+| 9,240 | 36 | 2 | 34 | 30 |
+| 120,120 | 432 | 240 | 192 | 180 |
+
+The second row starts again from all 36 original misses. Each has 13 representatives modulo 120,120. Exactly one is divisible by 13, leaving 12 coprime representatives. The 240 include the 24 representatives of 1,201 and 6,001. All classes already covered modulo 9,240 inherit their formulas. This gives coverage of 22,848 of 23,040 coprime classes modulo 120,120.
+
+The twelve remaining nonsquare classes are 3,361, 12,601, 20,521, 30,241, 57,961, 77,281, 79,081, 85,201, 88,321, 90,721, 112,561 and 113,401. Being missed by a family of identities says nothing about a particular integer failing the conjecture.
+
+### How to read an extended certificate
+
+[The extended table](extensions.csv) gives a formula for each new match and labels every miss as a modular square or an open nonsquare. The same command above checks both tables.
+
+Write the remainder after the first fraction as `4/n − 1/x = a/s`. For any positive divisor `d` of `s²`, take
+
+```text
+y = (s + d)/a
+z = (s + s²/d)/a
+```
+
+If both are integral then `1/y + 1/z = a/s` by cancellation. The two modes in the file give different ways to choose the first denominator.
+
+- **shift** chooses `x = (n + a)/4`, `s = nx`, `h = x/b` and `d = n^e h^j q`. We require `4b` to divide both the period and `n + a`, and `q` to divide `b²`.
+- **scale** chooses `x = bn`, `a = 4b − 1`, `s = bn` and `d = q`. We require `a` to divide the period and `bn + q`, with `q` dividing `b²`.
+
+The shift search first retries the original tuples at the new period. It then tries three more tests. For `(e,j) = (2,0)` require `a | 4q + 1`. For `(1,1)` require `a | b + q`. In either case `a` can now lie outside the factors of the modulus. For `(0,1)` require `a | bn + q` and `4ab | M`. These conditions make `a` divide `s + d` for the whole progression. Multiplying the two numerators by `4q` in the first case or `q` in the other two verifies the complementary divisibility directly. These multipliers are coprime to `a` because `a` is odd, `q` divides `b²` and any common prime of `a` and `b` would divide both `n` and the modulus.
+
+As a direct certificate check, the script tests all three positive denominators and the cross-multiplied identity at seven consecutive period indices starting at zero. Each denominator is a rational polynomial in the period index of degree at most two. Integral values at the first three indices imply integral finite differences, hence integrality at every integer index. The formulas stay positive for positive inputs. The cross-multiplied difference has degree at most six, so seven exact zeros suffice.
