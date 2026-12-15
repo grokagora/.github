@@ -1,8 +1,10 @@
-"""Validate the public references and recompute the cube placement results."""
+"""Validate references and replay the research tables offline."""
 
 import csv
 import math
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
@@ -15,7 +17,7 @@ RAW = "https://raw.githubusercontent.com/grokagora/.github/main/"
 
 def check_links():
     for page in ROOT.rglob("*.md"):
-        if ".git" in page.parts:
+        if ".git" in page.parts or ".venv" in page.parts:
             continue
         content = page.read_text(encoding="utf-8")
         links = re.findall(r"\]\(([^)\s]+)\)", content)
@@ -106,7 +108,15 @@ def check_trials():
     print(f"Checked {runs} runs, {hits} on target, {contacts} with contact")
 
 
+def check_studies():
+    for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics"):
+        print(f"Checking {study}", flush=True)
+        script = ROOT / "research" / study / "run.py"
+        subprocess.run([sys.executable, "-I", script, "--check"], check=True)
+
+
 if __name__ == "__main__":
     check_links()
     check_diagrams()
     check_trials()
+    check_studies()

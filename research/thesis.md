@@ -22,6 +22,8 @@ Compare both rules with the factory’s usual schedule on those orders. Count la
 
 Repeat the comparison on other schedules. If the wider search uncovers a useful method, share the source, the adaptation and the conditions where it failed so another team can try to reproduce the result.
 
+The [first scheduling pilot](manufacturing/README.md) tested the measurements and three fixed rules. Least laxity first reduced the late count under one deadline setting and used more overtime than critical ratio. The comparison of search strategies remains open.
+
 ## What would count as evidence in your field?
 
 A mathematician might check a proof. A physicist might look for a measurement that distinguishes two competing explanations. [Propose a question](https://github.com/grokagora/.github/issues/new?template=research.yml) and tell us how you would check an unexpected answer.

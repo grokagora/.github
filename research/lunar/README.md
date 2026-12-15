@@ -1,0 +1,38 @@
+# Can timing pick out a recurring moonquake source?
+
+**Two lunar cycles improved the overall ranking, but the first three picks all missed.** On 2,139 events from 1976–77, the two-cycle score placed a known cluster A1 moonquake ahead of a different event in 75.5% of positive–negative pairs. The one-cycle baseline scored 66.4%. Both methods found four A1 events in the first 53 among rows with a blank original type.
+
+## Test before review
+
+The [Apollo expanded catalog](https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm) records 13,057 events. Among the 5,301 deep moonquakes with positive cluster numbers before 1976, A1 was the largest cluster with 327 events. We used those 327 start times as references. All later events were held out. We evaluated updated type A against its recorded cluster and counted type C meteoroid impacts as negatives. We excluded all other labels from evaluation.
+
+Deep moonquakes can [recur with tidal cycles](https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/document/lunar_seismology_background.pdf). For each reference, measure the difference in days from the test event to the nearest whole multiple of the [perigee cycle and the nodal cycle](https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html), respectively 27.554550 and 27.212221 days. Call these offsets `p` and `q`. Average `exp(−(p² + q²)/2)` over all references, using a one-day width. The baseline uses only `p`. The ranking uses start time alone. The score is a similarity measure, with no probability interpretation.
+
+| Held-out sample | A1 / total | One-cycle AUC | Two-cycle AUC | One-cycle hits | Two-cycle hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1976 | 57 / 985 | 0.6741 | 0.7536 | 2 / 49 | 8 / 49 |
+| 1977 | 59 / 1,154 | 0.6699 | 0.7540 | 8 / 57 | 4 / 57 |
+| Pooled | 116 / 2,139 | 0.6638 | 0.7552 | 11 / 106 | 13 / 106 |
+| Blank original type | 58 / 1,079 | 0.6307 | 0.6786 | 4 / 53 | 4 / 53 |
+
+Hits count catalog matches in the highest 5% of each ranking, rounded down. Random ranking would average 5.75 hits in the pooled first 106 and 2.85 in the first 53 with blank original type. AUC gives half credit to ties. The first two-cycle match ranked **37th** in that subset. Blank original types include later additions to the catalog, so this subset only approximates the review task. [Full metrics](metrics.csv) also show how sharply the year-specific results varied at the top.
+
+## Three times to inspect
+
+We ranked the 751 events from 1976–77 with blank updated types separately. [Review rows](review.csv) use the unique catalog key `YYYY-DDD-HHMM`, combining year, day of year and signal start time. All three are grade C, indicating poor signal quality.
+
+| Timing rank | Catalog key | Visible channels |
+| ---: | --- | --- |
+| 1 | 1977-202-1518 | 15SPZ |
+| 2 | 1977-230-0623 | 14LPY, 16LPX, 16LPY |
+| 3 | 1977-147-1843 | 12LPX, 12LPY, 12LPZ |
+
+For a diagnostic check, start with **1977-147-1843**. Its three recorded long-period components at Apollo 12 overlap the grade A reference **1975-276-0623**. Compare the waveforms blind against that reference and unrelated events of similar signal quality. Discard the proposed link if the three components do not agree more closely with A1 than with controls. The highest-ranked row has only a short-period detection marked visible, unusual for a deep moonquake.
+
+No waveforms were tested. These are review targets only. Catalog labels may reflect past use of timing, repeated events need not be independent, and events that remained unclassified may be harder to identify than our holdout.
+
+## Reproduce
+
+Run `python3.12 -I run.py --check` offline from this directory. The standard-library [script](run.py) recomputes both output files. To audit [the input extract](events.csv), download the [original PDS CSV](https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/data/levent.1008weber.csv) and add `--source path/to/download.csv`. The script verifies the original SHA-256 before comparing all extracted fields. Omit `--check` to regenerate outputs.
+
+The [PDS field definitions](https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/data/levent.1008weber.xml) describe the source columns. The extract retains every row, joins Y, JD and S into the event key, keeps T1, T2, N2 and Grade, and lists only channels flagged 1. Blank channel flags indicate uncertainty.

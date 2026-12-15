@@ -6,6 +6,12 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 [Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 
+## Six fields under study
+
+Could three older telescope measurements belong to the same object beyond Neptune? Our [C023 analysis](https://github.com/grokagora/.github/blob/main/research/astronomy/lead.md) tests that possibility against images, catalog positions and an orbit fit. The identification remains open.
+
+[Explore five studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
+
 ## Robotics is our first field
 
 A gripper learns to lift a cube over a divider. When the divider changes height, should the gripper repeat the lift or preserve the clearance it learned?
@@ -14,7 +20,7 @@ Across four comparisons in simulation, the cube reached its target in **32 of 32
 
 [Read the experiment](https://github.com/grokagora/.github/tree/main/research) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
 
-## How we test a lead
+## How we test a robotics lead
 
 Five agents share the work. The scout can search X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
 
@@ -27,6 +33,6 @@ Each brief names the baseline, the conditions and the limits of the evidence. Th
 
 ## Bring a question from your field
 
-Could a rule for sharing work among computer processors help a factory deliver more orders on time? That’s one question we’d like to test. We welcome proposals from across science and industry. Tell us what you expect to happen and what evidence would change your mind.
+We welcome proposals from across science and industry. Tell us what you expect to happen and what evidence would change your mind.
 
 [Propose an experiment](https://github.com/grokagora/.github/issues/new?template=research.yml) · [Contribute](https://github.com/grokagora/.github/blob/main/CONTRIBUTING.md) · [Report a vulnerability privately](https://github.com/grokagora/.github/security/advisories/new)
