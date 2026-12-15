@@ -8,7 +8,7 @@ This result concerns the association of existing measurements with an existing c
 
 ![Two calibrated DECam images on a common sky grid, showing a possible earlier detection of C023](pixels/motion.png)
 
-**[Later motion test](independent/c023/README.md)** · All 31 exposures from 17 September 2023 passed. A separate October 2025 pair failed.
+**[Later motion test](independent/c023/README.md)** · The joint test across 31 exposures on 17 September 2023 passed. A separate October 2025 pair failed.
 
 ## Why it merits review
 
