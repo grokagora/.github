@@ -36,6 +36,18 @@ We repeated those measurements at 168 positions on a 4″ grid around each targe
 
 On 15 December 2026 the [JPL identification service](https://ssd-api.jpl.nasa.gov/doc/sb_ident.html) returned no matching TNOs or Centaurs in ±0.1° boxes around the first position on each search night from W84. Other object classes, uncertain orbits and unlinked observations remain possible. The NSC DR2 query service reported exhausted database connections during the search. No catalog non-detection is inferred. The proposed link still needs independent astrometry and checks against current designations.
 
+## Could another catalog object explain the peaks?
+
+We also searched [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/) within 0.1° of each measured position at the exposure midpoint from observatory W84. We disabled the default position-error filter to include poorly known orbits. The links repeat the queries. Contents may change as the catalog is updated.
+
+| Exposure | Objects returned | Nearest predicted object | Separation |
+| ---: | ---: | --- | ---: |
+| [497114](https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-ep=2457354.60128978&-ra=35.917496274&-dec=10.352186810&-rd=0.1&-loc=W84&-mime=text&-output=basic&-filter=0) | 5 | 2015 VJ116 | 161.797″ |
+| [497124](https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-ep=2457354.61765499&-ra=35.917170901&-dec=10.352098449&-rd=0.1&-loc=W84&-mime=text&-output=basic&-filter=0) | 5 | 2015 VJ116 | 166.102″ |
+| [554309](https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-ep=2457593.92083630&-ra=39.226278400&-dec=11.481598216&-rd=0.1&-loc=W84&-mime=text&-output=basic&-filter=0) | 10 | 2008 TQ113 | 32.435″ |
+
+No nominal position coincides with a peak. In the July field SkyBoT also returned 2021 VN111 at 85.533″ with a reported positional error much larger than the search radius. A catalog of nominal positions cannot rule out every alternative. This screen does not replace independent astrometry or establish a new object.
+
 ## Reproduction
 
 Run in this directory with Python 3.12, NumPy 2.5.5, Astropy 8.0.3 and SciPy 1.18.1. The first command checks the saved measurements and fits offline. The remaining commands need curl and network access. The optional final command uses the public Data Lab client setting described in the [C023 instructions](../c023/README.md).
