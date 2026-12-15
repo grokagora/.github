@@ -115,6 +115,8 @@ def check_orbit_tests():
     subprocess.run([sys.executable, "-I", base / "late/ztf/exchange/check.py"], check=True)
     subprocess.run([sys.executable, "-I", base / "nights/deblend/check.py"], check=True)
 
+    subprocess.run([sys.executable, "-I", base / "late/ztf/motion/check.py"], check=True)
+
     def records(path):
         with (base / path).open(newline="", encoding="utf-8") as stream:
             return list(csv.DictReader(stream))
@@ -155,9 +157,15 @@ def check_studies():
 
     math_check = ROOT / "research/mathematics/extension/run.py"
     subprocess.run([sys.executable, "-I", math_check, "--check", "--bounds-only"], check=True)
+    period = ROOT / "research/mathematics/period/run.py"
+    subprocess.run([sys.executable, "-I", period, "--check", "--bounds-only"], check=True)
+    dual = ROOT / "research/mathematics/dual/check.py"
+    subprocess.run([sys.executable, "-B", dual], check=True)
+    batch = ROOT / "research/mathematics/batch/check.py"
+    subprocess.run([sys.executable, "-B", batch, "--check"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
-                   "transfer/neighbors/verify.py"):
+                   "transfer/neighbors/verify.py", "families/check.py"):
         subprocess.run([sys.executable, "-I", lunar / script], check=True)
 
 

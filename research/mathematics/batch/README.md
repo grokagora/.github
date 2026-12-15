@@ -4,6 +4,8 @@
 
 [Five-page proof](note.pdf) · [Proof source](note.tex) · [Implementation](batch.py) · [Full comparison](check.py) · [Audit table](audit.csv)
 
+A [two-vector extension](../dual/README.md) improves the exponent further. The argument below supplies its small-determinant step and is simpler to implement.
+
 ## What changes?
 
 [An earlier interval algorithm, Theorem 3.21](https://arxiv.org/pdf/2608.24035v2#page=19), has a proved upper bound of N^(2−o(1)) arithmetic operations. Its [Section 7](https://arxiv.org/pdf/2608.24035v2#page=45) asks whether the search can be made quasi-linear. The new exponent 5/4 gives a fixed power saving. Both the quasi-linear question and the Erdős–Straus conjecture remain open.

@@ -2,6 +2,12 @@
 
 **Pilot results and follow-up · 15 December 2026**
 
+**A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
+
+**[C024 passed a prediction test](astronomy/independent/late/ztf/motion/README.md)** on 286 additional Palomar images. The fixed path carried forward to 275 later exposures passed. The test refitted within those later years fell short. The identity of the source remains open.
+
+**A [candidate A22 match](lunar/replication/families/README.md)** on 27 May 1977 survived additional checks on vertical components. The Apollo 17 gravimeter missed it, despite detecting all five calibration events.
+
 **A [candidate A7 moonquake](lunar/replication/README.md) passed both follow-up tests on 9 August 1975 data.** We found no entry within 30 minutes in the expanded catalog. The [four-station decision depends on Apollo 14 Y](lunar/replication/flanks/README.md). Without Apollo 14 all seven usable A7 references still beat 147 other recordings. No additional unlisted time passed the two-window test on 72 more dates.
 
 **In mathematics we derived a [divisor test](mathematics/divisors/README.md)** for an infinite family of unit fraction identities. It gives counterexamples to a condition printed in a 2014 paper. We also [proved the eight-prime optimum](mathematics/extension/README.md) for a polynomial sieve. The conjecture itself remains open.

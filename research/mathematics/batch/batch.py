@@ -92,13 +92,13 @@ def hits(limit, modulus, shift):
     return range(2 + (-shift - 2) % modulus, limit + 1, modulus)
 
 
-def solve(limit):
+def solve(limit, pairs=type_i):
     witnesses = [None] * (limit + 1)
     for u, v, e in type_ii(limit):
         for n in hits(limit, 4*u*v, e):
             c, d = (u+v) // e, (n+e) // (4*u*v)
             witnesses[n] = u*v*d, n*u*c*d, n*v*c*d
-    for u, d, e, f in type_i(limit):
+    for u, d, e, f in pairs(limit):
         for divisor in (e, f):
             for n in hits(limit, 4*u*d, divisor):
                 c = (n+divisor) // (4*u*d)

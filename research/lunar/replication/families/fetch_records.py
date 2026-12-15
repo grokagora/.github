@@ -17,12 +17,14 @@ acquire.CACHE = HERE / ".raw"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect", action="store_true")
+    parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
     acquire.CACHE.mkdir(exist_ok=True)
-    spec = HERE / "screen.sha256"
+    group = "followup" if args.followup else "screen"
+    spec = HERE / f"{group}.sha256"
     files = []
-    for day in DAYS:
-        path = acquire.fetch("screen", day)
+    for day in (["1977-147"] if args.followup else DAYS):
+        path = acquire.fetch(group, day)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         files.append(f"{digest}  {path.name}\n")
         print(day, path.stat().st_size, flush=True)
