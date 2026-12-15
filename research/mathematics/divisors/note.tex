@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[margin=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A divisor test for three unit fractions on odd progressions},pdfauthor={Grokagora}}
+\definecolor{ink}{HTML}{143C39}
+\newcommand{\head}[1]{\par\bigskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cl}{\mathcal E}
+\newcommand{\lhead}{\noindent\textcolor{ink}{\small\bfseries GROKAGORA\quad / \quad NUMBER THEORY}\hfill{\small Research note\quad 15 December 2026}\par\smallskip\hrule}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\lhead
+\vspace{5mm}
+{\color{ink}\huge\bfseries A divisor test for three unit fractions\\[3pt] on odd progressions\par}
+\medskip
+Let $h\ge1$ be fixed, $Q>1$ odd and $hb\equiv-1\pmod Q$. Put $p=Qt+b$.
+We ask when there are three polynomials $X,Y,Z\in\Z[t]$ with positive leading coefficients such that
+\[
+             \frac4p=\frac1X+\frac1Y+\frac1Z. \tag{1}
+\]
+The condition on $b$ implies $\gcd(Q,b)=\gcd(Q,h)=1$. Changing $b$ by a multiple of $Q$ translates $t$ and leaves the question unchanged.
+
+\head{Theorem}
+Define the step $L$ by
+\[
+ L=\begin{cases}
+ 4h & 4\nmid h,\\
+ h/s,\quad s=\max\{j\ge1:4j^2\mid h\} & 4\mid h.
+ \end{cases}
+\]
+There is an explicitly computable finite set $\cl_h$ such that (1) holds if and only if $Q$ has a positive divisor $m$ with either
+\[
+           m\equiv-1\pmod L \qquad\text{or}\qquad m\in\cl_h .
+\]
+Every member of $\cl_h$ is at most
+$\max\{h-4,\lfloor(h-1)^2/4\rfloor-h\}$. Page 3 gives its construction. In particular, among prime slopes beyond that bound, the single congruence $Q\equiv-1\pmod L$ is necessary and sufficient.
+
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+$h$ & Divisor congruence & Extra divisors needed\\
+\midrule
+1 & $-1\bmod 4$ & none\\
+2 & $-1\bmod 8$ & none\\
+3 & $-1\bmod 12$ & none\\
+7 & $-1\bmod 28$ & 3\\
+13 & $-1\bmod 52$ & 3, 23\\
+16 & $-1\bmod 8$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Why the distinction matters}
+For $h=2$, a coprimality condition printed in Proposition 3 of \href{https://arxiv.org/pdf/1406.6307\#page=6}{[1]} excludes infinitely many valid identities. The fraction excluded among solvable prime slopes can approach one as $h$ varies. Pages 4--6 prove this and show that a prime slope $Q=4k-1$ loses a class exactly when $k$ has a prime square factor.
+
+This is a result about one identity valid throughout a progression. Failure of the test says nothing against the existence of three unit fractions for each individual integer. The Erd\H os--Straus conjecture remains open. This note has not been peer reviewed.
+
+\newpage
+\lhead
+\head{1\quad Reduction at odd slope}
+We give the reduction in full to specify the ring and avoid using the disputed condition. It is the odd-slope case of the polynomial method in [1]. Related classifications [2] also consider rational coefficients and subdivisions of residue classes.
+
+\textbf{Lemma.} For $Q$ odd and $p$ as above, (1) holds exactly when some positive integers $B,C,D$ satisfy
+\[
+     m=4BCD-1,\qquad m\mid Q,\qquad hB\equiv C\pmod m. \tag{2}
+\]
+Indeed, given (2), put $A=(B+pC)/m$. Since $h$ is a unit modulo $m$, $A\in\Z[t]$. The relation $4ABCD=A+B+pC$ gives
+\[
+ \frac4p=\frac{1}{pBCD}+\frac{1}{pACD}+\frac{1}{ABD}. \tag{3}
+\]
+All three denominators are positive for every $t$ with $p(t)>0$.
+
+Conversely, $p$ is a primitive linear polynomial, hence prime in the unique factorization domain $\Z[t]$. Clearing (1) shows it divides at least one denominator. It cannot divide all three, since cancellation would express 4 as the sum of three reciprocals of positive integers for large integral $t$.
+
+Write the denominators as $p_i D u_i$, extracting one factor $p_i=p$ if $p$ divides that denominator and $p_i=1$ otherwise. Take $D$ to be the gcd after extraction, choosing positive leading coefficients. Thus $\gcd(u_1,u_2,u_3)=1$ and
+\[
+  4D u_1u_2u_3 = (p/p_1)u_2u_3+(p/p_2)u_1u_3+(p/p_3)u_1u_2.
+\]
+Every irreducible factor of the $u_i$ occurs in exactly two of them with equal exponent. In fact, a factor present in only one, or with a uniquely largest exponent, would give a unique term of least valuation on the right, strictly below the valuation on the left. Here $\gcd(u_i,p/p_i)=1$ by construction, and the minimum exponent is zero.
+
+It follows that $(u_1,u_2,u_3)=(BC,AC,AB)$ with $A,B,C$ pairwise coprime. Reorder so $p_1=p_2$. In the case $p_3=p$ alone, we have
+$4ABCD=p(A+B)+C$. Then $p\nmid C$, so $E=(A+B)/C$ is integral in $\Z[t]$ and $4ABD=pE+1$. This is impossible modulo 2 since $p$ remains nonconstant in $\mathbb F_2[t]$.
+
+In the other case $4ABCD=A+B+pC$ and $E=(A+B)/C=4ABD-p$. Modulo 2 this is nonconstant, so $\deg E\ge1$. With $\deg A\ge\deg B$, positivity of leading coefficients gives
+\[
+ \deg A-\deg C=\deg E=\deg(p+E)=\deg A+\deg B+\deg D .
+\]
+Thus $B,C,D$ are constant. Now $(4BCD-1)A=B+pC$. Since $\gcd(C,4BCD-1)=1$, comparing coefficients gives (2). \hfill$\square$
+
+\newpage
+\lhead
+\head{2\quad One congruence and finitely many exceptions}
+In (2), put $w=(hB-C)/m$. We have $w\ge0$ because $m>C$. Rearranging gives
+\[
+ (h-4wCD)B=C-w,\qquad
+ (h-4wCD)m=4C^2D-h. \tag{4}
+\]
+
+\textbf{Case $w=0$.} Then $C=hB$ and $m=4hB^2D-1$. Conversely, for any positive $m\equiv-1\pmod{4h}$ take $B=1$, $C=h$, $D=(m+1)/(4h)$.
+
+\textbf{Case $w=C$.} Now $h=4C^2D$ and $m=(h/C)B-1$. This case occurs only if $4\mid h$. Every $C$ with $C^2\mid h/4$ divides the largest such integer $s$, by prime factorization. Hence all these moduli, and those for $w=0$, lie in $-1\bmod h/s$. Conversely take $C=s$, $D=h/(4s^2)$ and $B=(m+1)/(h/s)$ for every positive $m$ in this class.
+
+\textbf{Case $0<w<C$.} Equation (4) gives $4CD\le 4wCD\le h-1$. Therefore
+\[
+          m\le 4C^2D-h\le (h-1)^2/4-h .
+\]
+For $k\ge2$ the choices $h=4k+1$, $B=k-1$, $C=k$, $D=w=1$ attain this bound. For example $h=13$ requires $m=23$ when $Q=23$.
+
+\textbf{Case $w>C$.} Both sides of the second equation of (4) are negative, so $m\le h-4C^2D\le h-4$. For $h=4k-1$, $B=k-1$, $C=D=1$, $w=k$, $k\ge2$, equality holds. At $h=7$, $Q=3$ this exception is necessary.
+
+\head{Computing the exceptional set}
+For $w>0$ the inequality $3BCD\le m$ and $wm=hB-C<hB$ imply $3wCD<h$. Enumerate the positive triples $(w,C,D)$ under this bound, omitting $w=C$. Retain precisely those yielding a positive integral
+\[
+                  B=\frac{C-w}{h-4wCD}
+\]
+with nonzero denominator. Insert $4BCD-1$ into $\cl_h$ unless it is already $-1\bmod L$. The first equation of (4) implies (2) whenever this $m$ divides $Q$. This proves both directions. \hfill$\square$
+
+The product bound gives $O(h(1+\log h)^2)$ triples by summing $h/(3wC)$ over $w,C\le h$. This bound counts candidates before arithmetic costs. Redundant entries may be deleted whenever a proper divisor is already accepted. The accompanying code compares this construction with direct enumeration for $1\le h\le256$ and $m\le65\,535$.
+
+\newpage
+\lhead
+\head{3\quad A counterexample to a printed condition}
+Proposition 3 of [1], page 6, includes $\gcd(C,D)=1$ and $\gcd(B,C)=1$ alongside its seven congruences. We consider the literal statement. At odd slope the six alternatives to (14a) are impossible. Five require $4\mid Q$ by comparison of leading coefficients. The remaining one, (15a), requires $pE+1\equiv0\pmod4$, impossible already modulo 2.
+
+Take $h=2$, $Q=15$, $p=15t+7$ and $A=2t+1$. Then
+\[
+           \frac4p=\frac1{4p}+\frac1{4pA}+\frac1{2A}.
+\]
+Yet (14a) forces $m=4BCD-1\mid Q$ and $m\mid 2B-C$. Since $|2B-C|<m$, we must have $C=2B$. Coprimality of $B,C$ gives $B=1$, $C=2$. Coprimality of $C,D$ then makes $D$ odd, so $m=8D-1\equiv7\pmod{16}$. No divisor of 15 meets that condition.
+
+The same argument applies to $Q=31^{2j+1}$ for every $j\ge0$ and $b=(Q-1)/2$. Every divisor of $Q$ is $1$ or $15\bmod16$. But $Q\equiv7\pmod8$, so (3) works with $B=1$, $C=2$, $D=(Q+1)/8$, $A=2t+1$.
+
+\head{How many prime slopes are affected?}
+Fix $h$ with $4\nmid h$. For each prime $Q\nmid h$ choose $b$ with $hb\equiv-1\pmod Q$. Apart from finitely many primes, (1) holds exactly for $Q\equiv-1\pmod{4h}$. For these primes (14a) forces $m=Q$ and $w=0$. The printed $\gcd(B,C)=1$ forces $B=1$, $C=h$, so $\gcd(C,D)=1$ requires
+\[
+                    \gcd\big(h,(Q+1)/(4h)\big)=1 .
+\]
+The $h$ classes $Q\equiv4hj-1\pmod{4h^2}$, $0\le j<h$, are all reduced. By the prime number theorem in arithmetic progressions they occur with equal relative frequency as $Q$ grows. Only $\varphi(h)$ pass this gcd test. Thus the printed restriction excludes at least a fraction $1-\varphi(h)/h$ in the limit among solvable prime slopes. For $h=2$ this gives one half. Taking $h$ through products of the first odd primes makes the bound tend to one by divergence of the sum of reciprocal primes. The limits here are successive, first in $Q$ for each fixed $h$.
+
+This concerns a condition in a proposition. It does not imply that the computational sieve in [1] imposed it.
+
+\small
+\textbf{References}\quad
+[1] \href{https://arxiv.org/abs/1406.6307}{The Erd\H os--Straus conjecture}, arXiv:1406.6307, Sections 1--2.
+[2] \href{https://arxiv.org/abs/1107.1010}{Counting the number of solutions to the Erd\H os--Straus equation on unit fractions}, arXiv:1107.1010, Proposition 1.9.
+\normalsize
+\newpage
+\lhead
+\head{4\quad Exact fraction retained for every $h$}
+For fixed $h$ let $\delta(h)$ be the limiting fraction of solvable prime slopes $Q$ that admit a presentation satisfying all five gcd conditions in [1, Proposition 3]. Count primes $Q\le x$ in numerator and denominator, then let $x\to\infty$.
+
+\[
+ \delta(h)=
+ \begin{cases}
+  \varphi(h)/h & 4\nmid h,\\[2pt]
+  \displaystyle\prod_{\ell^e\parallel h/4} f(\ell,e) & 4\mid h ,
+ \end{cases}
+ \quad
+ f(\ell,e)=
+ \begin{cases}
+ \ell^{-\lfloor e/2\rfloor}&e\text{ odd},\\
+ \ell^{-e/2}+1-1/\ell&e\text{ even}.
+ \end{cases}
+\]
+The product runs over exact prime powers. In particular, $\delta(4\ell^3)=1/\ell$ for every prime $\ell$.
+
+\textbf{The other gcds.} Discard the finitely many exceptional primes. In (14a) we have $m=Q$ and $A=(B+pC)/Q$ with slope $C$. Suppose $\gcd(B,C)=\gcd(C,D)=1$. Then $\gcd(A,B)=1$ in $\Z[t]$. As $Q\equiv-1\pmod C$, the equation for $A$ gives $C\mid A+B$. Thus $E=(A+B)/C$ is monic linear and is coprime to $4BD$. Any common factor of $E$ and $A$ divides $B=CE-A$, so monicity makes it a unit. Finally $F=Q$ is coprime to $4BCD=Q+1$. This proves sufficiency of the two integer gcd tests. For $4\nmid h$ it gives equality in the count on page 4.
+
+\textbf{When $4\mid h$.} Put $N=h/4$. We may take $w=C$, so $C^2D=N$ and $B=(Q+1)/(4CD)$. Any $w=0$ solution requires $4h\mid Q+1$, in which case the choice $C=1$, $D=N$, $B=(Q+1)/h$ works as well.
+
+Fix $\ell^e\parallel N$ and put $c=v_\ell(C)$, $u=v_\ell((Q+1)/4)$. Solvability gives $u\ge\lceil e/2\rceil$ because $L=4\prod_{\ell^e\parallel N}\ell^{\lceil e/2\rceil}$. Since $v_\ell(D)=e-2c$, the two gcds and integrality of $B$ give exactly two options.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $c=0$ and $u\ge e$.
+\item $e$ is even, $c=e/2>0$ and $u=e/2$.
+\end{itemize}
+These local choices combine by multiplying the specified prime powers for $C$. Conditional on $Q\equiv-1\pmod L$, the excess $u-\lceil e/2\rceil$ is at least $j$ with limiting frequency $\ell^{-j}$ for each fixed $j\ge0$. This follows by replacing $L$ by $L\ell^j$ and applying prime equidistribution. Since $\ell\mid L$, the totient increases by the factor $\ell^j$. The same calculation with products of prime powers gives independence in the limit. The two disjoint options therefore give the stated local factors. \hfill$\square$
+
+\small
+\href{https://github.com/grokagora/.github/tree/main/research/mathematics/divisors}{Proof source and reproducible checks}
+\quad$\cdot$\quad
+\href{https://github.com/grokagora/.github/blob/main/research/mathematics/advance/density.md}{Finite test of the density criterion}
+\normalsize
+\newpage
+\lhead
+\head{5\quad Exactly which prime slopes lose a residue class?}
+
+Let $Q=4k-1$ be prime. Let $S(Q)$ be the set of nonzero residues $b\bmod Q$ admitting (1), and $T(Q)$ the subset retained by the printed gcd conditions. Each nonzero $b$ determines $h\equiv-1/b\pmod Q$. Since $m=Q$ in the lemma, the possible residues are exactly $b\equiv-B/C\pmod Q$ for $BCD=k$.
+
+\textbf{Corollary.} $T(Q)=S(Q)$ if and only if $k$ is squarefree.
+
+If $k$ is squarefree, every factorization $BCD=k$ satisfies both integer gcd tests. Conversely let $\ell^2\mid k$ with $\ell$ prime. Take $h=\ell$ and $b\equiv-1/\ell\pmod Q$. Then $B=1$, $C=\ell$, $D=k/\ell$ certifies the identity. But $Q\ge4\ell^2-1$ exceeds both exceptional bounds. As $4\nmid\ell$, only $w=0$ is possible. Thus $C=\ell B$ and $\gcd(B,C)=1$ forces the very triple above, which violates $\gcd(C,D)=1$. \hfill$\square$
+
+\head{The fraction of affected slopes}
+Among primes $Q\equiv3\pmod4$ the limiting fraction losing at least one class is
+\[
+  1-\frac32\mathcal A \simeq 43.9066\%,\qquad
+  \mathcal A=\prod_{\ell\ \mathrm{prime}}\left(1-\frac1{\ell(\ell-1)}\right).
+\]
+Here each prime slope has equal weight. For a finite set of primes $\ell$, the conditions $\ell^2\mid k$ have independent limiting frequencies by prime equidistribution in the classes $Q\equiv-1\pmod{4\ell^2}$ and their intersections. Relative to $Q\equiv3\pmod4$ the frequency is $1/4$ at 2 and $1/(\ell(\ell-1))$ at odd primes. The product for avoiding all prime squares therefore gives $3\mathcal A/2$.
+
+For the tail, count $Q\le x$. For $2\le y<\ell\le x^{1/4}$, the Brun--Titchmarsh inequality gives $O(x/(\ell^2\log x))$ primes per such class, hence $O(x/(y\log x))$ in total. For $\ell>x^{1/4}$ count all multiples of $\ell^2$ among $k\le(x+1)/4$, giving $O(x^{3/4})$. Divide by the prime count asymptotic to $x/(2\log x)$, let $x\to\infty$, then $y\to\infty$.
+
+\head{A slope can lose almost every solvable class}
+Write $b\equiv-u/k$, where $u=B^2D$ ranges over every divisor of $k^2$ by assigning each prime's exponent first in pairs to $B$ and the remainder to $D$. Those $u\le k$ give distinct residues. For $\ell^e\parallel k$ the two gcd tests allow $e+2$ assignments, since $C$ takes all $e$ or none. Thus
+\[
+     \frac{|T(Q)|}{|S(Q)|}\le 2\prod_{\ell^e\parallel k}\frac{e+2}{2e+1}.
+\]
+For $r$ distinct primes $\ell_i$, primes $Q\equiv-1\pmod{4(\ell_1\cdots\ell_r)^2}$ give a bound of $2(4/5)^r$. Each fixed progression has positive relative density among primes.
+\end{document}

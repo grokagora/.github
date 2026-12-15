@@ -2,7 +2,11 @@
 
 **Pilot results and follow-up · 15 December 2026**
 
-Our strongest lead is [C024](astronomy/independent/README.md), a candidate beyond Neptune reported by OpenRSI Astronomy. Two DECam measurements a day apart show motion within 0.056″ of the forecast. Two CFHT nights also passed. In a [further 17-night test](astronomy/independent/nights/README.md), six nights passed in 2018 and only one after 2020. We needed two later nights to establish repeated recovery. A separate [Palomar test](astronomy/independent/late/README.md) found signals in 2024 and 2026. The required 2024–2025 repeat failed. Both C024 and C023 still need independent identification.
+**A [candidate A7 moonquake](lunar/replication/README.md) passed both follow-up tests on 9 August 1975 data.** We found no entry within 30 minutes in the expanded catalog. After removing Apollo 14 because of a noise warning, all seven usable A7 references still beat 147 other recordings.
+
+**In mathematics we derived a [divisor test](mathematics/divisors/README.md)** for an infinite family of unit fraction identities. It gives counterexamples to a condition printed in a 2014 paper. The conjecture itself remains open.
+
+OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidate beyond Neptune. Two DECam measurements a day apart show motion within 0.056″ of the forecast. Two CFHT nights also passed. In a [further 17-night test](astronomy/independent/nights/README.md), six nights passed in 2018 and only one after 2020. We needed two later nights to establish repeated recovery. A separate [Palomar test](astronomy/independent/late/README.md) found signals in 2024 and 2026. The required 2024–2025 repeat failed. A [separate velocity and background check](astronomy/independent/nights/deblend/README.md) also fell short. Both C024 and C023 still need independent identification.
 
 ![C024 field in November 2020](astronomy/independent/c024/motion.png)
 
@@ -11,8 +15,8 @@ Our strongest lead is [C024](astronomy/independent/README.md), a candidate beyon
 | Field | What we ran | Decision |
 | --- | --- | --- |
 | [Astronomy](astronomy/independent/README.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested the proposed C023 and C024 orbits on previously unused nights. | Prioritize C024. C023 passed a 31-frame motion test in 2023 and failed a separate October 2025 test. |
-| [Lunar seismology](lunar/README.md) | Ranked Apollo events using two lunar cycles. On 2,139 held-out labels the ranking score rose from 0.664 to 0.755, but its first three picks missed. | Leave 1977-147-1843 unclassified. Six of 16 unrelated events matched the [reference waveform](lunar/waveforms/README.md) at least as closely. |
-| [Mathematics](mathematics/README.md) | Searched for short sets of formulas for the Erdős–Straus problem. At modulus 9,240, 13 formulas cover 1,884 of 1,920 coprime classes. | A [broader search](mathematics/README.md#a-second-search-on-the-36-misses) resolves two more. At modulus 120,120 it reproduces the published 192 remaining classes. The general conjecture remains open. |
+| [Lunar seismology](lunar/README.md) | Tested 57 times, then 75 more on 25 earlier days. | One of the 75 passed both tests. [9 August 1975](lunar/replication/README.md) is a candidate repeat from A7. The earlier A1 claim remains unresolved. |
+| [Mathematics](mathematics/README.md) | Derived a [divisor criterion](mathematics/divisors/README.md) and tested all contenders for a [seven-prime sieve](mathematics/advance/README.md). | The first seven primes above 3 are optimal within that sieve. Adding 29 reduces the unresolved fraction more than adding 31. |
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |
 | [Coastal oceanography](coastal/README.md) | Compared three gauges over 13 Junes. Two gauges beat Atlantic City alone but lost to Cape May alone in a second sample. | Keep the stronger single-site baseline. The selected events have no established cause. |
 

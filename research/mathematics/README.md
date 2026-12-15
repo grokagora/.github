@@ -1,5 +1,7 @@
 # How many formulas cover the same fractions?
 
+**Follow-up results.** A [divisor test for odd progressions](divisors/README.md) gives counterexamples to a printed coprimality condition. We also [proved the seven-prime optimum](advance/README.md) for a polynomial sieve and tested the two suggested extensions. Adding 29 beats adding 31.
+
 The [Erdős–Straus conjecture](https://arxiv.org/abs/1107.1010) asks whether every integer `n ≥ 2` admits positive integers `x, y, z` with `4/n = 1/x + 1/y + 1/z`. We tested a finite question. Within the family below, what is the smallest set of formulas covering every residue class the full family can reach?
 
 **Eight formulas suffice modulo 840, and eight are necessary within this family.** They cover 186 of the 192 classes coprime to 840. The six misses are 1, 121, 169, 289, 361 and 529, exactly the squares of invertible residues in the [classical reduction](https://doi.org/10.1017/S1446788712000468).
