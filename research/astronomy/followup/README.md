@@ -1,5 +1,7 @@
 # Earlier images support C024 and rule out a tempting match for C224
 
+**[Follow-up measurements](../independent/README.md)** · Four additional nights from CFHT and DECam support the proposed C024 path. Identification remains open.
+
 We found three peaks consistent with **C024** on two earlier nights. If the association holds, the observed span grows from 385 to 1,081 days. The brightest apparent match for **C224** recurs at the same sky position a year later. We reject it as evidence of motion. Neither result establishes a discovery.
 
 ## How we chose the fields

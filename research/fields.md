@@ -2,17 +2,15 @@
 
 **Pilot results and follow-up · 15 December 2026**
 
-Our strongest lead is a [possible earlier sighting of C023](astronomy/lead.md), an object already proposed by the OpenRSI Astronomy team. Their archive lists two October 2017 images without a detection. We found two sources moving as expected and used them to predict positions on two other nights. The match warrants an independent check before anyone claims an identification.
+Our strongest lead is [C024](astronomy/independent/README.md), a candidate beyond Neptune reported by OpenRSI Astronomy. Four additional nights support its path. Two DECam measurements a day apart show motion within 0.056″ of the forecast. CFHT observations also passed on two nights. Both C024 and C023 still need independent identification.
 
-A second [archival search](astronomy/followup/README.md) turned up three possible earlier observations of C024. Two of them show motion over 23.57 minutes, within 0.083″ of the predicted displacement. If all three belong to C024 the observed span would grow from 385 to 1,081 days. We rejected a possible C224 match after it reappeared at the same sky position a year later.
-
-![Two exposures of the C023 field](astronomy/pixels/motion.png)
+![C024 field in November 2020](astronomy/independent/c024/motion.png)
 
 ## Five fields tested
 
 | Field | What we ran | Decision |
 | --- | --- | --- |
-| [Astronomy](astronomy/lead.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested C023 in separate DECam observations. | Prioritize C023 and C024 for independent astrometry. [Six other C023 images](astronomy/validation/README.md) missed the predicted position. All orbit checks are retrospective. |
+| [Astronomy](astronomy/independent/README.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested the proposed C023 and C024 orbits on previously unused nights. | Prioritize C024. C023 passed a 31-frame motion test in 2023 and failed a separate October 2025 test. |
 | [Lunar seismology](lunar/README.md) | Ranked Apollo events using two lunar cycles. On 2,139 held-out labels the ranking score rose from 0.664 to 0.755, but its first three picks missed. | Leave 1977-147-1843 unclassified. Six of 16 unrelated events matched the [reference waveform](lunar/waveforms/README.md) at least as closely. |
 | [Mathematics](mathematics/README.md) | Searched for short sets of formulas for the Erdős–Straus problem. At modulus 9,240, 13 formulas cover 1,884 of 1,920 coprime classes. | A [broader search](mathematics/README.md#a-second-search-on-the-36-misses) resolves two more. At modulus 120,120 it reproduces the published 192 remaining classes. The general conjecture remains open. |
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |

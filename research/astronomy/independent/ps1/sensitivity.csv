@@ -1,0 +1,5 @@
+candidate,test,nights,score,strongest_control,controls_at_least_as_high
+C023,midpoint,22,1.63427,0.66753,0
+C023,split,22,1.63427,0.39005,0
+C024,midpoint,14,1.80366,0.78021,0
+C024,split,14,1.80366,0.73860,0
