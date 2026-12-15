@@ -17,7 +17,7 @@ def key(row):
 
 
 def masked(rows, planned):
-    included = [r for r in rows if r['center'] and not r['omit']]
+    included = [r for r in rows if r['center'] and math.isfinite(float(r['center'])) and not r['omit']]
     weight = sum(float(r['weight'])**2 for r in included)
     score = None
     if len(included) >= 32 and weight >= .5 * planned:
@@ -40,6 +40,9 @@ def evaluate():
         summaries = list(csv.DictReader(stream))
     for summary in summaries:
         year = summary['year']
+        if not summary['center']:
+            yield [year, '', '', '', '', '', '']
+            continue
         grid = groups[year]
         planned = sum(float(r['weight'])**2 for r in grid[0, 0])
         if any(len(rows) != 64 for rows in grid.values()):

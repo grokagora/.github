@@ -4,7 +4,13 @@
 
 These results concern the association of existing observations. Both candidates still need an independent reduction and a check of current identifications. We have made no submission or discovery claim.
 
-## Only one of ten later nights passed
+## Palomar picked up a signal in 2024 and 2026
+
+In [192 ZTF images](late/README.md) we combined exposures along the predicted path. The annual scores were 8.31, 2.28 and 6.84, respectively, against a threshold of 5. Both passing years beat all 120 comparison paths. Only 2024 also passed in two separate sky regions. **The required 2024–2025 repeat failed.** The 2026 images were a separate test. The next step is a direct motion measurement on [two new nights](late/windows/README.md).
+
+![Three annual stacks along the C024 forecast with the scores for shifted comparison paths](late/ztf/stacks.png)
+
+## Only one of ten later DECam nights passed
 
 In [17 further DECam nights](nights/README.md), C024 passed on six of seven dates in 2018. On 12 October the measured motion over an hour differed from the prediction by 0.102″. These dates lie within the original time span.
 
