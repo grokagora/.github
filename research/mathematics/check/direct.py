@@ -85,6 +85,8 @@ if __name__ == "__main__":
     path = Path(__file__).resolve().parents[1] / "advance/results.csv"
     with path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
+    rows.append({"primes": "5 7 11 13 17 19 29 31", "period": 34880085240, "survivors": 2947221,
+                 "sha256": "57d1b50deed589825df1edf1a7e93cd0700b7fe93644095a8a2472b3550f0482"})
     for row in sorted(rows, key=lambda x: -int(x["period"])):
         primes = tuple(map(int, row["primes"].split()))
         expected = (int(row["period"]), int(row["survivors"]), row["sha256"])
