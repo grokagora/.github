@@ -467,6 +467,148 @@ def casey():
     assert [values(r, metrics) for r in exception] == [(65, 56, 30), (63, 56, 32)]
     print("Casey B, 20Plus, trees at 10%, ten-minute quotas", *[r["any"] for r in exception])
 
+    casey_breadth(rows, days)
+
+
+def casey_breadth(original, days):
+    keys = "family method policy budget observer gap"
+    breadth = table("casey-breadth", keys, 216)
+    reserve = table("casey-reserve", keys, 72)
+    random = table("casey-random", "observer budget policy gap", 54)
+    gaps = (30, 60, 300)
+    groups = {"A": (56, 32, 15), "B": (500, 305, 90)}
+    subjects = list(product(("trees", "logistic"), ("current", "relative"), ("A", "B")))
+    below = {"A": 0, "B": 0}
+    outcomes = "reached days_hit first_hit groups_hit group_first_hit"
+
+    def check_targets(series, observer, support):
+        previous = None
+        for row, total in zip(series, groups[observer]):
+            reached, dates, first, touched, starts = map(float, values(row, outcomes))
+            assert row["selected"] == support["selected"]
+            assert 0 <= first <= dates <= support["days"]
+            assert dates <= touched <= min(total, reached) and reached <= support["annotations"]
+            assert first <= starts <= touched
+            if previous:
+                assert values(previous, "reached days_hit first_hit") == values(
+                    row, "reached days_hit first_hit"
+                )
+                assert touched <= float(previous["groups_hit"]) and starts <= float(
+                    previous["group_first_hit"]
+                )
+            previous = row
+
+    for (family, method, observer), budget in product(subjects, BUDGETS):
+        for policy in ("uniform", "file", "month", "reserve"):
+            key = family, method, policy, budget, observer
+            scope = "file" if policy == "reserve" else policy
+            baseline = original[family, method, scope, budget, observer, "both"]
+            data = reserve if policy == "reserve" else breadth
+            series = [data[key + (gap,)] for gap in gaps]
+            support = series[1]
+            assert support["days"] == days[observer, family, scope]["days"]
+            assert values(support, "selected annotations") == values(
+                baseline, "selected annotations"
+            )
+            for row, count in zip(series, groups[observer]):
+                assert values(row, "days annotations") == values(support, "days annotations")
+                assert row["groups"] == count
+            check_targets(series, observer, support)
+            if policy == "reserve":
+                continue
+            assert support["reached"] == baseline["any"]
+            means = [random[observer, budget, policy, gap] for gap in gaps]
+            check_targets(means, observer, support)
+            assert support["reached"] > float(means[1]["reached"])
+            below[observer] += support["days_hit"] < float(means[1]["days_hit"])
+
+    assert below == {"A": 24, "B": 1}
+    print("Casey original queues above random mean on marks 72/72. Below mean on dates", below)
+    casey_exchanges(breadth, subjects)
+    casey_reserve(breadth, reserve, subjects)
+
+
+def casey_exchanges(breadth, subjects):
+    exchange = table("casey-exchanges", "family method budget observer before after", 48)
+    pairs = (("uniform", "file"), ("file", "month"))
+    example = [
+        values(breadth["logistic", "relative", policy, 10, "B", 60], "reached days_hit first_hit")
+        for policy in ("uniform", "file", "month")
+    ]
+    assert example == [(447, 34, 15), (507, 32, 13), (677, 30, 14)]
+    change = exchange["logistic", "relative", 10, "B", "uniform", "file"]
+    assert values(change, "dates_added dates_lost") == (1, 3)
+    counts = {}
+    for (before, after), budget in product(pairs, BUDGETS):
+        same_dates = []
+        changes = []
+        for family, method, observer in subjects:
+            row = exchange[family, method, budget, observer, before, after]
+            left, right = [
+                breadth[family, method, p, budget, observer, 60] for p in (before, after)
+            ]
+            for field, prefix in (("days_hit", "dates"), ("first_hit", "firsts")):
+                added, lost = row[prefix + "_added"], row[prefix + "_lost"]
+                assert 0 <= lost <= left[field] and 0 <= added <= right[field]
+                assert left[field] - lost == right[field] - added
+                assert left[field] + added <= left["days"]
+            if row["dates_added"] == row["dates_lost"] > 0:
+                same_dates.append(row["dates_added"])
+            changes.append(tuple(right[k] - left[k] for k in ("reached", "days_hit", "first_hit")))
+
+        counts[before, budget] = [
+            (sum(d > 0 for d in diffs), diffs.count(0), sum(d < 0 for d in diffs))
+            for diffs in zip(*changes)
+        ]
+        if budget == 10:
+            assert same_dates == ([1, 1, 1] if before == "uniform" else [2])
+            if before == "uniform":
+                assert sum(d < 0 and f < 0 for _, d, f in changes) == 1
+            print(
+                f"Casey {before} to {after}, 10%, wins/ties/losses for marks, dates and firsts",
+                *counts[before, budget],
+            )
+    assert counts == {
+        ("uniform", 5): [(8, 0, 0), (2, 4, 2), (5, 1, 2)],
+        ("uniform", 10): [(8, 0, 0), (0, 6, 2), (3, 3, 2)],
+        ("uniform", 20): [(8, 0, 0), (2, 4, 2), (5, 3, 0)],
+        ("file", 5): [(5, 1, 2), (2, 4, 2), (2, 1, 5)],
+        ("file", 10): [(8, 0, 0), (5, 1, 2), (6, 0, 2)],
+        ("file", 20): [(8, 0, 0), (5, 2, 1), (6, 2, 0)],
+    }
+    for gap, losses in ((30, 8), (60, 3), (300, 2)):
+        differences = [
+            breadth[f, m, "file", 10, o, gap]["groups_hit"]
+            - breadth[f, m, "uniform", 10, o, gap]["groups_hit"]
+            for f, m, o in subjects
+        ]
+        assert sum(d < 0 for d in differences) == losses
+
+
+def casey_reserve(breadth, reserve, subjects):
+    passed = []
+    for budget in BUDGETS:
+        results = []
+        monthly = []
+        for family, method, observer in subjects:
+            new = reserve[family, method, "reserve", budget, observer, 60]
+            file = breadth[family, method, "file", budget, observer, 60]
+            month = breadth[family, method, "month", budget, observer, 60]
+            results.append(
+                (
+                    new["reached"] > file["reached"],
+                    new["days_hit"] >= file["days_hit"],
+                    new["first_hit"] >= file["first_hit"],
+                )
+            )
+            monthly.append(new["reached"] - month["reached"])
+        passed.append(sum(all(result) for result in results))
+        if budget == 10:
+            assert [sum(col) for col in zip(*results)] == [7, 7, 5]
+            assert (min(monthly), max(monthly)) == (-79, -19)
+    assert passed == [3, 4, 7]
+    print("Casey reserve rule, comparisons meeting all three criteria at 5%, 10% and 20%", passed)
+
 
 def cape():
     stamps = table("cape/timestamps", "day", 17)
