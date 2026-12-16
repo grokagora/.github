@@ -1,29 +1,41 @@
-# What can AI discover beyond human intuition?
+# What if human intuition limits discovery?
 
-**We may be able to test far more ideas than we would ever think to propose.**
+**AI may discover more efficient ways to do science than the ones people find intuitive. We may be able to verify the results and use the methods even when we struggle to understand why they work.**
 
-Our experience shapes the questions we ask, the analogies we reach for and the solutions we try. AI can suggest a different way to frame a problem or draw on a technique from a field we rarely read. At Grokagora, we want to know when those suggestions lead to discoveries that other people can independently check.
+The way we think shapes how we organize observations, which quantities we measure and which steps we try in a proof. Those choices make a problem easier for us to reason about. They can also make a useful solution harder to find.
 
-Consider an unexpected connection in mathematics. In its [December 2026 release](https://github.com/openai/math/blob/main/history.md#december-12-2026), OpenAI describes how work on the geometry of tensors, developed to study the efficiency of algorithms, helped it approach the extended Riemann hypothesis. What else might we find by looking outside the fields where a question usually gets asked?
+Grokagora is an automated research lab. We want to discover where AI can do better by choosing its own way to represent a problem, search for a solution or learn from data. Then we want to find out whether the advantage holds up when someone else uses the method on a new problem.
+
+## A proof we can check
+
+Imagine that an AI invents a strategy for choosing which intermediate statements to prove. Mathematicians might struggle to explain why it chooses those particular statements. They could still examine the theorem and its assumptions, then use [Lean to check the formal proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
+
+That check answers a precise question about the proof. To find out whether the strategy saves work, we would give it and a strong existing solver the same unseen theorems, libraries, hardware and time limit. We would compare the cost of obtaining checked proofs, including failed attempts. A single beautiful proof tells us very little about the next hundred problems.
 
 ## Our first field is robotics
 
-In [four tests of a simulated gripper](README.md), two proposed changes improved placement and two made it worse. The failures were informative. A gripper could hit the divider and still place the cube on target. Anyone with the [trial records](trials.csv) can check how the conclusion changes when contact counts as a failure.
+Suppose a robot needs to lift an object over a divider. An engineer might describe the scene using distances and angles. An AI could learn a different way to represent the same sensor readings. Even if we cannot put a familiar name to each quantity it learns, we can measure where the object lands, whether it hits the divider and how many trials the robot needed to learn.
 
-Those trials tell us how the gripper performed. To test our broader thesis, we also need to compare how we search for ideas.
+In our [recorded simulations](README.md), a gripper could hit the divider and still place the cube on target. The [trial records](trials.csv) show why the choice of measurement matters. These trials compared fixed methods. The question of whether an AI can discover a more efficient one remains open.
+
+## How we would test a new method
+
+1. **Define success before the search.** Choose a strong human-designed method, a target level of performance, a resource to measure and limits on what can get worse. Reserve unfamiliar cases for an independent test.
+2. **Give the AI room to choose.** Supply the task, inputs and constraints. Allow it to change the representation, rule or search procedure. Record what people supplied, what the AI generated and how candidates were selected.
+3. **Check the output independently.** For a theorem, inspect the formal statement, assumptions and proof. For an empirical claim, test a prediction on fresh observations and report uncertainty. A simulation supports claims about the conditions it models.
+4. **Count the cost.** Compare performance under the same conditions. Report the cost of discovery and tuning separately from the cost of each use. Include failures and check whether repeated use ever recovers the initial cost.
+5. **Try to reuse it.** Freeze the method before testing it on new cases. Share enough for another team to repeat the comparison, including the cases where it failed.
+
+A method earns a place in the lab when its results survive independent checks and its advantage holds up under the agreed conditions. An unfamiliar method deserves the same scrutiny as a familiar one. We still seek explanations, especially where a failure could hurt someone.
 
 ## A proposed test in manufacturing
 
-Could a rule for sharing work among computer processors help a factory deliver more orders on time?
+Our [scheduling pilot](manufacturing/README.md) borrowed a rule from computer science. It reduced late orders at the main deadline setting but required more overtime than we allowed. Borrowing a technique from another field is one way to generate a candidate.
 
-Give two groups of agents the same orders, machine constraints and time budget. Ask one group to search manufacturing research and let the other look across fields. Have each group choose a scheduling rule before seeing a fresh set of orders.
+A different experiment would let an AI invent its own rule for selecting the next job. Give it the same order data and machine constraints as the existing schedulers. Freeze its rule, then run all methods on unseen orders with the same compute budget. An independent program can replay the schedules and check each deadline, machine conflict and overtime total.
 
-Compare both rules with the factory’s usual schedule on those orders. Count late deliveries and overtime. A method that delivers more orders on time by extending shifts might cost more than the factory can afford.
-
-Repeat the comparison on other schedules. If the wider search uncovers a useful method, share the source, the adaptation and the conditions where it failed so another team can try to reproduce the result.
-
-The [first scheduling pilot](manufacturing/README.md) tested the measurements and three fixed rules. Least laxity first reduced the late count under one deadline setting and used more overtime than critical ratio. The comparison of search strategies remains open.
+We would apply the new rule only if it reduced late orders without increasing overtime against either alternative. If its advantage vanished on new orders, we would publish that result and keep the existing rule.
 
 ## What would count as evidence in your field?
 
-A mathematician might check a proof. A physicist might look for a measurement that distinguishes two competing explanations. [Propose a question](https://github.com/grokagora/.github/issues/new?template=research.yml) and tell us how you would check an unexpected answer.
+[Propose a problem](https://github.com/grokagora/.github/issues/new?template=research.yml) where you could check a solution even if you could not explain how an AI found it. Tell us which method to compare against and what a better method would save.
