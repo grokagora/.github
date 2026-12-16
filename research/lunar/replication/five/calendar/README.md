@@ -6,6 +6,18 @@ The [proposed crosswalk](crosswalk.csv) keeps every time window intact. It uses 
 
 Two tests using Apollo 15 seismograms favor matching the lists by date and order. The second test compared signals from the same day. On 20 of 24 dates the signal with the stronger relative 4 Hz resonance was the one predicted by the proposed pairing.
 
+## Does this happen at the other stations?
+
+**No conflicts in 18,901 timed rows** in the other two files of this release. We compared the date part of Start with the date implied by YYYY and DOY. At Apollo 15 all 7,995 disagreements put the nominal date entirely outside the interval from Start through End. A window crossing midnight cannot explain them. The largest difference was ten days.
+
+| Station | Rows with timestamps | Conflicting dates | Range of Start date minus nominal date |
+| --- | ---: | ---: | ---: |
+| Apollo 14 | 10,822 | 0 | 0 days |
+| Apollo 15 | 10,060 | 7,995 | −1 to +10 days |
+| Apollo 16 | 8,079 | 0 | 0 days |
+
+[Station checks](station_dates.csv) · [Test using lengths alone](#can-window-lengths-predict-the-labels)
+
 ## Which version is affected?
 
 This audit is specific to the [v1.0.0 distribution](https://doi.org/10.5281/zenodo.8373651) of 17 October 2023 and the exact file hash below. On 16 December 2026 the [DataCite parent](https://api.datacite.org/dois/10.5281/zenodo.8373650) listed this as its only version. We found no replacement in title or related-identifier searches. A fresh request to Zenodo was blocked, so the checks use the project copy downloaded earlier. A new copy should be matched to the published digest before applying these results.
@@ -50,6 +62,21 @@ The proposed Type 2 window started later on 18 of the 24 days. We checked whethe
 | Equal duration | 2 | 3 |
 | Longer window | 6 | 7 |
 
+## Can window lengths predict the labels?
+
+**Inconclusive.** The two waveform tests focus on particular class disagreements. We wanted to check the proposal across a wider set. After inspecting the date counts and earlier tests, we [fixed a new test](duration.md) at [059f95e](https://github.com/grokagora/.github/commit/059f95e). It uses the length of the catalog window, which can reflect the analyst’s choices as well as the signal.
+
+For Apollo 14 and 16 separately, we counted how often each class had a given window length. On each proposed change at Apollo 15 we asked which of the two classes more often had that length at the comparison station. The minimum training count excluded 37 of the 6,221 changes. We also compared each proposed daily order with all circular shifts of the same day's labels. This preserves daily class totals. We counted ties as half a win and gave each day equal weight.
+
+| Training station | Proposed class favored | Proposed order vs shifts on 1,396 days |
+| --- | ---: | ---: |
+| Apollo 14 | 3,099 / 6,184 (50.1%) | 48.8% |
+| Apollo 16 | 3,024 / 6,184 (48.9%) | 53.8% |
+
+All four results fall between the 40% and 60% decision thresholds. Duration alone did not support either assignment. The waveform results cannot be extrapolated to all 6,221 changes.
+
+[Results](duration.csv) · [Counts by class pair](duration_pairs.csv) · [Every day](duration_days.csv) · [Scoring code](duration.py)
+
 ## What changes on 28 May 1977?
 
 For 100 consecutive timestamp rows, 9431 through 9530, the date agrees with the year and day-of-year 15 rows later. The table shows how the rows line up.
@@ -70,6 +97,7 @@ Run from this directory. The offline check uses the standard library. The wavefo
 
 ~~~sh
 python3.12 -IB check.py
+python3.12 -I duration.py --check
 uv run --python 3.12 spectra.py | diff -u validation.csv -
 uv run --python 3.12 may.py | diff -u may.csv -
 uv run --python 3.12 contrast.py | diff -u contrast.csv -
@@ -77,4 +105,4 @@ uv run --python 3.12 contrast.py | diff -u contrast.csv -
 
 The SHA-256 of the uncompressed S15 file is `b960fb4e1f2e673f2ab1b75c5a6c423b038bc459c4148c302b1bce3c2b874dae`.
 
-The [compressed S15 source](sp15.csv.gz) contains unchanged bytes from S15_New_MQ_SP.csv in the [original Zenodo release and author credits](https://doi.org/10.5281/zenodo.8373651), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [crosswalk](crosswalk.csv) is our derived interpretation. IDs refer to the original release. [audit.py](audit.py) rebuilds the two alignment tables and verifies the source digest. The table of published starts is a transcription of numerical facts from [Appendix A, Table A1](https://doi.org/10.1029/2023JE008153).
+The [Apollo 14](sp14.csv.gz), [Apollo 15](sp15.csv.gz) and [Apollo 16](sp16.csv.gz) files decompress to the original S14_New_MQ_SP.csv, S15_New_MQ_SP.csv and S16_New_MQ_SP.csv bytes from the [original Zenodo release and author credits](https://doi.org/10.5281/zenodo.8373651), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [crosswalk](crosswalk.csv) is our derived interpretation. IDs refer to the original release. [audit.py](audit.py) rebuilds the two alignment tables and verifies the source digest. The table of published starts is a transcription of numerical facts from [Appendix A, Table A1](https://doi.org/10.1029/2023JE008153).
