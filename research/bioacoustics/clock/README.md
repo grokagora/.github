@@ -8,6 +8,8 @@ A list of whale call times can lose its recording name and its starting time. Ca
 
 We took 81 human annotation lists from Antarctic recordings, removed their identifiers and shifted each list by an unknown number of five-second intervals. Searching 1,113 recordings at every possible circular shift recovered **33 of 81 recording and shift pairs exactly**. All 33 wins were unique. Ten of the 48 misses had a tie for first. The most useful clue was the order of the gaps.
 
+**[What if the right recording is missing?](transfer/README.md)** We expanded the search to 2,241 hours, removed the source of each pattern and followed the one false match to five more stations.
+
 ## Where the search worked
 
 | Marked five-second clips | Queries | Recording and shift correct |

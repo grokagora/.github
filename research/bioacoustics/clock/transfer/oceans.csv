@@ -1,0 +1,11 @@
+archive,channel,method,pool,n,joint,hour
+antarctic,HDH,band,antarctic,81,33.0,33.0
+antarctic,HDH,band,mixed,81,33.0,33.0
+antarctic,HHZ,band,antarctic,81,33.0,33.0
+antarctic,HHZ,band,mixed,81,30.0,30.0
+pacific,HDH,band,mixed,19,13.0,13.0
+pacific,HDH,band,pacific,19,14.0,14.0
+pacific,HDH,wide,pacific,19,4.0,4.0
+pacific,HHZ,band,mixed,19,0.0,0.0
+pacific,HHZ,band,pacific,19,0.0,0.0
+pacific,HHZ,wide,pacific,19,0.0,0.0
