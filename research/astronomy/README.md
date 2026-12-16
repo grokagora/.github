@@ -1,5 +1,7 @@
 # Can we recover the motion of 2010 WD81 in archival images?
 
+Also in astronomy · [TESS measured drops at all 60 eclipse times predicted for TIC 233159149](variables/README.md).
+
 On 3 December 2014, Pan-STARRS1 photographed the same patch of sky four times in 50 minutes. We measured **1.77 arcseconds of motion** between the first and last exposures. The [Minor Planet Center circular](https://minorplanetcenter.net/mpec/K26/K26XG2.html) gives 1.69 arcseconds for the same interval. In the three exposures listed there, the brightest local peaks fall within 0.26 arcsecond of the published positions.
 
 2010 WD81 is a trans-Neptunian object and a dwarf planet candidate. The [account of the AI-assisted search](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) connects it to TESS TNO-2 in an [independent survey of TESS images](https://arxiv.org/abs/2611.18452). Its estimated size depends on how much sunlight it reflects. The search did not establish the existence of Planet Nine.

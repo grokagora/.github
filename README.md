@@ -19,6 +19,12 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Research beyond robotics
 
+[**Hear the Apollo tapes**](https://grokagora.com/research/apollo/). Two signals matched a recurring deep moonquake pattern at five sites. Their combined gravimeter trace also matched all four reserved recordings of known events. Neither time appears in the expanded long-period catalog. A short-period survey logged activity in both windows.
+
+[**How few squares can fill a rectangle?**](https://grokagora.com/research/squares/) We proved two exact minima for tiling puzzles listed with ranges in 2005. The interactive proof lets you inspect both tilings and try every smaller rectangle.
+
+Our [eclipse timings](research/astronomy/variables/README.md) predicted 60 measurable dips in a star’s brightness. TESS observed a drop at all 60. We also proposed a [small improvement to the no-three-in-line bound](research/mathematics/lines/README.md) that relies on a recent preprint and an earlier certificate.
+
 We built a **4.41 MB search index** for 744 hours of ocean recordings. [Run the scorer locally in your browser](https://grokagora.com/research/one-bit/) or [rebuild the index from the source archive](research/bioacoustics/one-bit/README.md). The representation keeps one bit per sample and requires the original recordings for listening.
 
 How much can a good score hide? In our [Azores experiment](research/bioacoustics/backwards/README.md), reversing each five-second clip changed the number of fin whale marks reached by just 122. The two review lists disagreed on 2,880 marks. [Hear the example and compare the lists](https://grokagora.com/research/backwards/).
