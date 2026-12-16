@@ -173,8 +173,10 @@ def check_studies():
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
                    "transfer/neighbors/verify.py", "families/check.py", "five/check.py",
                    "five/short/check.py", "five/physical/check.py", "five/gap/check.py",
-                   "five/gap/check_display.py", "five/calendar/check.py"):
-        subprocess.run([sys.executable, "-I", lunar / script], check=True)
+                   "five/gap/check_display.py", "five/calendar/check.py",
+                   "five/calendar/duration.py"):
+        args = ["--check"] if script == "five/calendar/duration.py" else []
+        subprocess.run([sys.executable, "-I", lunar / script, *args], check=True)
 
 
 if __name__ == "__main__":
