@@ -2,6 +2,8 @@
 
 **First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
+**[Which way did the pulse play?](one-bit/transfer/playback.md)** · A 500-bit rule chose the correct playback direction on 81.5% of marked clips. Across all eligible audio it scored 51.2%. [Compare seven Antarctic sites](one-bit/transfer/README.md) or [explore the review budgets](https://grokagora.com/research/one-bit/#transfer).
+
 **[A month at sea, one bit at a time](one-bit/README.md)** · A 4.41 MB index covers 535,680 clips from October 2022. [Run the calculation](https://grokagora.com/research/one-bit/) or [rebuild it from hydrophone and seismometer recordings](one-bit/replay.py).
 
 **[Whale calls in reverse](backwards/README.md)** · Reversing the sound in every five-second clip from the Azores lost 1,501 matches and added 1,379 others. The total changed by only 122. [Compare regions and listening budgets](https://grokagora.com/research/backwards/) or [replay the test](backwards/replay.py).
