@@ -2,11 +2,13 @@
 
 We tested four ways to carry a 5 cm cube over a divider in MuJoCo. All 32 runs landed the cube within 5 cm of the target. We detected divider contact in 5 runs. Checking the final position alone would have missed every difference in the placement scores.
 
-[Browse the other fields](fields.md) · [The missing hour](bioacoustics/clock/README.md) · [Whale pulse direction](bioacoustics/one-bit/transfer/playback.md) · [One bit per sample](bioacoustics/one-bit/README.md) · [Whale calls in reverse](bioacoustics/backwards/README.md) · [Which recordings reach the reviewer?](bioacoustics/README.md#which-recordings-reach-the-reviewer) · [California review windows](bioacoustics/README.md#review-windows)
+In a [separate MuJoCo follow-up](robotics/README.md), we tested three rules on the same 72 new placements. A fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree and the local rule each gave **63/72**, with nine contacts apiece. We kept the fixed margin. [Compare the three rules](https://grokagora.com/results/#clearance).
+
+[Browse the other fields](fields.md) · [Missing recordings](bioacoustics/clock/transfer/README.md) · [The missing hour](bioacoustics/clock/README.md) · [Pacific recorder audit](bioacoustics/one-bit/transfer/pacific/README.md) · [Whale pulse direction](bioacoustics/one-bit/transfer/playback.md) · [All whale studies](bioacoustics/README.md)
 
 ## Clean placements
 
-Each comparison pairs a baseline with a candidate on four scenes. The two runs in a pair share the same starting position, target, divider height and layout. Each comparison uses a different set of scenes.
+In the original 32 runs, each comparison pairs a baseline with a candidate on four scenes. The two runs in a pair share the same starting position, target, divider height and layout. Each comparison uses a different set of scenes.
 
 | Comparison | Baseline | Candidate |
 | --- | --- | --- |
@@ -47,6 +49,6 @@ These initial measurements cover one simulated object and a scripted gripper. Wi
 
 ## Cite or question a result
 
-Use [the citation file](../CITATION.cff) for the dataset description. On GitHub, press `y` while viewing the trial file to get a link to that exact revision. Include the comparison name and trial number so readers can find the pair you used.
+Use [the citation file](../CITATION.cff) for the original 16 pairs. On GitHub, press `y` while viewing the trial file to get a link to that exact revision. Include the comparison name and trial number so readers can find the pair you used.
 
 [Ask about a measurement](https://github.com/grokagora/.github/issues/new?template=question.md) or [report a discrepancy](https://github.com/grokagora/.github/issues/new?template=bug.yml).

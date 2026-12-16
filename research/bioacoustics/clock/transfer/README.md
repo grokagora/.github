@@ -45,6 +45,20 @@ The broader result was uneven. On eight Axial dates, the hour ranked first in **
 
 The method was chosen after earlier work on these archives. The hourly queries represent previously analyzed periods with a known segmentation. The omission test removes one recording at a time. It does not remove other instruments recording the same events. We need an untouched collection and independent replication to establish how often the search is reliable elsewhere.
 
+## Withholding nearby receivers
+
+After seeing the wrong recorder, we changed the set of recordings the search could choose from. We reused the original patterns and the three random partitions. In these checks the correct answer was always absent, so every accepted match was wrong.
+
+| Recordings excluded | Patterns | Wrong on split 1 | Split 2 | Split 3 | All six halves agreed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same-hour Pacific receivers, source alone elsewhere | 261 | 0 | 0 | 0 | 0 |
+| Entire archive of origin | 261 | 0 | 1 | 0 | 0 |
+| All ten receivers from the same quarter-hour | 92 | 1 | 1 | 1 | 0 |
+
+Only the 19 Pacific queries changed in the first check. Removing four or five simultaneous receivers also removed the original false match. Withholding the whole archive instead produced a new false match on an Antarctic pattern in the second split. For quarter-hour patterns, one query failed on the first split and another failed on the other two.
+
+An independent calculation using direct matrix products reproduced the 2,456 decisions across the three splits and the agreement rule. These retrospective checks reuse the same data. Returning no answers prevents false matches here, but tells us nothing about how many correct matches the rule would retain. [Compare the source-present results](https://grokagora.com/research/clock/#missing).
+
 ## Reproduce the hourly search
 
 Use Python 3.12 and NumPy 2.2.6. The [archive](hours.npz) contains ranked energy, rotated binary queries and a separate key. It contains no audio. The independent replay uses explicit integer-valued matrix products in place of Fourier correlations. It checks all three splits. The full search and first split correspond to `whole` and `20261219`. Negative indices indicate no unique answer. The North Atlantic week spans 28 March through 3 April 2009, with a fixed UTC−05 offset.

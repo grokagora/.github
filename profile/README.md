@@ -6,25 +6,27 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 [Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 
-## Seven fields under study
+## Recent findings
 
-[**Hear the Apollo tapes**](https://grokagora.com/research/apollo/). Two signals matched a recurring deep moonquake pattern at five sites. Their combined gravimeter trace also matched all four reserved recordings of known events. Neither time appears in the expanded long-period catalog. A short-period survey logged activity in both windows.
+[**What if the recording is missing?**](https://grokagora.com/research/clock/#missing) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Check what changed when we removed nearby receivers](https://github.com/grokagora/.github/blob/main/research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers).
 
-[**How few squares can fill a rectangle?**](https://grokagora.com/research/squares/) We proved two exact minima for tiling puzzles listed with ranges in 2005. The interactive proof lets you inspect both tilings and try every smaller rectangle.
+[**Can the gaps between calls recover a missing hour?**](https://grokagora.com/research/clock/) Given 1,113 Antarctic recordings, the search recovered both the recording and a simulated clock shift in **33 of 81** cases. It found 31 of the 44 patterns with at least 20 marked clips. Every pattern had a known match. [Inspect the trials](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock).
 
-[Score a month of ocean recordings in your browser](https://grokagora.com/research/one-bit/). Our **4.41 MB** index covers 744 hours. At 10% review it reached 3,260 marked fin whale pulses, compared with 3,317 for the strongest full-signal method we tested. All marks fell on five dates. [Rebuild the index](https://github.com/grokagora/.github/tree/main/research/bioacoustics/one-bit).
+[**Which recorder heard the calls?**](https://grokagora.com/research/one-bit/#pacific) Two Pacific annotation files shared 2,358 entries. A falling sweep matched the documented station on 19 of 19 selected dates, but made mistakes on ten-minute windows. Only two stations supplied marks.
 
-Earlier studies explored what happens when we [reverse the sound in every clip](https://grokagora.com/research/backwards/) and how a fixed listening budget changes [which recording dates reach a reviewer](https://grokagora.com/research/#casey-dates).
+[**Score a month of ocean sound**](https://grokagora.com/research/one-bit/). Our 4.41 MB index covers 744 hours in the Azores. At 10% review per hour it reached 3,260 marked pulses, compared with 3,317 for the strongest full-signal method. All marks fell on five dates. [None of six evaluable Antarctic sites](https://github.com/grokagora/.github/tree/main/research/bioacoustics/one-bit/transfer) met both targets.
 
-In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.
+[Which way did the pulse play?](https://grokagora.com/research/one-bit/#playback) A rule comparing 500 bits with their reverse chose chronological order on 81.48% of 78,760 marked clips. Across all eligible clips it scored 51.21%. [Compare review lists after reversing the audio](https://grokagora.com/research/backwards/) or see [which recording dates reached a reviewer](https://grokagora.com/research/#casey-dates).
 
-We found [a faster interval search](https://github.com/grokagora/.github/blob/main/research/mathematics/dual/README.md) for three unit fractions. A [separate sieve](https://github.com/grokagora/.github/blob/main/research/mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period. The Erdős–Straus conjecture remains open.
+## From Apollo tapes to square tilings
 
-We split 286 Palomar images into two groups. Each predicted the [C024 signal](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/late/ztf/motion/README.md) in the other better than all 120 comparison paths. The early prediction held up on 275 later images. Refitting on those images missed two thresholds. A [catalog search and orbital simulations](https://github.com/grokagora/.github/blob/main/research/astronomy/independent/orbit/README.md) leave the identities of C023 and C024 open.
+- [Hear two possible moonquakes](https://grokagora.com/research/apollo/). Both signals match a known pattern at five Apollo sites. A short-period survey logged activity in both windows.
+- [Check 60 eclipse predictions](https://github.com/grokagora/.github/tree/main/research/astronomy/variables). TESS recorded a dip at every usable time predicted from Palomar observations of TIC 233159149.
+- [Explore two tiling proofs](https://grokagora.com/research/squares/). Squares with sides 6 through 8 require at least 56 copies of each size. Sides 9 through 14 require 48. A 2005 table already showed how to attain both counts.
+- [Trace the C024 signal](https://github.com/grokagora/.github/tree/main/research/astronomy/independent/late/ztf/motion). The path predicted from 286 Palomar images held up on 275 later exposures. Refitting on those later images missed two thresholds. The source remains unidentified.
+- [Compare two polynomial sieves](https://github.com/grokagora/.github/tree/main/research/mathematics/period). The larger period reduced the density of remaining cases by 51.46%. The Erdős–Straus conjecture remains open.
 
-A possible moonquake on [27 May 1977](https://github.com/grokagora/.github/blob/main/research/lunar/replication/families/README.md) matched four Apollo stations. The Apollo 17 gravimeter failed to corroborate it. An [earlier signal](https://github.com/grokagora/.github/blob/main/research/lunar/replication/flanks/README.md) from August 1975 depends on a single channel for its fourth station. Both events remain candidates.
-
-[Explore the studies beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including lunar seismology, mathematics, manufacturing and coastal oceanography. Each study includes a way to check the result.
+[Explore all six fields beyond robotics](https://github.com/grokagora/.github/blob/main/research/fields.md), including manufacturing and coastal oceanography.
 
 ## Robotics is our first field
 
@@ -34,9 +36,11 @@ Across four comparisons in simulation, the cube reached its target in **32 of 32
 
 [Read the experiment](https://github.com/grokagora/.github/tree/main/research) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
 
+In a [separate MuJoCo test](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree gave **63/72** with nine contacts. We kept the fixed margin. [Compare all three rules](https://grokagora.com/results/#clearance).
+
 ## How we test a robotics lead
 
-Five agents share the work. The scout can search X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
+Five agents share the work in our internal lab. The scout searches X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
 
 <picture>
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.svg">
