@@ -1,5 +1,7 @@
 # Can timing pick out a recurring moonquake source?
 
+**[Two A74 candidates passed a five-site test](replication/five/README.md)** on 11 March 1976 and 28 May 1977. Both overlap published short-period windows. [Compare the March signal and the reference at each site](https://grokagora.com/research/apollo/).
+
 **27 May 1977.** An [A22-like match](replication/families/README.md) passed horizontal and vertical checks across the passive seismic network. The independent Apollo 17 gravimeter missed the signal despite detecting all five usable calibration events. Its status remains open.
 
 **A separate [four-station search](replication/README.md) found a candidate A7 event on 9 August 1975.** It passed both follow-up tests on a fresh set of dates. The earlier A1 candidate below remains unclassified.

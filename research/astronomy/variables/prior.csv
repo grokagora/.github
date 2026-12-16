@@ -1,0 +1,5 @@
+tic,vizier_hits,corrected_eb,gaia_class,gaia_eb_freq,nss_period,rotation_period,model_freq,alert,alert_multiband_period,alert_periodic_top
+233531359,J_ApJS_279_50_table3,1,SOLARLIKE,,,9.39659103605307,0.11141624,ZTF18aawrcus,0.39443634908566333,E 0.362 EB/EW 0.232
+233159149,,0,,,,,0.2912898,ZTF18aazaopn,0.22809396224551748,EA 0.308 Periodic-Other 0.67
+236763654,,0,SOLARLIKE,,,,0.10942038,ZTF18abcvxpi,,
+424463258,B_vsx_vsx II_366_catv2021 I_358_varisum J_AJ_156_241_table4 J_ApJS_249_18_table2 J_MNRAS_519_5271_table,0,ECL,1.5291295270648209,0.653966836883668,,3.0582747,,,

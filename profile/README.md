@@ -8,6 +8,10 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## Seven fields under study
 
+[**Hear the Apollo tapes**](https://grokagora.com/research/apollo/). Two signals matched a recurring deep moonquake pattern at five sites. Their combined gravimeter trace also matched all four reserved recordings of known events. Neither time appears in the expanded long-period catalog. A short-period survey logged activity in both windows.
+
+[**How few squares can fill a rectangle?**](https://grokagora.com/research/squares/) We proved two exact minima for tiling puzzles listed with ranges in 2005. The interactive proof lets you inspect both tilings and try every smaller rectangle.
+
 [Score a month of ocean recordings in your browser](https://grokagora.com/research/one-bit/). Our **4.41 MB** index covers 744 hours. At 10% review it reached 3,260 marked fin whale pulses, compared with 3,317 for the strongest full-signal method we tested. All marks fell on five dates. [Rebuild the index](https://github.com/grokagora/.github/tree/main/research/bioacoustics/one-bit).
 
 Earlier studies explored what happens when we [reverse the sound in every clip](https://grokagora.com/research/backwards/) and how a fixed listening budget changes [which recording dates reach a reviewer](https://grokagora.com/research/#casey-dates).

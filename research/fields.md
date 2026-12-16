@@ -2,6 +2,12 @@
 
 **Pilot results and follow-up · 16 December 2026**
 
+**[Two A74 candidates](lunar/replication/five/README.md)** matched at five Apollo sites. The two gravimeter traces together also predicted the pattern in four separate A74 recordings. Short-period activity overlaps both candidates. [Compare the signals](https://grokagora.com/research/apollo/).
+
+**[60 eclipse predictions](astronomy/variables/README.md)** from Palomar observations of TIC 233159149 held up in the TESS archive. Both surveys place the second eclipse about 24 minutes before midcycle.
+
+**[Two square tilings](mathematics/records/README.md)** attain the minimum numbers of sets. We rule out smaller counts in both cases. Separately, we propose a [301-stage finish](mathematics/lines/README.md) for the no-three-in-line puzzle.
+
 **[A month at sea, one bit at a time](bioacoustics/one-bit/README.md)** compresses a month of threshold comparisons to 4.41 MB. The index reached 3,260 marks against 3,317 for the strongest full-signal comparison on the October hydrophone data. [Score every clip in your browser](https://grokagora.com/research/one-bit/).
 
 **[Whale calls in reverse](bioacoustics/backwards/README.md)** tests a detector on seven days of Azores hydrophone recordings. At 10% review, its original and reversed lists reached 4,024 and 3,902 marked pulses. They shared 2,523. [Compare four regions](https://grokagora.com/research/backwards/) or [run the comparison](bioacoustics/backwards/replay.py).

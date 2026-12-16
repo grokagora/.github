@@ -164,9 +164,13 @@ def check_studies():
     subprocess.run([sys.executable, "-B", dual], check=True)
     batch = ROOT / "research/mathematics/batch/check.py"
     subprocess.run([sys.executable, "-B", batch, "--check"], check=True)
+    for study in ("astronomy/variables", "mathematics/records"):
+        subprocess.run([sys.executable, "-I", ROOT / "research" / study / "check.py"], check=True)
+    lines = ROOT / "research/mathematics/lines/check.py"
+    subprocess.run([sys.executable, "-I", lines, "--late"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
-                   "transfer/neighbors/verify.py", "families/check.py"):
+                   "transfer/neighbors/verify.py", "families/check.py", "five/check.py"):
         subprocess.run([sys.executable, "-I", lunar / script], check=True)
 
 
