@@ -391,6 +391,83 @@ def california():
         print(f"California {scope}, runs reached", *runs)
 
 
+def casey():
+    rows = table("casey", "family method policy budget observer category", 216)
+    days = table("casey-sensitivity", "observer family policy", 12)
+    policies = ("uniform", "file", "month")
+    methods = ("current", "relative")
+    families = ("trees", "logistic")
+    quotas = {5: 6652, 10: 13121, 20: 26239}
+    eligible = {"A": (413, 104), "B": (1912, 264)}
+    metrics = "any half complete"
+    for family, method, policy, budget, observer in product(
+        families, methods, policies, BUDGETS, eligible
+    ):
+        key = family, method, policy, budget, observer
+        parts = [rows[key + (category,)] for category in (20, "20Plus")]
+        combined = rows[key + ("both",)]
+        assert tuple(r["annotations"] for r in parts) == eligible[observer]
+        assert totals(parts, "annotations " + metrics) == values(combined, "annotations " + metrics)
+        for row in [*parts, combined]:
+            assert row["selected"] == quotas[budget]
+            assert 0 <= row["complete"] <= row["half"] <= row["any"] <= row["annotations"]
+
+    file_gains = []
+    month_gains = []
+    for family, method, budget, observer in product(families, methods, BUDGETS, eligible):
+        uniform, file, month = [
+            rows[family, method, p, budget, observer, "both"]["any"] for p in policies
+        ]
+        file_gains.append(file - uniform)
+        month_gains.append(month - file)
+    assert len(file_gains) == 24 and (min(file_gains), max(file_gains)) == (19, 60)
+    assert sum(d > 0 for d in month_gains) == 21 and month_gains.count(0) == 1
+    assert sorted(d for d in month_gains if d < 0) == [-28, -12]
+
+    # Counts and omission ranges in policy order at 10% review.
+    expected = {
+        ("A", "trees"): [(118, 131, 2, 15), (163, 174, 0, 16), (172, 209, 15, 38)],
+        ("A", "logistic"): [(125, 146, 11, 22), (144, 186, 17, 43), (211, 255, 22, 44)],
+        ("B", "trees"): [(338, 399, 48, 63), (386, 458, 54, 75), (480, 582, 58, 105)],
+        ("B", "logistic"): [(382, 447, 48, 69), (414, 507, 65, 95), (629, 677, 11, 54)],
+    }
+    for (observer, family), comparisons in expected.items():
+        changes = []
+        for policy, reference in zip(policies, comparisons):
+            for budget in BUDGETS:
+                base, local = [rows[family, m, policy, budget, observer, "both"] for m in methods]
+                assert all(local[k] > base[k] for k in metrics.split())
+            row = days[observer, family, policy]
+            assert values(row, "days largest_day") == ((10, 191) if observer == "A" else (45, 493))
+            assert row["annotations"] == sum(eligible[observer])
+            assert values(row, "current relative omit_low omit_high") == reference
+            for method in methods:
+                assert row[method] == rows[family, method, policy, 10, observer, "both"]["any"]
+                assert row[method] == row["both"] + row[method + "_only"]
+            assert 0 <= row["both"] <= min(row["current"], row["relative"])
+            assert row["current"] + row["relative_only"] <= row["annotations"]
+            wins, ties, losses = values(row, "wins ties losses")
+            assert min(wins, ties, losses) >= 0 and wins + ties + losses == row["days"]
+            delta = row["relative"] - row["current"]
+            changes.append(delta)
+            peak = delta - row["omit_low"]
+            trough = delta - row["omit_high"]
+            assert (peak > 0) == (wins > 0) and (trough < 0) == (losses > 0)
+            assert wins + losses * trough <= delta <= wins * peak - losses
+            assert -row["current_only"] <= trough <= peak <= row["relative_only"]
+            assert max(abs(peak), abs(trough)) <= row["largest_day"]
+        print(
+            "Casey",
+            observer,
+            family,
+            "any-overlap changes at 10% for ten-minute, file and month quotas",
+            *changes,
+        )
+    exception = [rows["trees", m, "uniform", 10, "B", "20Plus"] for m in methods]
+    assert [values(r, metrics) for r in exception] == [(65, 56, 30), (63, 56, 32)]
+    print("Casey B, 20Plus, trees at 10%, ten-minute quotas", *[r["any"] for r in exception])
+
+
 def cape():
     stamps = table("cape/timestamps", "day", 17)
     assert totals(stamps.values(), "rows") == (101468,)
@@ -439,4 +516,5 @@ if __name__ == "__main__":
     for phase in (0, 2500000):
         antarctic(phase, common)
     california()
+    casey()
     cape()
