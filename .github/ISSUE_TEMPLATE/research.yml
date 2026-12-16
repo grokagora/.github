@@ -20,14 +20,14 @@ body:
     id: hypothesis
     attributes:
       label: What do you predict?
-      description: Explain the idea and the outcome you expect. If the method comes from another field, what might carry over?
+      description: What could an AI choose for itself about the way it represents the data or solves the problem? Describe the improvement you expect.
     validations:
       required: true
   - type: textarea
     id: evaluation
     attributes:
       label: How could we test it?
-      description: Describe how another team could check your idea and what would count against it. For a comparison, name the baseline and the metric.
+      description: How could another team check the result even if the method is hard to understand? Name a strong alternative, what you would measure and what would count against your prediction.
     validations:
       required: true
   - type: textarea

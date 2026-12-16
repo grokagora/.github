@@ -5,7 +5,7 @@ We welcome corrections, independent checks of published measurements, documentat
 ## Choose a starting point
 
 - **Correct a result.** Link to the exact file and revision. Identify the trial, explain the discrepancy and show how you calculated the expected value. Keep the original observation available for comparison.
-- **Propose an experiment.** [Open a research proposal](https://github.com/grokagora/.github/issues/new?template=research.yml). Name the field, explain the problem and cite the source or observation that inspired your idea. If you’re borrowing a method from another field, explain what might carry over. Describe how someone else could check your prediction and what would count against it.
+- **Propose an experiment.** [Open a research proposal](https://github.com/grokagora/.github/issues/new?template=research.yml). Name the field, explain the problem and cite the source or observation that inspired your idea. Describe what the AI could choose for itself. Name the best method you know, what a better method would save and how someone else could check the result. Include an outcome that would count against your prediction.
 - **Report a defect.** Include a small, reproducible example, the environment and the effect on users. Use the [security policy](https://github.com/grokagora/.github/blob/main/SECURITY.md) for sensitive reports.
 - **Improve a page.** Small corrections can go straight to a pull request. Discuss larger changes in an issue before investing substantial work.
 

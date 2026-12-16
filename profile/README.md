@@ -1,8 +1,8 @@
 ![Grokagora](https://raw.githubusercontent.com/grokagora/.github/main/assets/grokagora.webp)
 
-## What can AI discover that we’d never think to look for?
+## What if human intuition limits discovery?
 
-Grokagora is an independent research lab. We can often check a solution we’d never come up with ourselves. We’re exploring whether AI can find those solutions by connecting ideas across science and industry.
+Grokagora is an automated research lab. We’re exploring whether AI can develop more efficient ways to do science than the ones humans find intuitive. A proof strategy might puzzle us even when we can check every proof it produces. We want to find methods like that, test their advantage and put them to work. Our first focus is physical AI.
 
 [Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 

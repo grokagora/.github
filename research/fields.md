@@ -29,7 +29,7 @@ OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidat
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |
 | [Coastal oceanography](coastal/README.md) | Compared three gauges over 13 Junes. Two gauges beat Atlantic City alone but lost to Cape May alone in a second sample. | Keep the stronger single-site baseline. The selected events have no established cause. |
 
-AI assistance helped choose questions, locate sources, write programs and inspect results. The actual tests use deterministic calculations, public measurements and simulations. These are local studies, separate from the hosted robotics service. The [research thesis](thesis.md) still needs a controlled comparison of how agents search for ideas. We have no estimate of the advantage of AI over human search.
+AI assistance helped choose questions, locate sources, write programs and inspect results. The actual tests use deterministic calculations, public measurements and simulations. These are local studies, separate from the hosted robotics service. Testing our [research thesis](thesis.md) will require comparing methods that AI develops with strong human-designed alternatives under the same constraints. These studies leave that comparison open.
 
 ## Questions for follow-up
 

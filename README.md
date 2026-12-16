@@ -4,7 +4,7 @@
 
 [![Community checks](https://github.com/grokagora/.github/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/grokagora/.github/actions/workflows/checks.yml)
 
-Grokagora is an independent research lab exploring what AI can discover beyond human intuition. Our [research thesis](research/thesis.md) asks how researchers across science and industry can find and test ideas they might otherwise miss.
+Grokagora is an automated research lab focused first on physical AI. Our [research thesis](research/thesis.md) asks whether AI can discover more efficient ways to solve scientific problems, even when the methods make little sense to us. We want to verify the results independently and put the methods to work.
 
 This repository hosts our [public profile](https://github.com/grokagora), research notes and the contribution guidelines shared across Grokagora repositories.
 
