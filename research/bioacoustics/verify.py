@@ -1,6 +1,8 @@
 """Recalculate the reported comparisons from the public aggregate tables."""
 
 import csv
+import subprocess
+import sys
 from itertools import product
 from pathlib import Path
 
@@ -660,3 +662,4 @@ if __name__ == "__main__":
     california()
     casey()
     cape()
+    subprocess.run([sys.executable, "-I", ROOT / "backwards/verify.py"], check=True)

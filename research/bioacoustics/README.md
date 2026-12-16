@@ -2,6 +2,8 @@
 
 **First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
+**[Whale calls in reverse](backwards/README.md)** · Reversing the sound in every five-second clip from the Azores lost 1,501 matches and added 1,379 others. The total changed by only 122. [Compare regions and listening budgets](https://grokagora.com/research/backwards/) or [replay the test](backwards/replay.py).
+
 A reviewer can listen to only a fraction of a recording. Which five-second clips should they hear? In Antarctic blue and fin whale recordings, a model that could also hear five seconds on either side selected **4,877 more clips with a marked sound**. Yet it missed **3,650 more individual annotations**. Several selected clips can cover the same long sound.
 
 [Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Review windows](#review-windows) · [Casey Station](#casey-station) · [Dates reached](#which-recordings-reach-the-reviewer) · [Data, sources and checks](DATA.md)

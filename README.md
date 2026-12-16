@@ -19,6 +19,8 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Research beyond robotics
 
+How much can a good score hide? In our [Azores experiment](research/bioacoustics/backwards/README.md), reversing each five-second clip changed the number of fin whale marks reached by just 122. The two review lists disagreed on 2,880 marks. [Hear the example and compare the lists](https://grokagora.com/research/backwards/).
+
 Our [bioacoustics study](research/bioacoustics/README.md) asks which whale sounds reach a reviewer on a fixed listening budget. Across [187 recordings near Casey Station](research/bioacoustics/README.md#which-recordings-reach-the-reviewer), ranking a whole recording reached more marked sounds in all 24 comparisons with ten-minute quotas. It reached fewer dates in six. [Explore the trade-off](https://grokagora.com/research/#casey-dates) or check the [aggregate evidence](research/bioacoustics/DATA.md).
 
 We [tested six more fields](research/fields.md). Our [astronomy follow-up](research/astronomy/independent/README.md) tests two candidates beyond Neptune using previously unused nights at three telescopes. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.

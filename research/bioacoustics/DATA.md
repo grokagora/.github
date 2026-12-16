@@ -1,5 +1,7 @@
 # How to check the bioacoustics results
 
+The [time reversal study](backwards/README.md) includes a separate [raw replay](backwards/replay.py) for the Azores, [paired counts across four regions](backwards/methods.md) and an offline verifier. The command below also checks those aggregate results.
+
 From this directory, run the following command with Python 3.9 or later.
 
 ```sh

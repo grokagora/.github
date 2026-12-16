@@ -2,6 +2,8 @@
 
 **Pilot results and follow-up · 16 December 2026**
 
+**[Whale calls in reverse](bioacoustics/backwards/README.md)** tests a detector on seven days of Azores hydrophone recordings. At 10% review, its original and reversed lists reached 4,024 and 3,902 marked pulses. They shared 2,523. [Compare four regions](https://grokagora.com/research/backwards/) or [run the comparison](bioacoustics/backwards/replay.py).
+
 **[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. On [five California recordings](bioacoustics/README.md#review-windows), comparing a clip with the previous minute helped boosted trees and hurt logistic regression at 10% review per file. In a separate [test at Casey Station](bioacoustics/README.md#casey-station), the same comparison helped both models under both review rules. Ranking across each recording reached more marks than ten-minute quotas in all 24 comparisons, but [covered fewer dates in six](bioacoustics/README.md#which-recordings-reach-the-reviewer).
 
 **A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
