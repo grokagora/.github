@@ -141,6 +141,43 @@ Keeping the queues fixed, we subtracted each marked date’s contribution in tur
 
 A separate implementation using the same prepared features reproduced every queue hash and all 216 count rows. The public verifier checks the aggregate arithmetic and omission bounds. Recomputing individual omissions requires date-level results. These comparisons reuse one station and one training sample. Unmarked clips supply no verified negatives, and the archive cannot establish listener performance or a field false-alarm rate.
 
+### Recording dates and first marks
+
+After seeing the Casey annotation totals, we fixed an exploratory test of how widely the selected clips covered the archive. We kept the original 36 queues. Each observer’s marks give a separate assessment of each queue, for 72 comparisons across the three policies. The comparisons share recordings and fitted models.
+
+[Recording dates and groups](casey-breadth.csv) reports three gap definitions for each assessment. Use one gap when counting marks or dates. Each recording comes from a distinct date. Sort eligible intervals within it by start time, breaking ties by end time. A mark counts once if selected clips overlap it for a positive duration.
+
+* `reached` counts marks from either pulse category. It equals `any` for `both` in the [original counts](casey.csv).
+* `days_hit` counts dates with at least one mark reached. `first_hit` counts dates where the queue reached the earliest eligible mark. An overlap anywhere in that mark qualifies.
+* The earliest mark starts a group. Another group begins when the next mark starts at least `gap` seconds after the latest end of any preceding mark in the recording. `groups_hit` counts groups with any mark reached. `group_first_hit` requires reaching the group’s first mark. These gaps describe the annotations. They cannot establish acoustic silence, animal arrivals or the number of whales.
+
+[Exchanges](casey-exchanges.csv) compares two policies while holding the model, inputs, budget and observer fixed. For dates and earliest marks separately, the starting count plus additions minus losses must equal the ending count. A loss in any of the eight comparisons at 10% review failed the preservation test for that measure. A tie passed even if the policies reached different dates. The table gives wins, ties and losses for the second policy relative to the first.
+
+| Policy change | Budget | Marks | Dates | Earliest marks |
+| --- | ---: | ---: | ---: | ---: |
+| Ten minutes to file | 5% | 8 / 0 / 0 | 2 / 4 / 2 | 5 / 1 / 2 |
+| Ten minutes to file | 10% | 8 / 0 / 0 | 0 / 6 / 2 | 3 / 3 / 2 |
+| Ten minutes to file | 20% | 8 / 0 / 0 | 2 / 4 / 2 | 5 / 3 / 0 |
+| File to month | 5% | 5 / 1 / 2 | 2 / 4 / 2 | 2 / 1 / 5 |
+| File to month | 10% | 8 / 0 / 0 | 5 / 1 / 2 | 6 / 0 / 2 |
+| File to month | 20% | 8 / 0 / 0 | 5 / 2 / 1 | 6 / 2 / 0 |
+
+At 10%, three of the six ties in dates between ten-minute quotas and file ranking exchanged one date for another. File ranking reached fewer groups in all eight comparisons with a 30-second gap. That count fell to three with the planned 60-second gap and two with a 300-second gap. A separate implementation matched all 216 rows of the date and group table.
+
+#### Random review under the same quotas
+
+[Random means](casey-random.csv) give expected counts for uniform sampling without replacement inside each quota unit, independently across units. A unit is a ten-minute block, recording or calendar month according to the policy. For each target, count the distinct clips touching its eligible marks in each unit. A date or group can include several marks in the same clip.
+
+With `n` eligible clips, `k` slots and `m` clips touching a target, the probability of missing it in that unit is `C(n − k, m) / C(n, m)`, where `C` counts combinations. Multiply miss probabilities across units, subtract the product from one and sum these hit probabilities over all targets. This calculation gives a mean. It supplies no significance test.
+
+All 72 original assessments exceeded the random mean for marks. In 25, the queue reached fewer dates than the mean. Of those, 24 used A’s marks and one used B’s. Independent exact arithmetic agreed with all 270 published means to within 0.0000000006. The verifier checks the published comparisons and bounds. Recalculating the means from scratch requires the underlying clip memberships.
+
+#### Reserving slots in every recording
+
+We then tried one [reserve rule](casey-reserve.csv) on the same recordings. Reserve the top half of each recording’s file quota, rounded up. Fill the remaining monthly slots with the highest-scoring unselected clips in that month. At 10% review this reserved 6,652 of 13,121 slots. The 12 new queues are separate from the random comparisons. An independent check matched all 12 queue hashes and 72 aggregate rows.
+
+The rule had to beat file ranking on marks without losing dates or earliest marks in all eight comparisons at 10%. Only four passed. Three passed at 5% and seven at 20%. Against unrestricted monthly ranking it reached 19–79 fewer marks in every 10% comparison. The same results that suggested trying a reserve informed this exploratory test.
+
 ## Cape Cod Bay candidate replay
 
 [Timestamp inventory](cape/timestamps.csv) counts records, distinct whole-second values and distinct millisecond suffixes by UTC date. All 7,279 records on 8 April 2008 had zero whole seconds within the minute. We excluded that date before refitting. Five remaining dates in 2008 trained the models, three set thresholds and eight in 2009 formed the test. The reverse split trains on six dates in 2009, sets thresholds on two and evaluates eight in 2008. Both splits reuse the same array and dates.

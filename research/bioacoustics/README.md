@@ -4,7 +4,7 @@
 
 A reviewer can listen to only a fraction of a recording. Which five-second clips should they hear? In Antarctic blue and fin whale recordings, a model that could also hear five seconds on either side selected **4,877 more clips with a marked sound**. Yet it missed **3,650 more individual annotations**. Several selected clips can cover the same long sound.
 
-[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Review windows](#review-windows) · [Casey Station](#casey-station) · [Data, sources and checks](DATA.md)
+[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Review windows](#review-windows) · [Casey Station](#casey-station) · [Dates reached](#which-recordings-reach-the-reviewer) · [Data, sources and checks](DATA.md)
 
 ## The measure changes the answer
 
@@ -109,6 +109,44 @@ Pooling the two fin whale pulse categories also hides losses. Under ten-minute q
 A separate implementation reproduced all 36 queues and 216 aggregate rows from the same prepared features. This test used one training sample and one station. Casey files are shorter than the California recordings, and the annotation procedures differ. Unmarked clips cannot establish absence or false alarm rates. The comparison measures access to archived marks. It does not measure recognition by a listener.
 
 [Compare Casey with California](https://grokagora.com/research/#casey) · [Counts by observer and category](casey.csv) · [Date sensitivity](casey-sensitivity.csv) · [Method and checks](DATA.md#casey-station)
+
+## Which recordings reach the reviewer?
+
+**16 December 2026 · Exploratory follow-up.** In one Casey comparison, ranking a whole recording instead of reserving time in each ten-minute window brought **60 more annotations** into the review queue. Yet the reviewer would encounter marked sounds from **two fewer dates**. The change dropped three dates and added one.
+
+We saw this example in observer B’s annotations with logistic regression using the preceding minute as a reference. Each queue selected 13,121 five-second clips from the same archive of 187 recordings. Each sampled date has one recording. The results count a mark if selected audio overlaps it for any positive duration.
+
+| Where we assigned the 10% budget | Marks out of 2,176 | Dates out of 45 | Earliest marks out of 45 |
+| --- | ---: | ---: | ---: |
+| Every ten minutes | 447 | 34 | 15 |
+| Each recording | 507 | 32 | 13 |
+| Each month | 677 | 30 | 14 |
+
+### How often did the trade-off occur?
+
+After seeing the total mark counts, we set two tests for the saved queues. Would whole-recording review preserve the number of dates with at least one mark reached in every comparison? Would it preserve the number of dates where we reached the earliest eligible mark? Both tests failed. At 10% there are eight comparisons, pairing two models, two inputs and two observers. The columns count how many comparisons improved, tied or declined when we moved from ten-minute quotas to whole recordings.
+
+| Outcome | Improved | Tied | Declined |
+| --- | ---: | ---: | ---: |
+| Marks reached | 8 | 0 | 0 |
+| Dates reached | 0 | 6 | 2 |
+| Earliest marks reached | 3 | 3 | 2 |
+
+Three of the six ties in date counts hid a change in which dates the reviewer would hear. Only one comparison lost both dates and earliest marks. Across all three budgets, whole-recording review reached more marks in all 24 comparisons and fewer dates in six.
+
+We also grouped marks within a recording using gaps between annotations. At 10% review and a 30-second gap, whole-recording review reached fewer groups in all eight comparisons. Changing the gap to 60 seconds reduced that count to three. At five minutes it fell to two. The gaps describe the annotations. They cannot establish acoustic silence, separate animals or the start of a biological event.
+
+### What would random selection reach?
+
+We calculated the exact average for a random draw without replacement under each queue’s original quotas. Across three review rules, three budgets, two classifiers, two inputs and two observers, **all 72 comparisons exceeded the random average for marks reached**. In 25 the ranking reached fewer dates than that average. Observer A accounted for 24 of those 25 cases and had marks on just ten dates. The two observers used the same recordings. These comparisons are correlated, and a difference from the mean is not a significance test.
+
+### A fixed reservation did not solve the problem
+
+We tried reserving half of each recording’s original quota, rounded up, then filling the remaining slots from the highest scores that month. We fixed the rule after studying the original queues. At 10% we required more marks than whole-recording review with no loss of dates or earliest marks. **Four of eight comparisons passed.** Seven gained marks, one lost a date and three lost earliest marks. Compared with unrestricted monthly ranking, the reservation cost 19–79 marks in all eight comparisons.
+
+A second implementation reproduced the original and reserved queues, the coverage counts and the random expectations to the precision shown. This work reuses one site and a single training sample. It cannot establish how many calls were present or which a listener would recognize.
+
+[Compare the queues](https://grokagora.com/research/#casey-dates) · [Coverage](casey-breadth.csv) · [Date exchanges](casey-exchanges.csv) · [Random averages](casey-random.csv) · [Reservation results](casey-reserve.csv) · [Definitions and checks](DATA.md#recording-dates-and-first-marks)
 
 ## A separate test in Cape Cod Bay
 

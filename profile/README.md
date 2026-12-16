@@ -8,7 +8,7 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Seven fields under study
 
-We tested a way to rank five-second clips of whale audio using the preceding minute as a reference. On [187 recordings near Casey Station](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#casey-station), both models reached more marked sounds with that reference. With the same listening time, choosing clips across a whole recording reached **19–60 more marks** than reserving time in each ten-minute window. [Compare the two observers’ results](https://grokagora.com/research/#casey) and see [where California differed](https://grokagora.com/research/#california).
+In [187 Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#which-recordings-reach-the-reviewer), ranking each recording as a whole reached more marked sounds than dividing the same listening time into ten-minute windows. One queue went from **447 to 507 marks** while the number of dates represented fell from **34 to 32**. [Compare the two observers’ results](https://grokagora.com/research/#casey-dates).
 
 In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.
 
