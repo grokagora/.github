@@ -1,0 +1,746 @@
+[
+  {
+    "file": "20221001T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-01T00:00:00&endtime=2022-10-01T06:00:00",
+    "bytes": 6946816,
+    "sha256": "caca3c5bc26d7321b1a4bd5f7b356e645c270ab104a87b7017404d69d2d74993"
+  },
+  {
+    "file": "20221001T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-01T06:00:00&endtime=2022-10-01T12:00:00",
+    "bytes": 6193152,
+    "sha256": "351964c6dda1585160bec02feaae589c065fd6ebd1216082576daa29af0cc5de"
+  },
+  {
+    "file": "20221001T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-01T12:00:00&endtime=2022-10-01T18:00:00",
+    "bytes": 6598656,
+    "sha256": "86cfdbb555fe1c7fae2bc0dae459dc48444c5e0efa51fb7309b1eb75f80b7996"
+  },
+  {
+    "file": "20221001T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-01T18:00:00&endtime=2022-10-02T00:00:00",
+    "bytes": 6295552,
+    "sha256": "ba55edd9e92a292c673499e273fa9ad1275d7f3194b133bd1a275c61595a8ac4"
+  },
+  {
+    "file": "20221002T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-02T00:00:00&endtime=2022-10-02T06:00:00",
+    "bytes": 6373376,
+    "sha256": "a7e60ab6835697485b436bb84691d30657d90f1d1dd4292c79ee8023b435e28e"
+  },
+  {
+    "file": "20221002T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-02T06:00:00&endtime=2022-10-02T12:00:00",
+    "bytes": 6017024,
+    "sha256": "132b5409ee15edf994021ffe6d58ddc90e4d3618a4ad5a4d9f60b3bbba65eedb"
+  },
+  {
+    "file": "20221002T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-02T12:00:00&endtime=2022-10-02T18:00:00",
+    "bytes": 6643712,
+    "sha256": "95e91184b2fcc5de017430ac0e67da33501fb6a7d1786a22abe77e38ba72c6bf"
+  },
+  {
+    "file": "20221002T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-02T18:00:00&endtime=2022-10-03T00:00:00",
+    "bytes": 5869568,
+    "sha256": "81bf8486ab3c771c214124daaab5f4a96ee9abcd27f994920e52d45c6044b99a"
+  },
+  {
+    "file": "20221003T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-03T00:00:00&endtime=2022-10-03T06:00:00",
+    "bytes": 6262784,
+    "sha256": "bbe6e730cc321ca5e1df8feb95fe5c176b0ae6a346122bfbefc1f8db61d794d9"
+  },
+  {
+    "file": "20221003T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-03T06:00:00&endtime=2022-10-03T12:00:00",
+    "bytes": 5873664,
+    "sha256": "6c6fb056bd8504f177c2d2b5456ddaaf9db99a666d9ff60d7176c69db41fa5f3"
+  },
+  {
+    "file": "20221003T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-03T12:00:00&endtime=2022-10-03T18:00:00",
+    "bytes": 6205440,
+    "sha256": "767101cf8658b2efaded03357a99e0c955dbbdcc1693660a13911cee0cffe50f"
+  },
+  {
+    "file": "20221003T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-03T18:00:00&endtime=2022-10-04T00:00:00",
+    "bytes": 5681152,
+    "sha256": "183a7d4352c5196bf679e3eafab8c01b23898641b5378bcd1ef952793d73dd75"
+  },
+  {
+    "file": "20221004T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-04T00:00:00&endtime=2022-10-04T06:00:00",
+    "bytes": 5779456,
+    "sha256": "f2ca58b94f98b65df4076523d740006f1681b215ddd992402552389b50bc45cb"
+  },
+  {
+    "file": "20221004T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-04T06:00:00&endtime=2022-10-04T12:00:00",
+    "bytes": 5832704,
+    "sha256": "5fab2df3e5bc148c7e6c695ac3d9e659e9011efaa5b729187d1ca03d88e56fb1"
+  },
+  {
+    "file": "20221004T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-04T12:00:00&endtime=2022-10-04T18:00:00",
+    "bytes": 6180864,
+    "sha256": "897ea2b3c362db3158cc2f5319b16108a9ae47d4352305b65feeb8c581843457"
+  },
+  {
+    "file": "20221004T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-04T18:00:00&endtime=2022-10-05T00:00:00",
+    "bytes": 5996544,
+    "sha256": "479349298b81d45d8858acb002b921e253e25ac813accb3804086fc7e99b4cb7"
+  },
+  {
+    "file": "20221005T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-05T00:00:00&endtime=2022-10-05T06:00:00",
+    "bytes": 6434816,
+    "sha256": "373a55f6e3186888c68c121364ba9c9c7f03322ff853d1552b12f1c99d264913"
+  },
+  {
+    "file": "20221005T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-05T06:00:00&endtime=2022-10-05T12:00:00",
+    "bytes": 6262784,
+    "sha256": "5a995ece35bd553e5769f69b95ccd5c1c610b32171ebd9448c305a2127abd25b"
+  },
+  {
+    "file": "20221005T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-05T12:00:00&endtime=2022-10-05T18:00:00",
+    "bytes": 5844992,
+    "sha256": "c1b7fab44976d98f5b3a1ce0c3f95fd4cc43e22438fcbf099116b293b940c5b3"
+  },
+  {
+    "file": "20221005T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-05T18:00:00&endtime=2022-10-06T00:00:00",
+    "bytes": 5971968,
+    "sha256": "5ce805006be85fb6ced8ccb172eced41e267e08dfe0a1ec9f2a7963858b6c5c9"
+  },
+  {
+    "file": "20221006T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-06T00:00:00&endtime=2022-10-06T06:00:00",
+    "bytes": 6119424,
+    "sha256": "8ad6b52817e85f72fd1678d0d6444d1d80c244fcf0a617e5136c63a5f8ee11eb"
+  },
+  {
+    "file": "20221006T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-06T06:00:00&endtime=2022-10-06T12:00:00",
+    "bytes": 8089600,
+    "sha256": "326f4a57c560d248f6a39b12215115fd8e8656aee970abac96e5a1639b8187bf"
+  },
+  {
+    "file": "20221006T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-06T12:00:00&endtime=2022-10-06T18:00:00",
+    "bytes": 6303744,
+    "sha256": "8a41bcaf3273b4dd8ab7992cde6ce440602d00be49ad83a52ad4f89ee68a2e61"
+  },
+  {
+    "file": "20221006T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-06T18:00:00&endtime=2022-10-07T00:00:00",
+    "bytes": 6205440,
+    "sha256": "0fa1aa61a2fc23c861ae2269dd028b3271624ab464aa16d5c0d5f24d72fe3ed5"
+  },
+  {
+    "file": "20221007T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-07T00:00:00&endtime=2022-10-07T06:00:00",
+    "bytes": 6434816,
+    "sha256": "b6ba2e1e48ae564f39efe77ab0b77c489be3e8bf2fe4de82c576d98fcd574342"
+  },
+  {
+    "file": "20221007T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-07T06:00:00&endtime=2022-10-07T12:00:00",
+    "bytes": 6467584,
+    "sha256": "c459c80ab95ea0815484e22666d65ccd0495cac9ce6c33b63750353be8958e20"
+  },
+  {
+    "file": "20221007T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-07T12:00:00&endtime=2022-10-07T18:00:00",
+    "bytes": 5906432,
+    "sha256": "ea4788d7af6136ca45e64912922fa11b3597cbcb0a9275568eb948c3b0781040"
+  },
+  {
+    "file": "20221007T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-07T18:00:00&endtime=2022-10-08T00:00:00",
+    "bytes": 5861376,
+    "sha256": "ffb57a3119a55b081e290fa0120536b875e590545b1f4dea326b85193e93f1e4"
+  },
+  {
+    "file": "20221008T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-08T00:00:00&endtime=2022-10-08T06:00:00",
+    "bytes": 5718016,
+    "sha256": "b818dcd25540eb030223a9089e90a77a8c651c9a28d3f781d43a973d6180f45b"
+  },
+  {
+    "file": "20221008T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-08T06:00:00&endtime=2022-10-08T12:00:00",
+    "bytes": 6197248,
+    "sha256": "897c0084d536cedd7d76078df072142de99d2a3eed1a4dc067091574b3369aa8"
+  },
+  {
+    "file": "20221008T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-08T12:00:00&endtime=2022-10-08T18:00:00",
+    "bytes": 6459392,
+    "sha256": "5a9ec2730dee79f70b207230056ff054ad3404f828815c0ba4cf5da10b124306"
+  },
+  {
+    "file": "20221008T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-08T18:00:00&endtime=2022-10-09T00:00:00",
+    "bytes": 5849088,
+    "sha256": "6ddfcf116d16a7acf5d8e3b07e2c83bce953db0fe0e4f08bf690dd9706a68521"
+  },
+  {
+    "file": "20221009T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-09T00:00:00&endtime=2022-10-09T06:00:00",
+    "bytes": 5902336,
+    "sha256": "a5e672957cb2456f3b7c1d42ac2596c4dd4ab229adf7c2f3be18e643c7135713"
+  },
+  {
+    "file": "20221009T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-09T06:00:00&endtime=2022-10-09T12:00:00",
+    "bytes": 5943296,
+    "sha256": "9c493f7fa674789226e65d034cf154428304df143a8c3b4060680ad5c25c89dd"
+  },
+  {
+    "file": "20221009T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-09T12:00:00&endtime=2022-10-09T18:00:00",
+    "bytes": 6049792,
+    "sha256": "515f7d5b8f0db80f6aacb5f83a5331806d546a3d3ca4b88fd9b2db59dbc72b53"
+  },
+  {
+    "file": "20221009T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-09T18:00:00&endtime=2022-10-10T00:00:00",
+    "bytes": 5857280,
+    "sha256": "9b33652ac70d95fce087d228ebf28c99d525abdd1ad124dc08c0d6f1daa97b8a"
+  },
+  {
+    "file": "20221010T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-10T00:00:00&endtime=2022-10-10T06:00:00",
+    "bytes": 5844992,
+    "sha256": "0a959ab053b9a2a0816250c94011d5f6ce10cacff18bffc2e88d4874b7fe4089"
+  },
+  {
+    "file": "20221010T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-10T06:00:00&endtime=2022-10-10T12:00:00",
+    "bytes": 5869568,
+    "sha256": "bd3d67982bc10e4fda39e94239f5dd8b61c5e30f04122fdce721e92c48ceea53"
+  },
+  {
+    "file": "20221010T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-10T12:00:00&endtime=2022-10-10T18:00:00",
+    "bytes": 6307840,
+    "sha256": "d77aa15fd9be235eee2ea2b1f52a8635213fa48f9e1a61a2abe62cb25b0ae763"
+  },
+  {
+    "file": "20221010T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-10T18:00:00&endtime=2022-10-11T00:00:00",
+    "bytes": 5701632,
+    "sha256": "7ec27dc1effd1014d067a37d35ff5926232910c539792ed9bbb332539c12a8da"
+  },
+  {
+    "file": "20221011T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-11T00:00:00&endtime=2022-10-11T06:00:00",
+    "bytes": 6004736,
+    "sha256": "848844ca9223dd446f441245617a35b3f76ac8c42d5c71f8eb75500c7cf78667"
+  },
+  {
+    "file": "20221011T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-11T06:00:00&endtime=2022-10-11T12:00:00",
+    "bytes": 6836224,
+    "sha256": "0c2f1c5c0fd45f68e86907e6d6e16a73312372aecf8178d1c67bb8e5ce4034d7"
+  },
+  {
+    "file": "20221011T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-11T12:00:00&endtime=2022-10-11T18:00:00",
+    "bytes": 6004736,
+    "sha256": "ae57a62876537b2528a4bc9c72eef078a7052b55d5080626ff705c2bf7e555b3"
+  },
+  {
+    "file": "20221011T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-11T18:00:00&endtime=2022-10-12T00:00:00",
+    "bytes": 6053888,
+    "sha256": "204b32cc11dd262f4da8e411b8f2475d940191b108e804de592758098b5ccde8"
+  },
+  {
+    "file": "20221012T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-12T00:00:00&endtime=2022-10-12T06:00:00",
+    "bytes": 5738496,
+    "sha256": "d36ca34d2285b922f2df4c3a7c88bf65cc9b6890f4b6c12d146e7f372c193c5c"
+  },
+  {
+    "file": "20221012T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-12T06:00:00&endtime=2022-10-12T12:00:00",
+    "bytes": 5763072,
+    "sha256": "cdf2ad6ab2284238846ca22ff4bb7e523e24edc8a1f307f81d53513ae3c0a22d"
+  },
+  {
+    "file": "20221012T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-12T12:00:00&endtime=2022-10-12T18:00:00",
+    "bytes": 5894144,
+    "sha256": "4b9138de940591c780b380a62a508685e5d5a5d041322c8d759842ea4474bcf1"
+  },
+  {
+    "file": "20221012T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-12T18:00:00&endtime=2022-10-13T00:00:00",
+    "bytes": 7016448,
+    "sha256": "2f87ee1951ec2e8fea112e374256b8fbba2a19166d45a9341a440a91044e8b72"
+  },
+  {
+    "file": "20221013T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-13T00:00:00&endtime=2022-10-13T06:00:00",
+    "bytes": 6688768,
+    "sha256": "e153659d89191ae6130b2ad93c1f7373cf1ab914ce884fff39366514ab2c6ee1"
+  },
+  {
+    "file": "20221013T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-13T06:00:00&endtime=2022-10-13T12:00:00",
+    "bytes": 6008832,
+    "sha256": "7190c5dbb1db02db58075070f077c6578187288c837e0c605c6f60b179e76dda"
+  },
+  {
+    "file": "20221013T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-13T12:00:00&endtime=2022-10-13T18:00:00",
+    "bytes": 6402048,
+    "sha256": "c1cd90509ac771d1b5111d5f0beefefa2bb3fd4397a7fca828552acc05b64c7a"
+  },
+  {
+    "file": "20221013T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-13T18:00:00&endtime=2022-10-14T00:00:00",
+    "bytes": 6987776,
+    "sha256": "594cbb3cf9422e56b6b8074098e376fbfa5fb21fdeae799841a515376739b985"
+  },
+  {
+    "file": "20221014T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-14T00:00:00&endtime=2022-10-14T06:00:00",
+    "bytes": 5922816,
+    "sha256": "d834aad9ac0a6ae25faa4fc834c0547262cce4b4b3b14264a80c9cb261a906c4"
+  },
+  {
+    "file": "20221014T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-14T06:00:00&endtime=2022-10-14T12:00:00",
+    "bytes": 6418432,
+    "sha256": "de79946306532a5d7b4b191d69e7f6c69ea0bab5e53ca0bc409d05167e716511"
+  },
+  {
+    "file": "20221014T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-14T12:00:00&endtime=2022-10-14T18:00:00",
+    "bytes": 7254016,
+    "sha256": "6b9880379ef4dca700de6a3fa43324fd6221c5b4960cd63435a9996307f1db80"
+  },
+  {
+    "file": "20221014T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-14T18:00:00&endtime=2022-10-15T00:00:00",
+    "bytes": 6295552,
+    "sha256": "ded290050b9da43f75d97bd45a194372379e901db3eb90d1cf2ae81a1201f49e"
+  },
+  {
+    "file": "20221015T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-15T00:00:00&endtime=2022-10-15T06:00:00",
+    "bytes": 6418432,
+    "sha256": "53ff2a3ad462bcdd0b73635d70c0c1c97ac1132f67390bb8227b1bdd461fe83c"
+  },
+  {
+    "file": "20221015T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-15T06:00:00&endtime=2022-10-15T12:00:00",
+    "bytes": 5701632,
+    "sha256": "5a54a0c8b89b767c503734e2ba1c32635052514c066ddf204552cf720957952c"
+  },
+  {
+    "file": "20221015T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-15T12:00:00&endtime=2022-10-15T18:00:00",
+    "bytes": 5844992,
+    "sha256": "0be724f97b916e8dfa1e9e2c791e052348a78592ad04e78fa8d7ff1a0988a471"
+  },
+  {
+    "file": "20221015T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-15T18:00:00&endtime=2022-10-16T00:00:00",
+    "bytes": 6672384,
+    "sha256": "4dac93df1998f4258961dde902312052d7479644b07054a92d92caf4e3ba806e"
+  },
+  {
+    "file": "20221016T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-16T00:00:00&endtime=2022-10-16T06:00:00",
+    "bytes": 7544832,
+    "sha256": "5aa374d268863e0e91a02b204bcd0d7e786d3a8b391dd8bce9f2de0509757617"
+  },
+  {
+    "file": "20221016T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-16T06:00:00&endtime=2022-10-16T12:00:00",
+    "bytes": 6238208,
+    "sha256": "206081a80e8a11a355c930a740dcd69f318879dcff4cae679f70c58ce8414db5"
+  },
+  {
+    "file": "20221016T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-16T12:00:00&endtime=2022-10-16T18:00:00",
+    "bytes": 6115328,
+    "sha256": "513757adc19e516b175c539dda19faec07e7694f9d2f36714e7e25c2f31e96c6"
+  },
+  {
+    "file": "20221016T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-16T18:00:00&endtime=2022-10-17T00:00:00",
+    "bytes": 6680576,
+    "sha256": "aba8e8684f048a26879c24bed57cfd2d36fdfef8735e39e340b5186ef22bd578"
+  },
+  {
+    "file": "20221017T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-17T00:00:00&endtime=2022-10-17T06:00:00",
+    "bytes": 6959104,
+    "sha256": "b72e4a00595b4e0dbbd54d4d5450948817053aa572a4a865813fcfdff7d18cff"
+  },
+  {
+    "file": "20221017T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-17T06:00:00&endtime=2022-10-17T12:00:00",
+    "bytes": 7540736,
+    "sha256": "4ea7fe6fa3fd0f84287ca52566f6528f05408bd80cf9a26b6a49915ce72d637a"
+  },
+  {
+    "file": "20221017T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-17T12:00:00&endtime=2022-10-17T18:00:00",
+    "bytes": 7528448,
+    "sha256": "0f9493b75f89066543f6a1ae5ff9a5eac206dcb4b21fbc2a14046d86cc5c3d56"
+  },
+  {
+    "file": "20221017T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-17T18:00:00&endtime=2022-10-18T00:00:00",
+    "bytes": 7192576,
+    "sha256": "35d41cae6edb5f33bc1b53b3021f6edb7064a7b8096c6ab6ca1dd6fd99b0ae62"
+  },
+  {
+    "file": "20221018T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-18T00:00:00&endtime=2022-10-18T06:00:00",
+    "bytes": 6868992,
+    "sha256": "a9899545f5b2843d32ff6a8340721a46fd263b9b49cce10af9cc1c09be71ceae"
+  },
+  {
+    "file": "20221018T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-18T06:00:00&endtime=2022-10-18T12:00:00",
+    "bytes": 6967296,
+    "sha256": "936fbd3234ca514875cd715b13e87ed04e78b8d0b4a922983809453b196bfed3"
+  },
+  {
+    "file": "20221018T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-18T12:00:00&endtime=2022-10-18T18:00:00",
+    "bytes": 7249920,
+    "sha256": "5227e65d4faf0f2ea9d2b924a02fecd81c32956f1448e2b90c7e0c92a0406cee"
+  },
+  {
+    "file": "20221018T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-18T18:00:00&endtime=2022-10-19T00:00:00",
+    "bytes": 7405568,
+    "sha256": "8e24ad2a98dc176ed59ebe91bacc90b3aadf9729424be727282ece9e69f1df5f"
+  },
+  {
+    "file": "20221019T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-19T00:00:00&endtime=2022-10-19T06:00:00",
+    "bytes": 7589888,
+    "sha256": "42d4b2ca3bd2a6473526613f10babfda1ea3819b3be5d8aab225708a57a9a38e"
+  },
+  {
+    "file": "20221019T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-19T06:00:00&endtime=2022-10-19T12:00:00",
+    "bytes": 7655424,
+    "sha256": "46a4081573151ab1d7e2df616ee5a7e9a4c2557eef572957f89cf7c6bfe83120"
+  },
+  {
+    "file": "20221019T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-19T12:00:00&endtime=2022-10-19T18:00:00",
+    "bytes": 7622656,
+    "sha256": "690aa2b2f594f2bdce3709858d00f845623e84546e8fae774181c1348b479262"
+  },
+  {
+    "file": "20221019T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-19T18:00:00&endtime=2022-10-20T00:00:00",
+    "bytes": 7233536,
+    "sha256": "a8aefa4503d3d7e93d86a50c2ffec28fe543538ef739e637316193e865fcbc7e"
+  },
+  {
+    "file": "20221020T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-20T00:00:00&endtime=2022-10-20T06:00:00",
+    "bytes": 6668288,
+    "sha256": "ec9601c4563475ea68e8e3640e19d5546c1103b49762c092c0e9a295b697ab47"
+  },
+  {
+    "file": "20221020T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-20T06:00:00&endtime=2022-10-20T12:00:00",
+    "bytes": 6643712,
+    "sha256": "d11f6f9631dc748491daea786ed9a5484f49a6ba6de10f75350b65baf2378ba1"
+  },
+  {
+    "file": "20221020T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-20T12:00:00&endtime=2022-10-20T18:00:00",
+    "bytes": 6189056,
+    "sha256": "f9559cfaf1a1ea194db120795f4b86911480f2887f4e950516f549d836cc5083"
+  },
+  {
+    "file": "20221020T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-20T18:00:00&endtime=2022-10-21T00:00:00",
+    "bytes": 6270976,
+    "sha256": "00c21558cd59c9006276b2277575892c6add2965c6abd74d4e16de233f345cb5"
+  },
+  {
+    "file": "20221021T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-21T00:00:00&endtime=2022-10-21T06:00:00",
+    "bytes": 6131712,
+    "sha256": "1672a1c57c3ffbdf1c92db431b22ad8e2a02b93a6bc191524f8936d965e5d395"
+  },
+  {
+    "file": "20221021T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-21T06:00:00&endtime=2022-10-21T12:00:00",
+    "bytes": 5939200,
+    "sha256": "6239f1012c417c2f286dbc4839b12efc73f4dba0c324b6ac6d4e38831c6ec46a"
+  },
+  {
+    "file": "20221021T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-21T12:00:00&endtime=2022-10-21T18:00:00",
+    "bytes": 6770688,
+    "sha256": "b971744e164e1471a178a3c2fd63a9693e958adf68a0c5a292b3c6040a09ba49"
+  },
+  {
+    "file": "20221021T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-21T18:00:00&endtime=2022-10-22T00:00:00",
+    "bytes": 7208960,
+    "sha256": "5d97d11bc46f53eee69fe9862f8197724a3d99264961105a54a663a5a1dac60c"
+  },
+  {
+    "file": "20221022T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-22T00:00:00&endtime=2022-10-22T06:00:00",
+    "bytes": 7790592,
+    "sha256": "6e3d401ee669113b9cb81b224e58adff5740c22487de3265300eda5c5b55c7dc"
+  },
+  {
+    "file": "20221022T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-22T06:00:00&endtime=2022-10-22T12:00:00",
+    "bytes": 7102464,
+    "sha256": "0d3334917013411ea1e7bc886b04ad1c01fa940e6c2d6a0e437c53ff77c5350a"
+  },
+  {
+    "file": "20221022T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-22T12:00:00&endtime=2022-10-22T18:00:00",
+    "bytes": 6758400,
+    "sha256": "872ddb0a9c44ad4823ab8a7e0259a3f5395e120ed74114bf2bb29cb667a51759"
+  },
+  {
+    "file": "20221022T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-22T18:00:00&endtime=2022-10-23T00:00:00",
+    "bytes": 6418432,
+    "sha256": "91d62ed3b03d6c6ab0c8b292403f9f798e2f8bbb67e057eefed4436d0ccab653"
+  },
+  {
+    "file": "20221023T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-23T00:00:00&endtime=2022-10-23T06:00:00",
+    "bytes": 6479872,
+    "sha256": "50432f790dff7ff0b260a506ac9842b851b4173b0b9a2d5a672dd49b3481b137"
+  },
+  {
+    "file": "20221023T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-23T06:00:00&endtime=2022-10-23T12:00:00",
+    "bytes": 6737920,
+    "sha256": "8dc79f793d9557833773de9283c79d2588b66ae275f053eff65b93a12672da1d"
+  },
+  {
+    "file": "20221023T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-23T12:00:00&endtime=2022-10-23T18:00:00",
+    "bytes": 6508544,
+    "sha256": "1edc04201d19ceaf7779837fae0e0d3b57954a80268621622a5f737b83c04d75"
+  },
+  {
+    "file": "20221023T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-23T18:00:00&endtime=2022-10-24T00:00:00",
+    "bytes": 6504448,
+    "sha256": "3581a9a9fec6a09788c5fdf90775a833af8e08df87f7ca37aa9b3e68464daca7"
+  },
+  {
+    "file": "20221024T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-24T00:00:00&endtime=2022-10-24T06:00:00",
+    "bytes": 6107136,
+    "sha256": "a6a28e89a81d2f03daae3942bb8c4f3cbf7ce4adaf3b24e929918594e3833735"
+  },
+  {
+    "file": "20221024T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-24T06:00:00&endtime=2022-10-24T12:00:00",
+    "bytes": 6045696,
+    "sha256": "62d2fe49855825671dad8a4f32fb6c3f713d81166ba53f57b76da0c4629bf38a"
+  },
+  {
+    "file": "20221024T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-24T12:00:00&endtime=2022-10-24T18:00:00",
+    "bytes": 6017024,
+    "sha256": "e5c4a702f949253cfadc765038fe338b16447a33cacdd5e54f2c513e1a7cdf24"
+  },
+  {
+    "file": "20221024T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-24T18:00:00&endtime=2022-10-25T00:00:00",
+    "bytes": 6139904,
+    "sha256": "dc35e470f18fcc4c6fc0c7182aeecdd598f6d626cf311a56c78092780e2e9cfb"
+  },
+  {
+    "file": "20221025T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-25T00:00:00&endtime=2022-10-25T06:00:00",
+    "bytes": 6746112,
+    "sha256": "ccb0cdbbba1bb8510a881861b0e2f725c038a73b6fbdee3c81a106d6e053fbff"
+  },
+  {
+    "file": "20221025T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-25T06:00:00&endtime=2022-10-25T12:00:00",
+    "bytes": 6995968,
+    "sha256": "d4e150d4accf185225546267d256cdf519969009bd23464b09d4be2da5dbc918"
+  },
+  {
+    "file": "20221025T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-25T12:00:00&endtime=2022-10-25T18:00:00",
+    "bytes": 6545408,
+    "sha256": "71d9b3cbee607c16cfa1e3b37e06bc4f06321382d9604940cbe98b0f124f8388"
+  },
+  {
+    "file": "20221025T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-25T18:00:00&endtime=2022-10-26T00:00:00",
+    "bytes": 6057984,
+    "sha256": "b67eb1a42e019d1e9bc8499f8791baa722fec18ba022b368281c2d1dec306b2d"
+  },
+  {
+    "file": "20221026T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-26T00:00:00&endtime=2022-10-26T06:00:00",
+    "bytes": 6619136,
+    "sha256": "66e0ff283c5bd4ad9ab6abb926430ba73404f0e924e3870f4479d42ab1491a48"
+  },
+  {
+    "file": "20221026T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-26T06:00:00&endtime=2022-10-26T12:00:00",
+    "bytes": 7352320,
+    "sha256": "8c8ec901eb349f6edca743cf68ce705592688f7feae519236bc0b01fc363cce5"
+  },
+  {
+    "file": "20221026T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-26T12:00:00&endtime=2022-10-26T18:00:00",
+    "bytes": 7069696,
+    "sha256": "3c1c0e77c59b41d8244585c0f3540cc839c5ff00eddbaf37e066e7b089ae78e7"
+  },
+  {
+    "file": "20221026T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-26T18:00:00&endtime=2022-10-27T00:00:00",
+    "bytes": 6246400,
+    "sha256": "32e0f33cd69f69e4ec662a7680034d6d5e34ad75ec9214108cd170ba5a156d16"
+  },
+  {
+    "file": "20221027T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-27T00:00:00&endtime=2022-10-27T06:00:00",
+    "bytes": 6254592,
+    "sha256": "d55202bd36a655ecafc7ef8af976a2b4abef06b88bfa4be90c3de3ff1f063e44"
+  },
+  {
+    "file": "20221027T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-27T06:00:00&endtime=2022-10-27T12:00:00",
+    "bytes": 6750208,
+    "sha256": "e5ee618e38bdbe70c8ac02a8b81d14e23b88b7f1ac09509cce0f12a833379dcd"
+  },
+  {
+    "file": "20221027T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-27T12:00:00&endtime=2022-10-27T18:00:00",
+    "bytes": 6463488,
+    "sha256": "ef004ab90c7205d90f8deb5a2f296e076c694cd211f8c41327c119b646723e05"
+  },
+  {
+    "file": "20221027T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-27T18:00:00&endtime=2022-10-28T00:00:00",
+    "bytes": 6516736,
+    "sha256": "248d7dc5dfa3cbfe979d623c71941f47f1ccc1d5c6ed0b92fbab124431f2e981"
+  },
+  {
+    "file": "20221028T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-28T00:00:00&endtime=2022-10-28T06:00:00",
+    "bytes": 7569408,
+    "sha256": "442463759b9f97ded08a433171db81290bdbdfa7cbdd9adc78ac56b7b7400806"
+  },
+  {
+    "file": "20221028T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-28T06:00:00&endtime=2022-10-28T12:00:00",
+    "bytes": 6234112,
+    "sha256": "381ffe9b483e5050add3f7f609d7afba5e8340c6c7fc2cdf599304166acf7828"
+  },
+  {
+    "file": "20221028T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-28T12:00:00&endtime=2022-10-28T18:00:00",
+    "bytes": 6123520,
+    "sha256": "811c4bc88765690f7f1b02fb514aa9b82954198378824031c6bdaec89170de88"
+  },
+  {
+    "file": "20221028T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-28T18:00:00&endtime=2022-10-29T00:00:00",
+    "bytes": 6090752,
+    "sha256": "105cca74d2dbe2206187140acc9e3579fbf30f29c522e13a9aae0a559d7b49ed"
+  },
+  {
+    "file": "20221029T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-29T00:00:00&endtime=2022-10-29T06:00:00",
+    "bytes": 5873664,
+    "sha256": "d307c8a3566942cd396ea73df9c7c40584c8ffab9f1630dbaf876a0aceda4eba"
+  },
+  {
+    "file": "20221029T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-29T06:00:00&endtime=2022-10-29T12:00:00",
+    "bytes": 5939200,
+    "sha256": "01f13db8ca581edb49c96237a9329f6409db83b170f51346b2ca9578f57d400b"
+  },
+  {
+    "file": "20221029T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-29T12:00:00&endtime=2022-10-29T18:00:00",
+    "bytes": 6037504,
+    "sha256": "667c1fc646eaa359720d999a21f474528292213db09ec27fd41f4c23f655add9"
+  },
+  {
+    "file": "20221029T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-29T18:00:00&endtime=2022-10-30T00:00:00",
+    "bytes": 7643136,
+    "sha256": "1f0595ddb38afcedd1f3005c21bd3de1bde4082ae1b4a8fa23403798ea971123"
+  },
+  {
+    "file": "20221030T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-30T00:00:00&endtime=2022-10-30T06:00:00",
+    "bytes": 6856704,
+    "sha256": "91eb3c71799b35d7d06cf65c9fc53722fc4816e04ffa226fc16e1143c7aa5d00"
+  },
+  {
+    "file": "20221030T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-30T06:00:00&endtime=2022-10-30T12:00:00",
+    "bytes": 6639616,
+    "sha256": "c6c2ab466b6e221a19c4daca3f1b764dde6a61c209048944e7835fc2039e1ec3"
+  },
+  {
+    "file": "20221030T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-30T12:00:00&endtime=2022-10-30T18:00:00",
+    "bytes": 6983680,
+    "sha256": "b795170501e80f570cdea9e21e0031ea870b5ea247c31766ae71f0dd63bb7208"
+  },
+  {
+    "file": "20221030T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-30T18:00:00&endtime=2022-10-31T00:00:00",
+    "bytes": 6299648,
+    "sha256": "3cbea5eb66a24538f96505ac0abf12212c63f59700b1daee70c82c0d5693ed77"
+  },
+  {
+    "file": "20221031T00.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-31T00:00:00&endtime=2022-10-31T06:00:00",
+    "bytes": 5984256,
+    "sha256": "6a3dff6b334449b2c9b974acac0635478e111ca5514b99927025196988cd8a17"
+  },
+  {
+    "file": "20221031T06.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-31T06:00:00&endtime=2022-10-31T12:00:00",
+    "bytes": 5967872,
+    "sha256": "e97c462e51621c30c8f8919db26506a7fd6005d9dde4e965d2e8f2f26c79e5e6"
+  },
+  {
+    "file": "20221031T12.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-31T12:00:00&endtime=2022-10-31T18:00:00",
+    "bytes": 6012928,
+    "sha256": "26120291b74644b404e158beb201c7d93bd796b88e5852c610be66c2e9582049"
+  },
+  {
+    "file": "20221031T18.mseed",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=4U&station=SJO03&channel=CHZ&location=--&starttime=2022-10-31T18:00:00&endtime=2022-11-01T00:00:00",
+    "bytes": 6017024,
+    "sha256": "9001549765fb831f063e429eedbb0f7ef120d9a84747c1c9dde70807455f110d"
+  }
+]

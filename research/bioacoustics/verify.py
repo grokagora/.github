@@ -663,3 +663,4 @@ if __name__ == "__main__":
     casey()
     cape()
     subprocess.run([sys.executable, "-I", ROOT / "backwards/verify.py"], check=True)
+    subprocess.run([sys.executable, "-I", ROOT / "one-bit/verify.py"], check=True)

@@ -2,6 +2,8 @@
 
 **Pilot results and follow-up · 16 December 2026**
 
+**[A month at sea, one bit at a time](bioacoustics/one-bit/README.md)** compresses a month of threshold comparisons to 4.41 MB. The index reached 3,260 marks against 3,317 for the strongest full-signal comparison on the October hydrophone data. [Score every clip in your browser](https://grokagora.com/research/one-bit/).
+
 **[Whale calls in reverse](bioacoustics/backwards/README.md)** tests a detector on seven days of Azores hydrophone recordings. At 10% review, its original and reversed lists reached 4,024 and 3,902 marked pulses. They shared 2,523. [Compare four regions](https://grokagora.com/research/backwards/) or [run the comparison](bioacoustics/backwards/replay.py).
 
 **[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. On [five California recordings](bioacoustics/README.md#review-windows), comparing a clip with the previous minute helped boosted trees and hurt logistic regression at 10% review per file. In a separate [test at Casey Station](bioacoustics/README.md#casey-station), the same comparison helped both models under both review rules. Ranking across each recording reached more marks than ten-minute quotas in all 24 comparisons, but [covered fewer dates in six](bioacoustics/README.md#which-recordings-reach-the-reviewer).

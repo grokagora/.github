@@ -1,5 +1,7 @@
 # How to check the bioacoustics results
 
+The [one-bit study](one-bit/README.md) includes an [independent C scorer](one-bit/score.c) and a [source replay](one-bit/replay.py). The offline checks below also verify the published October counts, sizes and timing summaries.
+
 The [time reversal study](backwards/README.md) includes a separate [raw replay](backwards/replay.py) for the Azores, [paired counts across four regions](backwards/methods.md) and an offline verifier. The command below also checks those aggregate results.
 
 From this directory, run the following command with Python 3.9 or later.
