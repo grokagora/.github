@@ -2,13 +2,15 @@
 
 **First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
-**[The missing hour](clock/README.md)** · Given only the spacing of whale calls, the search recovered the recording and clock shift in 33 of 81 cases. [Try every pattern](https://grokagora.com/research/clock/).
+[**What if the recording is missing?**](clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](./clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
-**[Which recorder heard the call?](one-bit/transfer/pacific/README.md)** · Two annotation files shared 2,358 entries. We checked the station assignments against recordings from five Pacific sites. [Compare the two instruments](https://grokagora.com/research/one-bit/#pacific).
+**[The missing hour](clock/README.md)** · Given 1,113 Antarctic recordings, the search recovered the recording and simulated clock shift for **33 of 81** patterns of marked fin whale calls. Every pattern had a known match. [Try every pattern](https://grokagora.com/research/clock/).
 
-**[Which way did the pulse play?](one-bit/transfer/playback.md)** · A 500-bit rule chose the correct playback direction on 81.5% of marked clips. Across all eligible audio it scored 51.2%. [Compare seven Antarctic sites](one-bit/transfer/README.md) or [explore the review budgets](https://grokagora.com/research/one-bit/#transfer).
+**[Which recorder heard the call?](one-bit/transfer/pacific/README.md)** · Two Pacific annotation files shared 2,358 entries. A falling sweep picked the documented station on all 19 selected dates from four or five candidates. Only two stations supplied marks. [Compare the errors on shorter windows](https://grokagora.com/research/one-bit/#pacific).
 
-**[A month at sea, one bit at a time](one-bit/README.md)** · A 4.41 MB index covers 535,680 clips from October 2022. [Run the calculation](https://grokagora.com/research/one-bit/) or [rebuild it from hydrophone and seismometer recordings](one-bit/replay.py).
+**[Which way did the pulse play?](one-bit/transfer/playback.md)** · A rule comparing 500 bits with their reverse chose chronological order on 81.48% of 78,760 marked clips, against 51.21% of all eligible clips. Randomizing phase reduced the marked score to 49.98%. [Reversing the source samples](one-bit/transfer/pacific/boundary-results.md) required a separate check on two groups.
+
+**[A month at sea, one bit at a time](one-bit/README.md)** · At 10% review per hour in the Azores, the 4.41 MB index reached 3,260 marks against 3,317 for the strongest waveform method. On [Antarctic recordings](one-bit/transfer/README.md), none of the six evaluable sites retained both 90% of the strongest waveform count and 90% of its gain over chance. [Score the month](https://grokagora.com/research/one-bit/) or [compare sites](https://grokagora.com/research/one-bit/#transfer).
 
 **[Whale calls in reverse](backwards/README.md)** · Reversing the sound in every five-second clip from the Azores lost 1,501 matches and added 1,379 others. The total changed by only 122. [Compare regions and listening budgets](https://grokagora.com/research/backwards/) or [replay the test](backwards/replay.py).
 
@@ -166,6 +168,6 @@ Adding 30 minutes of alert history retained 33,709 confirmed rows, up from 33,57
 
 ## Check the evidence
 
-Run `python3 -I research/bioacoustics/verify.py` from the repository root to check the published aggregates offline. [DATA.md](DATA.md) describes the source archives, definitions and scope of the checks. The public tables support arithmetic checks. Recreating the rankings requires the recordings and model fits.
+Run `python3 -I research/bioacoustics/verify.py` from the repository root to check the published aggregates offline. [DATA.md](DATA.md) describes the source archives, definitions and scope of the checks. The clock experiment includes the derived ranks needed to repeat the search. Recreating the classifier rankings requires the recordings and model fits.
 
 The Antarctic folds share training data, and the California test covers one location. The next test is a blinded listening comparison on recordings from a new site, with a fixed review budget and a rule for how much of a sound a listener must hear.

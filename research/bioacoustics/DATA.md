@@ -1,10 +1,6 @@
 # How to check the bioacoustics results
 
-The [one-bit study](one-bit/README.md) includes an [independent C scorer](one-bit/score.c) and a [source replay](one-bit/replay.py). The offline checks below also verify the published October counts, sizes and timing summaries.
-
-The [time reversal study](backwards/README.md) includes a separate [raw replay](backwards/replay.py) for the Azores, [paired counts across four regions](backwards/methods.md) and an offline verifier. The command below also checks those aggregate results.
-
-From this directory, run the following command with Python 3.9 or later.
+From this directory, run the following command with Python 3.11 or later.
 
 ```sh
 python3 -I verify.py
@@ -12,7 +8,22 @@ python3 -I verify.py
 
 [The verifier](verify.py) uses the standard library and resolves files relative to itself. It runs offline. It checks row keys, reconciles subtotals, recomputes the duration crossings and compares matched queues across sites, recordings, seeds and dates. It also checks the direction and size of the headline changes.
 
-The tables contain aggregate results. Reconstructing the audio features, fitting the classifiers, reranking clips and redoing the resampling would require the underlying observations and analysis code. This package contains no audio, individual annotations, analyst identifiers or model weights.
+## Reproduce the follow-up studies
+
+The same command checks the published results below. Rebuilding the inputs or repeating a full search takes additional steps.
+
+| Study | Evidence and replay |
+| --- | --- |
+| [Missing sources](clock/transfer/README.md) | [Verify the counts](clock/transfer/verify.py) for 261 hourly and 92 quarter-hour patterns. [Replay the hourly search](clock/transfer/README.md) with the source available and withheld. |
+| [The missing hour](clock/README.md) | [Rebuild the ranks and shifted patterns](clock/REBUILD.md) from recordings, or use the supplied inputs to [repeat the 81 searches and 100 shuffles](clock/README.md#reproduce-the-result). Every query has a known partner. |
+| [Pacific station audit](one-bit/transfer/pacific/README.md) | [Rebuild the comparisons](one-bit/transfer/pacific/replay/README.md) for 58 ten-minute windows on 19 dates. [Check sensitivity to resampling](one-bit/transfer/pacific/boundary-results.md). |
+| [Playback direction](one-bit/transfer/playback.md) | [Rebuild the first two groups](one-bit/transfer/playback-standalone.md) and inspect [counts for four more](one-bit/transfer/transfer-counts.csv). The six-group test reverses the encoded bits. |
+| [One-bit search](one-bit/README.md) | Use the [C scorer](one-bit/score.c) or the [source replay](one-bit/replay.py). Compare [Antarctic sites](one-bit/transfer/README.md) and [October review quotas](one-bit/transfer/pooled.md). |
+| [Time reversal](backwards/README.md) | [Repeat the Azores test](backwards/replay.py) and compare [paired counts across four regions](backwards/methods.md). |
+
+## Scope of the review tables
+
+The review tables below contain aggregate results. Reconstructing the audio features, fitting the classifiers, reranking clips and redoing the resampling would require the underlying observations and analysis code. These tables omit audio, individual annotations, analyst identifiers and model weights.
 
 ## Reading the Antarctic tables
 

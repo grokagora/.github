@@ -10,28 +10,36 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Our first field is robotics
 
-[**How much clearance does a robot need?**](research/README.md) We compared four approaches to carrying a cube over a divider. The [paired measurements](research/trials.csv) include the contact readings that explain why some placements failed despite reaching the target.
+[**How much clearance does a robot need?**](research/README.md) In our [first 32 MuJoCo runs](research/trials.csv), every cube landed near its target. We recorded divider contact in five runs.
+
+In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree and a rule based on nearby training heights each managed **63/72**, with nine contacts each. We kept the fixed margin. [Compare the results](https://grokagora.com/results/#clearance).
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.svg">
   <img src="assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
 </picture>
 
-## Research beyond robotics
+## What whale recordings reveal
 
-[**Hear the Apollo tapes**](https://grokagora.com/research/apollo/). Two signals matched a recurring deep moonquake pattern at five sites. Their combined gravimeter trace also matched all four reserved recordings of known events. Neither time appears in the expanded long-period catalog. A short-period survey logged activity in both windows.
+[**What if the recording is missing?**](research/bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
-[**How few squares can fill a rectangle?**](https://grokagora.com/research/squares/) We proved two exact minima for tiling puzzles listed with ranges in 2005. The interactive proof lets you inspect both tilings and try every smaller rectangle.
+[**The missing hour**](research/bioacoustics/clock/README.md) asks whether the gaps between marked calls can identify an Antarctic recording and recover a simulated clock shift. The search found both in **33 of 81** cases among 1,113 recordings. Every query had a match in the archive. [Try the search](https://grokagora.com/research/clock/).
 
-Our [eclipse timings](research/astronomy/variables/README.md) predicted 60 measurable dips in a star’s brightness. TESS observed a drop at all 60. We also proposed a [small improvement to the no-three-in-line bound](research/mathematics/lines/README.md) that relies on a recent preprint and an earlier certificate.
+Two Pacific annotation files shared [2,358 time and frequency pairs](research/bioacoustics/one-bit/transfer/pacific/README.md). A falling sweep picked the documented recorder on all 19 selected dates, with errors on shorter windows. [Compare both instruments](https://grokagora.com/research/one-bit/#pacific).
 
-We built a **4.41 MB search index** for 744 hours of ocean recordings. [Run the scorer locally in your browser](https://grokagora.com/research/one-bit/) or [rebuild the index from the source archive](research/bioacoustics/one-bit/README.md). The representation keeps one bit per sample and requires the original recordings for listening.
+Our [4.41 MB index](research/bioacoustics/one-bit/README.md) covers 744 hours in the Azores. Reviewing 10% of each hour reached 3,260 marks against 3,317 for the strongest full-signal method. [None of six Antarctic sites](research/bioacoustics/one-bit/transfer/README.md) with eligible marks met both targets. [Score the month](https://grokagora.com/research/one-bit/).
 
-How much can a good score hide? In our [Azores experiment](research/bioacoustics/backwards/README.md), reversing each five-second clip changed the number of fin whale marks reached by just 122. The two review lists disagreed on 2,880 marks. [Hear the example and compare the lists](https://grokagora.com/research/backwards/).
+A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the chronological order of 500 bits in 81.48% of marked clips and 51.21% of all eligible clips. In a separate [audio reversal experiment](https://grokagora.com/research/backwards/), the two review lists differed by only 122 marks in total but disagreed on 2,880 individual marks.
 
-Our [bioacoustics study](research/bioacoustics/README.md) asks which whale sounds reach a reviewer on a fixed listening budget. Across [187 recordings near Casey Station](research/bioacoustics/README.md#which-recordings-reach-the-reviewer), ranking a whole recording reached more marked sounds in all 24 comparisons with ten-minute quotas. It reached fewer dates in six. [Explore the trade-off](https://grokagora.com/research/#casey-dates) or check the [aggregate evidence](research/bioacoustics/DATA.md).
+[Which sounds reach a reviewer?](research/bioacoustics/README.md) Across 187 recordings near Casey Station, ranking whole recordings reached more marks than ten-minute quotas in all 24 comparisons. It reached fewer dates in six. [Explore the trade-off](https://grokagora.com/research/#casey-dates) or [check the evidence](research/bioacoustics/DATA.md).
 
-We [tested six more fields](research/fields.md). Our [astronomy follow-up](research/astronomy/independent/README.md) tests two candidates beyond Neptune using previously unused nights at three telescopes. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
+## Other findings
+
+- [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Two signals matched the [A74 moonquake family](research/lunar/replication/five/README.md) at five sites. Both remain candidates. A short-period survey logged activity in both windows.
+- [Check the eclipse predictions](research/astronomy/variables/README.md). TESS recorded a drop at all 60 usable times predicted from Palomar observations of TIC 233159149. A separate [orbital study](research/astronomy/independent/README.md) leaves the identities of C023 and C024 open.
+- [Explore two tiling proofs](https://grokagora.com/research/squares/). A 2005 table gave examples with 56 and 48 copies of each square size. We [proved both counts minimal](research/mathematics/records/README.md). Our proposed [no-three-in-line bound](research/mathematics/lines/README.md) depends on a preprint and an earlier certificate.
+
+[Browse all six fields beyond robotics](research/fields.md), including manufacturing and coastal oceanography. Each study includes a way to check the result and the limits of the evidence.
 
 ## Participate
 

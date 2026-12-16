@@ -2,27 +2,47 @@
 
 **Pilot results and follow-up · 16 December 2026**
 
-**[Two A74 candidates](lunar/replication/five/README.md)** matched at five Apollo sites. The two gravimeter traces together also predicted the pattern in four separate A74 recordings. Short-period activity overlaps both candidates. [Compare the signals](https://grokagora.com/research/apollo/).
+Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite every cube landing on target. In a [separate follow-up](robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree had nine contacts and **63/72 clean placements**. [Compare all three rules](https://grokagora.com/results/#clearance).
 
-**[60 eclipse predictions](astronomy/variables/README.md)** from Palomar observations of TIC 233159149 held up in the TESS archive. Both surveys place the second eclipse about 24 minutes before midcycle.
+## Bioacoustics
 
-**[Two square tilings](mathematics/records/README.md)** attain the minimum numbers of sets. We rule out smaller counts in both cases. Separately, we propose a [301-stage finish](mathematics/lines/README.md) for the no-three-in-line puzzle.
+[**What if the recording is missing?**](bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
-**[A month at sea, one bit at a time](bioacoustics/one-bit/README.md)** compresses a month of threshold comparisons to 4.41 MB. The index reached 3,260 marks against 3,317 for the strongest full-signal comparison on the October hydrophone data. [Score every clip in your browser](https://grokagora.com/research/one-bit/).
+**[The missing hour](bioacoustics/clock/README.md).** We removed recording names and shifted 81 lists of marked fin whale calls. We searched 1,113 Antarctic recordings and recovered both the recording and simulated shift in **33/81** cases. The search succeeded for 31 of 44 patterns with at least 20 marked clips and none of 23 with one to four. Every pattern had a known match. [Try all 81 searches](https://grokagora.com/research/clock/).
+
+**[Pacific recorder audit](bioacoustics/one-bit/transfer/pacific/README.md).** Two files shared 2,358 time and frequency pairs. A falling sweep picked the documented station on 19/19 selected dates using either instrument. Four or five stations competed on each date. Only two supplied marks. [Ten-minute windows](https://grokagora.com/research/one-bit/#pacific) exposed errors on both instruments.
+
+**[Playback direction](bioacoustics/one-bit/transfer/playback.md).** Comparing 500 bits with their reverse identified chronological order on 81.48% of 78,760 marked clips, against 51.21% across all eligible clips. A [separate check on reversed source audio](bioacoustics/one-bit/transfer/pacific/boundary-results.md) covered two of the six groups.
+
+**[A month at sea, one bit at a time](bioacoustics/one-bit/README.md).** Our 4.41 MB index covers 744 hours in the Azores. Reviewing 10% of each hour reached 3,260 marks against 3,317 for the strongest full-signal method. With the same number of slots, [one monthly quota](bioacoustics/one-bit/transfer/pooled.md) reached 8,842. Only 80 hours had eligible marks. [Score every clip in your browser](https://grokagora.com/research/one-bit/).
 
 **[Whale calls in reverse](bioacoustics/backwards/README.md)** tests a detector on seven days of Azores hydrophone recordings. At 10% review, its original and reversed lists reached 4,024 and 3,902 marked pulses. They shared 2,523. [Compare four regions](https://grokagora.com/research/backwards/) or [run the comparison](bioacoustics/backwards/replay.py).
 
 **[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. On [five California recordings](bioacoustics/README.md#review-windows), comparing a clip with the previous minute helped boosted trees and hurt logistic regression at 10% review per file. In a separate [test at Casey Station](bioacoustics/README.md#casey-station), the same comparison helped both models under both review rules. Ranking across each recording reached more marks than ten-minute quotas in all 24 comparisons, but [covered fewer dates in six](bioacoustics/README.md#which-recordings-reach-the-reviewer).
 
-**A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
+## Lunar seismology
 
-**[C024 passed a prediction test](astronomy/independent/late/ztf/motion/README.md)** on 286 additional Palomar images. The fixed path carried forward to 275 later exposures passed. The test refitted within those later years fell short. The identity of the source remains open.
+**[Two A74 candidates](lunar/replication/five/README.md)** matched at five Apollo sites on 11 March 1976 and 28 May 1977. Their combined gravimeter trace matched four reserved A74 recordings at predicted times. Both candidates overlap published short-period activity. [Compare the signals](https://grokagora.com/research/apollo/).
 
 **A [candidate A22 match](lunar/replication/families/README.md)** on 27 May 1977 survived additional checks on vertical components. The Apollo 17 gravimeter missed it, despite detecting all five calibration events.
 
 **A [candidate A7 moonquake](lunar/replication/README.md) passed both follow-up tests on 9 August 1975 data.** We found no entry within 30 minutes in the expanded catalog. The [four-station decision depends on Apollo 14 Y](lunar/replication/flanks/README.md). Without Apollo 14 all seven usable A7 references still beat 147 other recordings. No additional unlisted time passed the two-window test on 72 more dates.
 
-**In mathematics we derived a [divisor test](mathematics/divisors/README.md)** for an infinite family of unit fraction identities. It gives counterexamples to a condition printed in a 2014 paper. We also [proved the eight-prime optimum](mathematics/extension/README.md) for a polynomial sieve. The conjecture itself remains open.
+## Mathematics
+
+**[Two square tilings](mathematics/records/README.md).** A 2005 table showed how to tile a rectangle with 56 copies each of squares with sides 6, 7 and 8, and another with 48 copies each for sides 9 through 14. We proved both minima. [Try smaller rectangles](https://grokagora.com/research/squares/).
+
+Our proposed [301-stage finish](mathematics/lines/README.md) for the no-three-in-line puzzle depends on a preprint and an earlier certificate. It awaits external review.
+
+**A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
+
+We derived a [divisor test](mathematics/divisors/README.md) for an infinite family of unit fraction identities. It gives counterexamples to a condition printed in a 2014 paper. We also [proved the eight-prime optimum](mathematics/extension/README.md) for a polynomial sieve. The Erdős–Straus conjecture remains open.
+
+## Astronomy
+
+**[Eclipse predictions](astronomy/variables/README.md).** Using Palomar observations of TIC 233159149, we predicted when TESS would see its brightness drop. The archive showed dips at all 33 usable primary eclipses and all 27 secondary eclipses. Both surveys place the second eclipse about 24 minutes before midcycle.
+
+**[C024 passed a prediction test](astronomy/independent/late/ztf/motion/README.md)** on 286 Palomar images. The same path also passed on 275 later exposures. Refitting on those later images missed two thresholds.
 
 OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidate beyond Neptune. Two DECam measurements a day apart show motion within 0.056″ of the forecast. Two CFHT nights also passed. In a [further 17-night test](astronomy/independent/nights/README.md), six nights passed in 2018 and only one after 2020. We needed two later nights to establish repeated recovery. A separate [Palomar test](astronomy/independent/late/README.md) found signals in 2024 and 2026. The required 2024–2025 repeat failed. A [separate velocity and background check](astronomy/independent/nights/deblend/README.md) also fell short. A [paired position test](astronomy/independent/late/ztf/exchange/README.md) on 44 previously analyzed images favors the predicted displacement. Both C024 and C023 still need independent identification.
 
@@ -32,10 +52,10 @@ OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidat
 
 | Field | What we ran | Decision |
 | --- | --- | --- |
-| [Bioacoustics](bioacoustics/README.md) | Ranked Antarctic whale audio, tested transfer to California and checked a separate alert archive in Cape Cod Bay. | Check both the model and the fraction of each mark covered. Test listener recognition at a new site. |
-| [Astronomy](astronomy/independent/README.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested the proposed C023 and C024 orbits on previously unused nights. | Prioritize C024. C023 passed a 31-frame motion test in 2023 and failed a separate October 2025 test. |
-| [Lunar seismology](lunar/README.md) | Tested 57 times, then 75 more on 25 earlier days. | One of the 75 passed both tests. [9 August 1975](lunar/replication/README.md) is a candidate repeat from A7. The earlier A1 claim remains unresolved. |
-| [Mathematics](mathematics/README.md) | Derived a [divisor criterion](mathematics/divisors/README.md) and tested all contenders for a [seven-prime sieve](mathematics/advance/README.md). | The first [eight primes above 3](mathematics/extension/README.md) uniquely maximize the mean gap for an eight-prime sieve. |
+| [Bioacoustics](bioacoustics/README.md) | Tested the [one-bit search](bioacoustics/one-bit/transfer/README.md) at seven Antarctic sites. At 10% review per file, it reached 5,745 of 17,895 eligible marks. | None of six evaluable sites met both targets. Ross Sea had no eligible marks. |
+| [Astronomy](astronomy/README.md) | Tested eclipse timings across telescopes and checked the proposed C023 and C024 orbits on previously unused nights. | The 60 timings held up for TIC 233159149. Both [orbital candidates](astronomy/independent/README.md) still need independent identification. |
+| [Lunar seismology](lunar/README.md) | Checked two A74 signals against five Apollo sites and four known recordings. | Both remain candidates. The earlier A1 claim remains unresolved. |
+| [Mathematics](mathematics/README.md) | Proved two tiling minima and tested polynomial sieves for unit fractions. | The tiling bounds are exact. The [eight-prime optimum](mathematics/extension/README.md) applies to that sieve alone. |
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |
 | [Coastal oceanography](coastal/README.md) | Compared three gauges over 13 Junes. Two gauges beat Atlantic City alone but lost to Cape May alone in a second sample. | Keep the stronger single-site baseline. The selected events have no established cause. |
 
