@@ -4,7 +4,7 @@
 
 A reviewer can listen to only a fraction of a recording. Which five-second clips should they hear? In Antarctic blue and fin whale recordings, a model that could also hear five seconds on either side selected **4,877 more clips with a marked sound**. Yet it missed **3,650 more individual annotations**. Several selected clips can cover the same long sound.
 
-[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Review windows](#review-windows) · [Data, sources and checks](DATA.md)
+[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Review windows](#review-windows) · [Casey Station](#casey-station) · [Data, sources and checks](DATA.md)
 
 ## The measure changes the answer
 
@@ -80,6 +80,35 @@ We [swapped the number of slots](DATA.md#separating-allocation-from-ordering) th
 The pooled gains hide exceptions. With ten-minute quotas at 10%, logistic regression lost marks in four of 25 individual recording and training sample pairs. At 20%, it lost nine marks in one pooled comparison. A second implementation refitted the models and reproduced all 360 queues and 2,160 aggregate rows from the same prepared features. The recordings come from one selectively labeled site. The checks cannot establish whether a listener would recognize a call.
 
 [Compare both policies](https://grokagora.com/research/#california) · [Review window counts](pacific-windows.csv) · [Methods and checks](DATA.md#review-windows)
+
+## Casey Station
+
+**16 December 2026 · Test on new recordings.** We fixed the comparisons and saved the rankings before opening the [Casey annotations](https://doi.org/10.26179/31rv-ft61). We trained on 120,000 clips from six Antarctic locations, excluding all years from Casey. We then ranked 130,641 eligible five-second clips from 187 files recorded near the station in 2018–19.
+
+We asked whether adding the difference from the preceding minute’s median would help both models under ten-minute quotas. **Both gained in both observers’ records.** We also tested the full California pattern, which required a loss for logistic regression when ranking across each recording. **That prediction failed.** Both models gained under whole-recording review too.
+
+### Marks reached with 13,121 review slots
+
+Each arrow compares the clip alone with the clip plus its difference from the preceding minute. Each queue used 10% of eligible clips, rounded up per recording. A mark counts once if any part of it fell in selected audio. The observers marked the same archive separately. We kept their counts separate.
+
+| Observer | Eligible marks | Review window | Logistic regression | Boosted trees |
+| --- | ---: | --- | ---: | ---: |
+| A | 517 | Ten minutes | 125 → 146 | 118 → 131 |
+| A | 517 | Whole recording | 144 → 186 | 163 → 174 |
+| B | 2,176 | Ten minutes | 382 → 447 | 338 → 399 |
+| B | 2,176 | Whole recording | 414 → 507 | 386 → 458 |
+
+The choice of review window had a consistent effect. At fixed model, input, observer and budget, whole-recording review reached **19–60 more marks** than ten-minute quotas in all 24 comparisons across 5%, 10% and 20%. These comparisons reuse the same recordings. They are descriptive and correlated.
+
+### Which days account for the difference?
+
+Observer A had eligible marks on ten dates, observer B on 45. On one date alone A marked 191 of 517 sounds. We kept the queues fixed and removed each marked date in turn from the count. The ten-minute gains remained positive in all four comparisons. The smallest remaining gain was two marks. For whole-recording review, one omission reduced the gain for trees on A’s marks from 11 to zero.
+
+Pooling the two fin whale pulse categories also hides losses. Under ten-minute quotas at 10%, trees reached 65 of B’s 264 `Bp.20Plus` marks with the clip alone and 63 with the reference. The pooled count rose by 61. Both the choice of metric and the distribution of marks matter.
+
+A separate implementation reproduced all 36 queues and 216 aggregate rows from the same prepared features. This test used one training sample and one station. Casey files are shorter than the California recordings, and the annotation procedures differ. Unmarked clips cannot establish absence or false alarm rates. The comparison measures access to archived marks. It does not measure recognition by a listener.
+
+[Compare Casey with California](https://grokagora.com/research/#casey) · [Counts by observer and category](casey.csv) · [Date sensitivity](casey-sensitivity.csv) · [Method and checks](DATA.md#casey-station)
 
 ## A separate test in Cape Cod Bay
 

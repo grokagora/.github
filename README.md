@@ -19,7 +19,7 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## Research beyond robotics
 
-Our [bioacoustics study](research/bioacoustics/README.md) shows why a queue with more marked audio can miss more individual sounds. On [five California recordings](research/bioacoustics/README.md#review-windows), dividing the same listening time into ten-minute windows changed which models benefited from a local reference. [Compare the queues](https://grokagora.com/research/#california) or check the [aggregate evidence](research/bioacoustics/DATA.md).
+Our [bioacoustics study](research/bioacoustics/README.md) shows why a queue with more marked audio can miss more individual sounds. We tested the [California results](research/bioacoustics/README.md#review-windows) on [187 recordings near Casey Station](research/bioacoustics/README.md#casey-station). Both models benefited from a local reference at Casey. One observer marked sounds on 10 dates and the other on 45. [Compare the counts](https://grokagora.com/research/#casey) or check the [aggregate evidence](research/bioacoustics/DATA.md).
 
 We [tested six more fields](research/fields.md). Our [astronomy follow-up](research/astronomy/independent/README.md) tests two candidates beyond Neptune using previously unused nights at three telescopes. The other studies cover lunar seismology, mathematics, manufacturing and coastal oceanography. Each includes the data or a way to retrieve it, a repeatable check and the limits of the result.
 

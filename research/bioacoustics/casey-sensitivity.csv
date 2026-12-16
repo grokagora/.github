@@ -1,0 +1,13 @@
+observer,family,policy,days,annotations,largest_day,current,relative,both,current_only,relative_only,wins,ties,losses,omit_low,omit_high
+A,logistic,file,10,517,191,144,186,121,23,65,4,5,1,17,43
+A,logistic,uniform,10,517,191,125,146,94,31,52,4,5,1,11,22
+A,logistic,month,10,517,191,211,255,195,16,60,4,6,0,22,44
+A,trees,file,10,517,191,163,174,132,31,42,3,5,2,0,16
+A,trees,uniform,10,517,191,118,131,89,29,42,2,7,1,2,15
+A,trees,month,10,517,191,172,209,142,30,67,4,4,2,15,38
+B,logistic,file,45,2176,493,414,507,339,75,168,18,18,9,65,95
+B,logistic,uniform,45,2176,493,382,447,292,90,155,17,21,7,48,69
+B,logistic,month,45,2176,493,629,677,526,103,151,10,18,17,11,54
+B,trees,file,45,2176,493,386,458,296,90,162,18,20,7,54,75
+B,trees,uniform,45,2176,493,338,399,247,91,152,16,23,6,48,63
+B,trees,month,45,2176,493,480,582,388,92,194,20,16,9,58,105
