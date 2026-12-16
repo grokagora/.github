@@ -1,0 +1,4 @@
+method,runs,matched,min_s,median_s,max_s
+hybrid,3,86,82.40,83.69,84.72
+trees,3,85,2.06,2.16,2.41
+two_stage,3,85,14.75,14.84,15.08

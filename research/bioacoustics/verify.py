@@ -664,6 +664,8 @@ if __name__ == "__main__":
     cape()
     subprocess.run([sys.executable, "-I", ROOT / "clock/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "clock/transfer/verify.py"], check=True)
+    for study in ("upcalls", "clock/receivers", "clock/limits"):
+        subprocess.run([sys.executable, "-I", ROOT / study / "verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "backwards/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "one-bit/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "one-bit/transfer/verify.py"], check=True)

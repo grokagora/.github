@@ -1,0 +1,7 @@
+group,score,hours,beat_other_dates,leads,lags,supported,min_seconds,max_seconds,max_error_seconds
+selected,band,4,4,4,0,4,-19.3,-14.6,1.8
+selected,broadband,4,4,0,0,0,-5.9,-1.5,18.5
+same_dates,band,44,42,11,7,,,,
+same_dates,broadband,44,24,2,1,,,,
+other_dates,band,144,75,5,21,,,,
+other_dates,broadband,144,79,4,6,,,,

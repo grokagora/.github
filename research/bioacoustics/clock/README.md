@@ -4,6 +4,8 @@
 
 [Try all 81 searches](https://grokagora.com/research/clock/) · [Rebuild the inputs](REBUILD.md) · [Inspect every result](replay.csv) · [Pacific station audit](../one-bit/transfer/pacific/README.md)
 
+**Later field tests.** On [eight dates in the Azores](limits/README.md), requiring two halves of a pattern to agree yielded one exact answer and 119 declines. In [California and two forests](receivers/README.md), we tested whether a neighboring recorder or overlapping audio could explain a match when the source was absent. [Compare the outcomes](https://grokagora.com/research/clock/#receivers).
+
 A list of whale call times can lose its recording name and its starting time. Can we recover both from the gaps between calls?
 
 We took 81 human annotation lists from Antarctic recordings, removed their identifiers and shifted each list by an unknown number of five-second intervals. Searching 1,113 recordings at every possible circular shift recovered **33 of 81 recording and shift pairs exactly**. All 33 wins were unique. Ten of the 48 misses had a tie for first. The most useful clue was the order of the gaps.

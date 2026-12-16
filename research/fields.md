@@ -6,6 +6,10 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Bioacoustics
 
+[**When a search declines to answer**](bioacoustics/clock/limits/README.md) · On eight dates in the Azores, the search found the exact recording and shift once in 120 attempts. It declined the other 119. In a separate [California test](bioacoustics/clock/receivers/README.md), two searches chose a neighboring instrument after the original recording was removed.
+
+[**Which calls reach the review queue?**](bioacoustics/upcalls/README.md) · At 2,890 review slots, two-stage ranking matched 1,387 right whale calls, compared with 1,344 for the original hybrid. The replay would send 5,780 of 36,992 candidates to Perch. Total savings across deployments remain unknown.
+
 [**What if the recording is missing?**](bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
 **[The missing hour](bioacoustics/clock/README.md).** We removed recording names and shifted 81 lists of marked fin whale calls. We searched 1,113 Antarctic recordings and recovered both the recording and simulated shift in **33/81** cases. The search succeeded for 31 of 44 patterns with at least 20 marked clips and none of 23 with one to four. Every pattern had a known match. [Try all 81 searches](https://grokagora.com/research/clock/).

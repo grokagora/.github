@@ -18,6 +18,14 @@ Suppose a robot needs to lift an object over a divider. An engineer might descri
 
 In our [recorded simulations](README.md), a gripper could hit the divider and still place the cube on target. The [trial records](trials.csv) show why the choice of measurement matters. These trials compared fixed methods. The question of whether an AI can discover a more efficient one remains open.
 
+In a [second simulation](robotics/README.md), we specified a fixed margin, a local rule and a decision tree. The tree learned from examples. On the same 72 new placements, the fixed margin cleared the divider every time. Each alternative made contact nine times. Slightly shorter paths on the 61 placements that all three cleared did not compensate for those failures.
+
+## What counts as a saving?
+
+A [right whale study](bioacoustics/upcalls/README.md) tests that distinction outside robotics. We specified a shortlist and a way to combine two rankings. At a fixed review budget, the shortlist would reduce the number of clips scored by one model from 36,992 to 5,780. That still leaves a tree model to run on every candidate. We timed one recording day and checked the ranking on five additional days whose baseline results we had seen. The cost of discovering and tuning the method is unknown. We cannot yet estimate when repeated use would repay it.
+
+The archive teams supplied the recordings and annotations. Separate computations checked the rankings and counts. We have no record establishing that AI independently devised the ranking procedure. A stronger claim needs a documented proposal and a comparison against the best alternative on previously unseen deployments.
+
 ## How we would test a new method
 
 1. **Define success before the search.** Choose a strong human-designed method, a target level of performance, a resource to measure and limits on what can get worse. Reserve unfamiliar cases for an independent test.

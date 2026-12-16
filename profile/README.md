@@ -8,6 +8,10 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## Recent findings
 
+[**Which clips need a second model?**](https://grokagora.com/research/#upcalls) With the same 2,890 review slots, a two-stage ranking matched 43 more right whale calls than our original model. It would send 5,780 of 36,992 clips to Perch. On five additional days the gain was 18, just two more than trees alone. [Check the twelve groups and one-day timings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls).
+
+[**One match in 120 searches**](https://grokagora.com/research/clock/#receivers) · Our search declined the other 119 queries on eight more dates in the Azores. In California, two halves of a pattern sometimes agreed on the wrong recorder. [Compare whale and bird recordings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/receivers).
+
 [**What if the recording is missing?**](https://grokagora.com/research/clock/#missing) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Check what changed when we removed nearby receivers](https://github.com/grokagora/.github/blob/main/research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers).
 
 [**Can the gaps between calls recover a missing hour?**](https://grokagora.com/research/clock/) Given 1,113 Antarctic recordings, the search recovered both the recording and a simulated clock shift in **33 of 81** cases. It found 31 of the 44 patterns with at least 20 marked clips. Every pattern had a known match. [Inspect the trials](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock).
