@@ -8,6 +8,8 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## Seven fields under study
 
+We [reversed seven days of ocean audio](https://grokagora.com/research/backwards/), five seconds at a time. A detector built for falling notes still reached **97% as many** marked fin whale pulses in the Azores. Just **63% of the original matches** remained. [Replay the test from public recordings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/backwards).
+
 In [187 Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#which-recordings-reach-the-reviewer), ranking each recording as a whole reached more marked sounds than dividing the same listening time into ten-minute windows. One queue went from **447 to 507 marks** while the number of dates represented fell from **34 to 32**. [Compare the two observers’ results](https://grokagora.com/research/#casey-dates).
 
 In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.

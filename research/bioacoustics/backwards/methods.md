@@ -1,0 +1,36 @@
+# Methods and audit
+
+[Whale calls in reverse](README.md) · [Study plan](protocol.md) · [Acoustic comparison plan](pulse-plan.md) · [Raw replay](replay.py)
+
+## Dates and data
+
+The recordings come from the [São Jorge ocean-bottom network](https://doi.org/10.7914/d5w4-v395), station SJO03 near the Azores, hydrophone 4U.SJO03..CDH. We used the 24 UTC hours of 1, 3, 5, 7, 8, 10 and 15 December 2022, chosen from the source notebook’s date exclusions. See the [WhaleSeg preprint](https://arxiv.org/abs/2609.13281), [processing notebook](https://anonymous.4open.science/r/WhaleSeg-2B13/notebooks/02_Build_training_dataset.ipynb) and [all-SNR annotation table](https://anonymous.4open.science/api/repo/WhaleSeg-2B13/file/data/processed_annotations/all_annotations_all_SNR.csv). We used the source annotations and designed our own ranking experiment. The results describe our detector.
+
+The [28 miniSEED files](sources.json) from EarthScope contained 151,200,000 samples at 250 Hz after excluding repeated terminal endpoints. We verified continuity at 4 ms and checked all 82,480 record headers and sample anchors. No hours were missing or filled. We used digital counts and applied no instrument correction.
+
+We recorded the plan in our study repository on 16 December 2026 before ranking the Azores audio. We committed the [queue hashes](azores-seals.csv) before retrieving either annotation file. Each digest covers a complete 120,960-element array of bytes, one per five-second clip, in time order. Selected clips are 1 and all others are 0. The archive is public. Our chronology is an internal research record.
+
+The two annotation files agreed on all 11,669 A and B intervals on the seven dates. We excluded two zero-length intervals and 177 with no eligible overlap. Exact duplicates would count once. We used the UTC fields, clipping intervals to eligible time. The raw elapsed-time column differed from the UTC clock by about one second in all but one row. We also shifted timestamps in real UTC before filtering. The [sensitivity rows](azores.csv) at −1 and +1 second give 4,014 versus 3,886 and 4,012 versus 3,891 respectively. Shifts of five seconds test a larger displacement. Shifting can change which marks are eligible.
+
+## Scores and quotas
+
+The detector works offline. We resampled each five-second clip independently to 100 Hz and tapered its boundaries. In each block of 60 clips we divided every Fourier bin by its median magnitude across the block, with a small floor. The background can include later clips. We compared the resulting waveform to three complex, tapered, unit-norm linear sweeps, taking the peak squared response over templates and positions. We divided by one plus the mean whitened power from 10 to 40 Hz.
+
+For the reversal test we flipped the 500 resampled samples inside each clip before scoring. The boundaries, marks and quotas stayed fixed. The phase controls randomize non-DC and non-Nyquist bin phases while retaining the magnitudes of the tapered clip. The seeds were 20261216 through 20261218. Phase randomization and division by a positive per-bin scale commute. The power control uses 15–30 Hz mean whitened power with the same denominator. The neighboring-band control compares 18–25 Hz power with the louder of 10–15 and 35–40 Hz in sliding one-second windows.
+
+We excluded the first minute of each hour and selected the best 36, 71 or 142 of the remaining 708 clips. We broke ties with a common permutation seeded at 20261216. Random review chooses the same number without replacement. For a mark touching *m* clips, the chance of hitting it with *k* slots is **1 − C(708 − k, m) / C(708, m)**. There were 1,326 marks touching one eligible clip, 9,219 touching two and 945 touching three. Summing these probabilities gives the expected counts, even when marks overlap.
+
+The [ceiling](fin-oracle.csv) is the maximum number of distinct intervals a reviewer could reach with perfect knowledge of their locations. Within each recording or hour we used dynamic programming to choose clips and checked the count directly. For a matching upper bound, after setting aside *d* intervals, if every clip touches at most *c* remaining intervals, *k* clips can reach at most *kc + d*. We found a matching bound for each allocation and separately checked the optimum with linear programming. This measures the cost of the quotas, with no deployable access to future labels.
+
+## Files and comparisons
+
+* [Azores](azores.csv) contains totals, seven dates and four timing shifts for 15 scores and three budgets. The four learned baselines used one sample of 120,000 clips from six Antarctic sites. The [source features and classifiers](../DATA.md) also informed the earlier Casey comparison. Their best Azores total was 3,164 marks with boosted trees and a preceding-minute comparison. These baselines had no Azores fitting. A numerical warning during the logistic fit is a reason to treat that baseline cautiously. The primary acoustic test uses no classifier.
+* [Reversal controls](reversal.csv) and [template controls](pulse.csv) cover the exploratory archives. The first minute of each review unit supplied context only. Each [California recording](https://doi.org/10.5281/zenodo.4661495) and [Casey recording](https://doi.org/10.26179/31rv-ft61) had its own quota. At [Stellwagen Bank](https://doi.org/10.25921/zaea-1s39) we grouped channel 10 into 168 hours from 28 March through 3 April 2009, fixed UTC−05. Of 43,329 Detected fin whale rows we removed 38 zero-length entries, 25 duplicates and 720 outside eligible audio. The [source notes](../DATA.md) cover the other archives and their limitations.
+* In the tables, `down` is the original detector, `reverse` uses the reversed samples, and `up` changes the templates instead. The `both`, `forward_only` and `method_only` columns count marks, while `shared_clips` counts selected clips. [Stricter coverage](azores-extent.csv) compares any overlap, half, midpoint and full coverage of eligible intervals.
+* A separate implementation rechecked every acoustic selection on the new archive. Another pass over the source tables matched all 540 Azores rows, including shifted and per-day counts. These computations use the same underlying data. Independent field replication remains open.
+
+## Two earlier predictions that failed
+
+[Matching the Casey observers](casey-matched.csv) by date and number of marks still left six of twelve queues on opposite sides of the random mean for dates reached at 10% review. We had predicted zero. Only two of six kept that disagreement after every single-date omission. We averaged uniformly over matched subsets without replacement on nine shared dates. Matching the number of marks cannot ensure both observers marked the same sounds.
+
+The [Stellwagen transfer test](stellwagen.csv) asked whether giving equal weight to hours would change which model led with a preceding-minute reference. At 10% per hour, logistic regression reached 7,155 marks against 6,542 for boosted trees. It also led on the mean fraction per marked hour, 17.19% to 15.76%. Both leads held after [omitting each date](stellwagen-omissions.csv). The change in leader seen on shared Casey dates did not repeat.

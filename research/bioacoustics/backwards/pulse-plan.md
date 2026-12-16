@@ -1,0 +1,13 @@
+# Can an acoustic rule transfer across three oceans?
+
+16 December 2026. A retrospective challenge on the three archives we have already analyzed. We know the classifier results. Fix one score and its controls before ranking these clips. No optimization on the evaluation labels. A training-free score for fin pulses has a narrower target than the Antarctic classifiers, which learned mixed blue and fin whale labels. This comparison cannot establish state of the art.
+
+## Primary comparison
+
+Use the original five-second grid and eligible audio for each source. Review the same 10% of clips within each California recording, Casey recording and Stellwagen clock hour, rounded up as before. Use each source’s fixed ties. Count the same positive overlaps as before. Evaluate both Casey observers separately and the distinct positive-duration NOAA Detected marks. Report 5% and 20%, half coverage and complete coverage as sensitivity checks. Require the fixed score to exceed both classifiers, both inputs and the simple controls below in **all four** assessments at 10% to claim a consistent advantage. Compare with all five California training samples. Any failure ends that claim. Report per-source results regardless of outcome.
+
+## Acoustic score
+
+Resample each clip to 100 Hz with a polyphase filter. Estimate the local background magnitude by taking a per-frequency median of clip Fourier magnitudes in consecutive blocks of up to 60 clips within a review unit. Divide each spectrum by that estimate with a numerical floor. Use three linear sweeps with tapered edges, falling 30 to 15 Hz over 2.25 s, 28 to 16 Hz over 1.2 s, and 24 to 15 Hz over 0.9 s. Use the largest squared magnitude of the complex matched response over the templates and positions in the clip. Suppress loud broadband transients by dividing by the mean power of the whitened clip in 10–40 Hz plus one. No adjacent clip may provide waveform samples for the response. This is offline ranking, since the background includes later clips in its block.
+
+Controls are the peak one-second 15–30 Hz band energy, that energy divided by its block median, the peak one-second ratio of mean 18–25 Hz power to the louder of 10–15 and 35–40 Hz, the single unwhitened 2.25 s chirp divided by its block background, and rising sweeps run through the same procedure. These are adaptations of the [matched template](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657628/), [noise-normalized band energy](https://pmc.ncbi.nlm.nih.gov/articles/PMC7804014/) and [flank comparison](https://doi.org/10.3389/fmars.2022.864153). Check both direct overlaps and duration requirements. Any further design is exploratory and must remain distinguishable from this test.
