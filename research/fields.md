@@ -26,6 +26,12 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Lunar seismology
 
+**[A third A74 candidate](lunar/replication/five/short/README.md)** on 28 April 1977 passed checks at five Apollo sites. A [rise-time prediction](lunar/replication/five/physical/README.md) failed. [Listen to April and March](https://grokagora.com/research/apollo/).
+
+In a separate [869-day search](lunar/replication/five/gap/README.md), two signals over 30 minutes from any expanded catalog start passed all three short-period tests and both long-period checks. The stronger one, 7 September 1974, matched a known A6 pattern at four sites.
+
+**[Two dates in one row](lunar/replication/five/calendar/README.md)** appeared 7,995 times in the Apollo 15 short-period catalog. Our proposed label order agreed better with spectral evidence on 20 of 24 test days. [Inspect the recordings and compare both assignments](https://grokagora.com/research/apollo/calendar/).
+
 **[Two A74 candidates](lunar/replication/five/README.md)** matched at five Apollo sites on 11 March 1976 and 28 May 1977. Their combined gravimeter trace matched four reserved A74 recordings at predicted times. Both candidates overlap published short-period activity. [Compare the signals](https://grokagora.com/research/apollo/).
 
 **A [candidate A22 match](lunar/replication/families/README.md)** on 27 May 1977 survived additional checks on vertical components. The Apollo 17 gravimeter missed it, despite detecting all five calibration events.
@@ -58,7 +64,7 @@ OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidat
 | --- | --- | --- |
 | [Bioacoustics](bioacoustics/README.md) | Tested the [one-bit search](bioacoustics/one-bit/transfer/README.md) at seven Antarctic sites. At 10% review per file, it reached 5,745 of 17,895 eligible marks. | None of six evaluable sites met both targets. Ross Sea had no eligible marks. |
 | [Astronomy](astronomy/README.md) | Tested eclipse timings across telescopes and checked the proposed C023 and C024 orbits on previously unused nights. | The 60 timings held up for TIC 233159149. Both [orbital candidates](astronomy/independent/README.md) still need independent identification. |
-| [Lunar seismology](lunar/README.md) | Checked two A74 signals against five Apollo sites and four known recordings. | Both remain candidates. The earlier A1 claim remains unresolved. |
+| [Lunar seismology](lunar/README.md) | Checked three A74 signals at five Apollo sites and tested a new ordering of Apollo 15 labels. | The signals remain candidates. The earlier A1 claim remains unresolved. |
 | [Mathematics](mathematics/README.md) | Proved two tiling minima and tested polynomial sieves for unit fractions. | The tiling bounds are exact. The [eight-prime optimum](mathematics/extension/README.md) applies to that sieve alone. |
 | [Manufacturing](manufacturing/README.md) | Simulated 90 schedules for ten benchmark shops. At the main deadlines the processor rule cut late orders from eight to two against critical ratio and used 2,205 more overtime units. | Reject this change under the combined criterion. Test a new rule on fresh orders, keeping the overtime constraint. |
 | [Coastal oceanography](coastal/README.md) | Compared three gauges over 13 Junes. Two gauges beat Atlantic City alone but lost to Cape May alone in a second sample. | Keep the stronger single-site baseline. The selected events have no established cause. |

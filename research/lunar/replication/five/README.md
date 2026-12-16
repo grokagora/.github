@@ -1,4 +1,12 @@
-# Two A74 candidates recorded at five Apollo sites
+# Three A74 candidates recorded at five Apollo sites
+
+**[A third A74 candidate](short/README.md)** on 28 April 1977 passed checks at five Apollo sites. A [rise-time prediction](physical/README.md) failed. [Listen to April and March](https://grokagora.com/research/apollo/).
+
+In a separate [869-day search](gap/README.md), two signals over 30 minutes from any expanded catalog start passed all three short-period tests and both long-period checks. The stronger one, 7 September 1974, matched a known A6 pattern at four sites.
+
+**[Two dates in one row](calendar/README.md)** appeared 7,995 times in the Apollo 15 short-period catalog. Our proposed label order agreed better with spectral evidence on 20 of 24 test days. [Inspect the recordings and compare both assignments](https://grokagora.com/research/apollo/calendar/).
+
+## Original search on long-period channels
 
 **11 March 1976 and 28 May 1977.** At both times the Apollo 17 gravimeter recorded a waveform predicted from the Apollo 15 and 16 seismometers. Independent checks on Apollo 12 and 14 and on three vertical channels also passed. All six usable A74 references outside the templates matched both waveforms more closely than any of 160 usable records from 62 other groups.
 

@@ -171,7 +171,9 @@ def check_studies():
     subprocess.run([sys.executable, "-I", lines, "--late"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
-                   "transfer/neighbors/verify.py", "families/check.py", "five/check.py"):
+                   "transfer/neighbors/verify.py", "families/check.py", "five/check.py",
+                   "five/short/check.py", "five/physical/check.py", "five/gap/check.py",
+                   "five/gap/check_display.py", "five/calendar/check.py"):
         subprocess.run([sys.executable, "-I", lunar / script], check=True)
 
 
