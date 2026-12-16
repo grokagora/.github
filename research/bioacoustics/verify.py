@@ -141,6 +141,67 @@ def antarctic(phase, common):
         check_uncertainty(coverage, sites)
 
 
+def compare_classifiers(trees, sources):
+    linear = table("pacific-linear", "seed method budget recording", 180)
+    fields = "annotations selected any half complete"
+    primary = []
+    full = []
+    by_file = {budget: [] for budget in BUDGETS}
+    for seed, budget in product(range(20261215, 20261220), BUDGETS):
+        for method in ("current", "relative"):
+            parts = []
+            for (file,), source in sources.items():
+                key = seed, method, budget, file
+                row = linear[key]
+                notes = source["notes"] + source["additional"]
+                slots = ((source["bins"] - 12) * budget + 99) // 100
+                assert values(row, "annotations selected") == (notes, slots)
+                assert values(trees[key], "annotations selected") == (notes, slots)
+                assert 0 <= row["complete"] <= row["half"] <= row["any"] <= row["annotations"]
+                parts.append(row)
+            assert values(linear[seed, method, budget, "ALL"], fields) == totals(parts, fields)
+        for (file,) in sources:
+            local = linear[seed, "relative", budget, file]
+            base = linear[seed, "current", budget, file]
+            by_file[budget].append(local["any"] - base["any"])
+
+        base = linear[seed, "current", budget, "ALL"]
+        local = linear[seed, "relative", budget, "ALL"]
+        tree_base = trees[seed, "current", budget, "ALL"]
+        tree_local = trees[seed, "relative", budget, "ALL"]
+        assert base["annotations"] == 2947
+        assert base["selected"] == {5: 16774, 10: 33545, 20: 67090}[budget]
+        for field in ("any", "half"):
+            assert local[field] < base[field] and tree_local[field] > tree_base[field]
+        full.append(local["complete"] - base["complete"])
+        if budget == 10:
+            primary.append(
+                (
+                    tree_local["any"] - tree_base["any"],
+                    local["any"] - base["any"],
+                    local["complete"] - base["complete"],
+                    base["any"] - tree_base["any"],
+                    tree_local["any"] - local["any"],
+                )
+            )
+
+    def outcomes(changes):
+        return sum(d > 0 for d in changes), changes.count(0), sum(d < 0 for d in changes)
+
+    tree, logistic, complete, clip_lead, local_lead = zip(*primary)
+    assert tree == (345, 467, 288, 349, 280)
+    assert logistic == (-146, -88, -98, -121, -110)
+    assert (min(clip_lead), max(clip_lead)) == (30, 136)
+    assert (min(local_lead), max(local_lead)) == (299, 440)
+    assert outcomes(complete) == (2, 1, 2)
+    assert outcomes(full) == (6, 2, 7)
+    assert outcomes(by_file[10]) == (4, 1, 20)
+    assert outcomes([d for changes in by_file.values() for d in changes]) == (15, 2, 58)
+    print("California at 10% review, pooled changes in marks reached by training seed")
+    print("Boosted trees", *tree)
+    print("Logistic regression", *logistic)
+
+
 def california():
     sources = table("pacific-source", "recording", 5)
     files = [key[0] for key in sources]
@@ -198,8 +259,9 @@ def california():
     assert observed == [(1084, 995, 548), (1429, 1340, 747), (1172, 1082, 606), (908, 844, 491)]
     print("California transfer at 10% review, clip alone and local difference", *observed[:2])
     print(
-        f"Local difference improved all three counts in {wins}/75 paired file, seed and budget comparisons"
+        f"Boosted trees with the local difference improved all three counts in {wins}/75 file comparisons"
     )
+    compare_classifiers(controls, sources)
     for scope, expected in (("archive", (27, 35)), ("sections", (14, 12))):
         runs = tuple(
             sum(queues[scope, "transfer", m, 10, f]["any_in_run"] for f in files)
