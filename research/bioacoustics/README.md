@@ -2,6 +2,8 @@
 
 **First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
+**[The missing hour](clock/README.md)** · Given only the spacing of whale calls, the search recovered the recording and clock shift in 33 of 81 cases. [Try every pattern](https://grokagora.com/research/clock/).
+
 **[Which recorder heard the call?](one-bit/transfer/pacific/README.md)** · Two annotation files shared 2,358 entries. We checked the station assignments against recordings from five Pacific sites. [Compare the two instruments](https://grokagora.com/research/one-bit/#pacific).
 
 **[Which way did the pulse play?](one-bit/transfer/playback.md)** · A 500-bit rule chose the correct playback direction on 81.5% of marked clips. Across all eligible audio it scored 51.2%. [Compare seven Antarctic sites](one-bit/transfer/README.md) or [explore the review budgets](https://grokagora.com/research/one-bit/#transfer).
