@@ -1,0 +1,7 @@
+subset,station,channel,windows,right,tie,wrong,raw_right,raw_tie,raw_wrong,days,days_right,min_margin,marked,source_hits,other_hits
+original,AXBA1,HDH,33,33,0,0,30,2,1,8,8,0.008992805755395683,1609,379,143
+original,AXBA1,HHZ,33,33,0,0,29,1,3,8,8,0.03513770180436847,1609,419,136
+original,HYSB1,HDH,10,10,0,0,10,0,0,5,5,0.23176117293764353,251,132,21
+original,HYSB1,HHZ,10,10,0,0,10,0,0,5,5,0.11117505995203837,251,143,23
+additional,HYSB1,HDH,15,15,0,0,15,0,0,6,6,0.025396825396825397,522,143,47
+additional,HYSB1,HHZ,15,15,0,0,15,0,0,6,6,0.1353241861716438,522,192,44

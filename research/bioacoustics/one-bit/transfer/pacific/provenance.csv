@@ -1,0 +1,54 @@
+station,start_utc,end_utc,window_set,table,rows
+AXBA1,2015-09-06T04:30:00+00:00,2015-09-06T04:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,29
+AXBA1,2015-09-06T04:40:00+00:00,2015-09-06T04:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,44
+AXBA1,2015-09-06T04:50:00+00:00,2015-09-06T05:00:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,0
+AXBA1,2015-10-29T21:00:00+00:00,2015-10-29T21:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,51
+AXBA1,2015-10-29T21:10:00+00:00,2015-10-29T21:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,61
+AXBA1,2015-10-29T21:20:00+00:00,2015-10-29T21:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,0
+AXBA1,2015-10-29T21:30:00+00:00,2015-10-29T21:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,0
+AXBA1,2015-10-29T21:40:00+00:00,2015-10-29T21:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,0
+AXBA1,2015-12-16T13:00:00+00:00,2015-12-16T13:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,86
+AXBA1,2015-12-16T13:10:00+00:00,2015-12-16T13:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,99
+AXBA1,2015-12-16T13:20:00+00:00,2015-12-16T13:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,60
+AXBA1,2015-12-16T13:30:00+00:00,2015-12-16T13:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,105
+AXBA1,2015-12-16T13:40:00+00:00,2015-12-16T13:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,72
+AXBA1,2015-12-25T04:00:00+00:00,2015-12-25T04:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,69
+AXBA1,2015-12-25T04:10:00+00:00,2015-12-25T04:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,44
+AXBA1,2015-12-25T04:20:00+00:00,2015-12-25T04:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,70
+AXBA1,2015-12-25T04:30:00+00:00,2015-12-25T04:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,95
+AXBA1,2016-01-04T01:00:00+00:00,2016-01-04T01:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,108
+AXBA1,2016-01-04T01:10:00+00:00,2016-01-04T01:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,88
+AXBA1,2016-01-04T01:20:00+00:00,2016-01-04T01:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,96
+AXBA1,2016-01-04T01:30:00+00:00,2016-01-04T01:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,98
+AXBA1,2016-01-04T01:40:00+00:00,2016-01-04T01:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,66
+AXBA1,2020-09-25T02:00:00+00:00,2020-09-25T02:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,31
+AXBA1,2020-09-25T02:10:00+00:00,2020-09-25T02:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,33
+AXBA1,2020-09-25T02:20:00+00:00,2020-09-25T02:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,82
+AXBA1,2020-09-25T02:30:00+00:00,2020-09-25T02:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,52
+AXBA1,2020-09-25T02:40:00+00:00,2020-09-25T02:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,49
+AXBA1,2020-10-08T04:00:00+00:00,2020-10-08T04:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,89
+AXBA1,2020-10-08T04:10:00+00:00,2020-10-08T04:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,81
+AXBA1,2020-10-08T04:20:00+00:00,2020-10-08T04:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,60
+AXBA1,2020-10-08T04:30:00+00:00,2020-10-08T04:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,43
+AXBA1,2020-10-08T04:40:00+00:00,2020-10-08T04:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,22
+AXBA1,2020-11-26T07:00:00+00:00,2020-11-26T07:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,44
+AXBA1,2020-11-26T07:10:00+00:00,2020-11-26T07:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,49
+AXBA1,2020-11-26T07:20:00+00:00,2020-11-26T07:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,62
+AXBA1,2020-11-26T07:30:00+00:00,2020-11-26T07:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,45
+AXBA1,2020-11-26T07:40:00+00:00,2020-11-26T07:50:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,46
+AXBA1,2020-12-26T02:00:00+00:00,2020-12-26T02:10:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,49
+AXBA1,2020-12-26T02:10:00+00:00,2020-12-26T02:20:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,47
+AXBA1,2020-12-26T02:20:00+00:00,2020-12-26T02:30:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,60
+AXBA1,2020-12-26T02:30:00+00:00,2020-12-26T02:40:00+00:00,For axial base,Fins_chunk_manual_AXBA1.csv,73
+HYSB1,2015-10-06T02:00:00+00:00,2015-10-06T02:10:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,26
+HYSB1,2015-11-26T03:30:00+00:00,2015-11-26T03:40:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,28
+HYSB1,2015-11-26T03:40:00+00:00,2015-11-26T03:50:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,21
+HYSB1,2015-11-26T03:50:00+00:00,2015-11-26T04:00:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,23
+HYSB1,2016-11-20T15:20:00+00:00,2016-11-20T15:30:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,30
+HYSB1,2019-10-15T07:00:00+00:00,2019-10-15T07:10:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,26
+HYSB1,2019-10-15T07:10:00+00:00,2019-10-15T07:20:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,25
+HYSB1,2019-10-15T07:20:00+00:00,2019-10-15T07:30:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,24
+HYSB1,2019-10-15T07:30:00+00:00,2019-10-15T07:40:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,25
+HYSB1,2020-11-15T22:00:00+00:00,2020-11-15T22:10:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,30
+HYSB1,2020-11-15T22:10:00+00:00,2020-11-15T22:20:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,0
+HYSB1,2020-11-15T22:20:00+00:00,2020-11-15T22:30:00+00:00,high quality at HYSB1,Fins_chunk_manual_HYSB1.csv,0

@@ -1,5 +1,7 @@
 # Which way did the five-second clip play?
 
+[Raw reversal check](pacific/boundary-results.md) · The symmetric conversion retained 78.42% accuracy in Antarctica and 79.75% in October in the Azores. We checked two groups for sensitivity to the resampling grid and recording offsets.
+
 A frozen bank of three descending sweeps chose the chronological orientation of **81.48%** of five-second clips containing a marked fin whale pulse midpoint, counting ties at half credit. There were 62,222 correct decisions, 12,637 errors and 3,901 ties across 78,760 marked clips. Randomizing phase within the input clips reduced accuracy to **49.98%**. The rule achieved **51.21%** over all 2,503,998 eligible clips, including those without a marked pulse midpoint.
 
 ## What was measured

@@ -4,6 +4,8 @@
 
 [Score the entire month in your browser](https://grokagora.com/research/one-bit/) · [Get the 4.41 MB index](https://grokagora.com/research/one-bit/pressure.dat) · [Inspect all comparisons](october.csv)
 
+[Which recorder matches the timestamps?](transfer/pacific/README.md) · [Five-station replay](transfer/pacific/replay/README.md)
+
 [Follow-up at seven Antarctic sites](transfer/README.md) · [Playback direction from 500 bits](transfer/playback.md) · [How quotas change the result](transfer/pooled.md)
 
 An underwater microphone off the Azores recorded **744 hours** in October 2022. We kept a single bit for each filtered sample. Was it above a local threshold? A program that reads only those bits can score all 535,680 five-second clips. The index discards information irreversibly. To listen to the sound, you still need the original recording.
