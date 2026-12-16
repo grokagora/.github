@@ -8,7 +8,7 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Seven fields under study
 
-At one [California recording site](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#california-transfer), comparing a clip with the previous minute helped one model and hurt another. At 10% review, boosted trees reached **280–467 more** marked fin whale notes and logistic regression reached **88–146 fewer** across five training samples. [Compare the two models](https://grokagora.com/research/#california) on the same selectively labeled recordings.
+How a reviewer divides listening time changes the result. Across five [California whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#review-windows), adding a comparison with the previous minute cost logistic regression **88–146 marked notes** at 10% review per recording. At 10% per ten minutes it gained **32–52** over a weaker baseline. [Compare both models](https://grokagora.com/research/#california) at the same listening budget.
 
 In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.
 
