@@ -1,0 +1,11 @@
+group,measure,value
+blue_coast,split_substitutions_at_plus_15s,2
+blue_coast,fine_test_passes,1
+forest_holdout,count_half_second_late,5
+forest_repeat,overlap_seconds,540
+forest_repeat,seconds_above_0.90,540
+forest_repeat,minimum_centered_similarity,0.96467
+forest_repeat,similarity_at_zero,0.350098
+forest_repeat,similarity_at_fixed_shift,0.996885
+forest_repeat,other_recordings,10
+forest_repeat,maximum_other_similarity,0.423754

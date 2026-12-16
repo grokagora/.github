@@ -2,6 +2,10 @@
 
 **First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
+[**When a search declines to answer**](clock/limits/README.md) · On eight dates in the Azores, the search found the exact recording and shift once in 120 attempts. It declined the other 119. In a separate [California test](clock/receivers/README.md), two searches chose a neighboring instrument after the original recording was removed.
+
+[**Which calls reach the review queue?**](upcalls/README.md) · At 2,890 review slots, two-stage ranking matched 1,387 right whale calls, compared with 1,344 for the original hybrid. The replay would send 5,780 of 36,992 candidates to Perch. Total savings across deployments remain unknown.
+
 [**What if the recording is missing?**](clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](./clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
 **[The missing hour](clock/README.md)** · Given 1,113 Antarctic recordings, the search recovered the recording and simulated clock shift for **33 of 81** patterns of marked fin whale calls. Every pattern had a known match. [Try every pattern](https://grokagora.com/research/clock/).

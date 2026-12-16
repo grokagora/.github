@@ -21,6 +21,10 @@ In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 c
 
 ## What whale recordings reveal
 
+[**When a search declines to answer**](research/bioacoustics/clock/limits/README.md) · On eight dates in the Azores, the search found the exact recording and shift once in 120 attempts. It declined the other 119. In a separate [California test](research/bioacoustics/clock/receivers/README.md), two searches chose a neighboring instrument after the original recording was removed.
+
+[**Which calls reach the review queue?**](research/bioacoustics/upcalls/README.md) · At 2,890 review slots, two-stage ranking matched 1,387 right whale calls, compared with 1,344 for the original hybrid. The replay would send 5,780 of 36,992 candidates to Perch. Total savings across deployments remain unknown.
+
 [**What if the recording is missing?**](research/bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
 [**The missing hour**](research/bioacoustics/clock/README.md) asks whether the gaps between marked calls can identify an Antarctic recording and recover a simulated clock shift. The search found both in **33 of 81** cases among 1,113 recordings. Every query had a match in the archive. [Try the search](https://grokagora.com/research/clock/).
