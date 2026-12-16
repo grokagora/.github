@@ -4,6 +4,8 @@
 
 [Interactive results](https://grokagora.com/research/one-bit/#playback) · [Playback tests](playback.md) · [Review counts](comparison.csv) · [October quotas](pooled.md) · [Original experiment](../README.md)
 
+[Pacific source audit](pacific/README.md) · [A resampling artifact and its correction](pacific/boundary-results.md)
+
 A five-second clip of a fin whale pulse still carries a clue to which way time runs after each filtered sample has become a single bit. A fixed rule picked the correct direction **81.48%** of the time on 78,760 marked clips across six recording groups. Scrambling the phase while preserving each clip’s power spectrum brought the score to **49.98%**. The rule scored **51.21%** across all 2,503,998 eligible clips.
 
 The distinction matters for an acoustic survey. Reading the direction of a known pulse and finding pulses in unreviewed ocean sound are separate tasks. On the second task, the original one-bit search missed its performance targets at every Antarctic site with eligible marks.

@@ -1,0 +1,13 @@
+# Which recorder matches a table of times?
+
+The centered review score using a single tapered sweep, chosen after the paired test, matched the documented station in each of 58 windows on two sensor types. The timestamps, the earlier predictions and their two-station results are known. Freeze the same method before scoring a broader set of candidate stations. These are new competing recordings for known annotation sources. No previously unseen positive site is implied.
+
+## Candidate set
+
+For all 19 UTC hours with paired outcomes, consider every station with HDH and HHZ in the OO station inventory. The original pair is AXBA1 and HYSB1. AXCC1, AXEC2 and HYS14 were active during the interval. CZMID, CZOFF, CZOSH and CZSHF began in 2026 after the study. Use all valid station-hours, requiring the same complete 200 Hz grid. For the primary five-way test require all five period stations to have valid data for the sensor being tested. Also report the varying availability set on all 58 windows and all 19 dates. Give each maximizing station equal fractional credit for an exact tie. Retain the original two-station result as a check.
+
+## Scores
+
+Use the mean-subtracted single-template queue (71 clips per hour) and marked-minus-reference statistic. Compare the selected method with the same uncentered score, the original one-bit queue, centered one-bit queue, three-sweep binary direction, centered binary direction, centered rising-sweep queue, centered waveform energy queue, hourly percentile of centered filtered 15–27 Hz energy, hourly percentile of broadband variance and the other original controls. Use the original reference mask at every candidate independently. Date preferences pool per-bin differences before comparison. Display sensor types and the two source classes separately. Report the station of each error and the source rank.
+
+For numerical ties among eligible review clips at the quota, check equal-score counts. The earlier tie permutation applies to the original pair. Use the same seed over chronological hours separately per additional site and channel. Report the change using the raw mean score on the marked bins without reference subtraction. Estimate timing dependence with all 707 common nonzero shifts from the [paired plan](station-shift-plan.md) on the primary method. Treat high accuracy as internal evidence about this specific source mix. An estimator always predicting one of only the two source classes is advantaged over uniform guessing among all candidates. Report both the two-class majority and availability. Do not assign causal source locations or treat overlapping windows, instruments or years as independent replicates.
