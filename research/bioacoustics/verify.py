@@ -141,8 +141,7 @@ def antarctic(phase, common):
         check_uncertainty(coverage, sites)
 
 
-def compare_classifiers(trees, sources):
-    linear = table("pacific-linear", "seed method budget recording", 180)
+def compare_classifiers(trees, linear, sources):
     fields = "annotations selected any half complete"
     primary = []
     full = []
@@ -200,6 +199,125 @@ def compare_classifiers(trees, sources):
     print("California at 10% review, pooled changes in marks reached by training seed")
     print("Boosted trees", *tree)
     print("Logistic regression", *logistic)
+
+
+def review_windows(sources, trees, linear):
+    rows = table("pacific-windows", "seed family method policy budget recording", 2160)
+    families = {"trees": trees, "logistic": linear}
+    policies = ("file", "uniform", "shifted", "short", "hour", "swapped")
+    methods = ("current", "relative")
+    metrics = "any half complete"
+    fields = "annotations selected " + metrics
+    seeds = range(20261215, 20261220)
+
+    files = [name for (name,) in sources]
+    for seed, family, method, policy in product(seeds, families, methods, policies):
+        previous = {}
+        for budget in BUDGETS:
+            key = seed, family, method, policy, budget
+            for file in (*files, "ALL"):
+                row = rows[key + (file,)]
+                original = families[family][seed, method, budget, file]
+                same = fields if policy == "file" else "annotations selected"
+                assert values(row, same) == values(original, same)
+                assert 0 <= row["complete"] <= row["half"] <= row["any"] <= row["annotations"]
+                counts = values(row, metrics)
+                if file in previous:
+                    assert all(a <= b for a, b in zip(previous[file], counts))
+                previous[file] = counts
+            parts = [rows[key + file] for file in sources]
+            assert values(rows[key + ("ALL",)], fields) == totals(parts, fields)
+
+    for family in families:
+        window_effects(rows, family, files)
+
+
+def window_effects(rows, family, files):
+    methods = ("current", "relative")
+    seeds = range(20261215, 20261220)
+
+    def count(seed, method, policy, budget=10, file="ALL", metric="any"):
+        return rows[seed, family, method, policy, budget, file][metric]
+
+    def changes(policy, budget=10, metric="any"):
+        return [
+            count(seed, "relative", policy, budget, metric=metric)
+            - count(seed, "current", policy, budget, metric=metric)
+            for seed in seeds
+        ]
+
+    def span(numbers):
+        return min(numbers), max(numbers)
+
+    is_tree = family == "trees"
+    current = [count(seed, "current", "uniform") for seed in seeds]
+    local = [count(seed, "relative", "uniform") for seed in seeds]
+    assert current == ([1030, 1039, 1056, 1058, 988] if is_tree else [1010, 1005, 1024, 1017, 984])
+    assert local == ([1134, 1166, 1152, 1152, 1112] if is_tree else [1042, 1048, 1076, 1058, 1018])
+    intervals = [span(changes(p)) for p in ("short", "shifted", "hour")]
+    assert intervals == (
+        [(63, 107), (90, 131), (113, 168)] if is_tree else [(38, 51), (22, 47), (16, 44)]
+    )
+    assert changes("uniform") == ([104, 127, 96, 94, 124] if is_tree else [32, 43, 52, 41, 34])
+    assert span(changes("uniform", 5)) == ((56, 75) if is_tree else (33, 52))
+    assert span(changes("uniform", 20)) == ((142, 229) if is_tree else (-9, 44))
+    losses = [span([count(s, m, "uniform") - count(s, m, "file") for s in seeds]) for m in methods]
+    assert losses == ([(-112, 2), (-367, -187)] if is_tree else [(-183, -126), (-37, 18)])
+    exceptions = []
+    for seed, file in product(seeds, files):
+        base = count(seed, "current", "uniform", file=file)
+        diff = count(seed, "relative", "uniform", file=file) - base
+        if diff <= 0:
+            exceptions.append((file, diff))
+    assert exceptions == ([] if is_tree else [("CINMS17C-111123", d) for d in (-4, -3, -2, -5)])
+    negatives = []
+    for policy, budget in product(("uniform", "shifted", "short", "hour"), BUDGETS):
+        for metric in ("half", "complete"):
+            assert min(changes(policy, budget, metric)) > 0
+        for seed, diff in zip(seeds, changes(policy, budget)):
+            if diff <= 0:
+                negatives.append((seed, policy, budget, diff))
+    assert negatives == (
+        []
+        if is_tree
+        else [
+            (20261215, "uniform", 20, -9),
+            (20261215, "shifted", 20, -3),
+            (20261215, "hour", 20, -24),
+        ]
+    )
+
+    allocation, ordering, paths = [], [], []
+    for seed, budget, metric in product(seeds, BUDGETS, ("any", "half", "complete")):
+        a, b, c, d = [
+            count(seed, m, p, budget, metric=metric)
+            for p, m in product(("file", "swapped"), methods)
+        ]
+        slots = ((c - a) + (b - d)) / 2
+        rank = ((d - a) + (b - c)) / 2
+        assert slots + rank == b - a
+        if budget == 10 and metric == "any":
+            if seed == seeds[0]:
+                expected = (1084, 1429, 1314, 1155) if is_tree else (1174, 1028, 1015, 1167)
+                assert (a, b, c, d) == expected
+            allocation.append(slots)
+            ordering.append(rank)
+            paths.append((c - a, b - d, d - a, b - c))
+    path_ranges = [span(path) for path in zip(*paths)]
+    if is_tree:
+        assert path_ranges == [(181, 296), (210, 359), (70, 108), (95, 171)]
+    else:
+        assert path_ranges == [(-159, -107), (-139, -99), (-7, 25), (13, 30)]
+    assert span(allocation) == ((197.5, 327.5) if is_tree else (-149, -103))
+    assert span(ordering) == ((82.5, 139.5) if is_tree else (3, 27.5))
+    print(
+        f"Ten-minute quotas at 10% review, {family}, change in marks reached", *changes("uniform")
+    )
+    print(
+        "Allocation and ordering contributions to the file comparison",
+        span(allocation),
+        span(ordering),
+    )
 
 
 def california():
@@ -261,7 +379,9 @@ def california():
     print(
         f"Boosted trees with the local difference improved all three counts in {wins}/75 file comparisons"
     )
-    compare_classifiers(controls, sources)
+    linear = table("pacific-linear", "seed method budget recording", 180)
+    compare_classifiers(controls, linear, sources)
+    review_windows(sources, controls, linear)
     for scope, expected in (("archive", (27, 35)), ("sections", (14, 12))):
         runs = tuple(
             sum(queues[scope, "transfer", m, 10, f]["any_in_run"] for f in files)

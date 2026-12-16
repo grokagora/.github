@@ -70,6 +70,46 @@ Use these steps to check the comparison.
 
 A separate implementation refitted logistic regression and counted intersections directly against source intervals. It matched all 30 queue hashes and 180 result rows. The public verifier checks the aggregate arithmetic. Reproducing the queue hashes requires the underlying audio features and fitted rankings.
 
+### Review windows
+
+The [review window counts](pacific-windows.csv) test whether the same model rankings yield different results when we limit how much audio comes from each part of a recording. The table contains 360 queues. Each has five recording rows and one pooled `ALL` row. Use the same `seed`, `family` (`trees` or `logistic`), `budget` and `recording` when comparing `method` or `policy`. The two methods are the clip alone (`current`) and the clip plus its difference from the preceding minute’s median (`relative`).
+
+Every queue excludes the first minute of each recording. We preserved feature history across block boundaries, along with the score order and tie breaks within each block. A percentage quota means the stated fraction of eligible clips, rounded up. For every policy, 5%, 10% and 20% review use 16,774, 33,545 and 67,090 slots respectively, with the same totals per file.
+
+| Policy | How we assign slots |
+| --- | --- |
+| `file` | Take the highest scoring clips across the entire eligible part of each recording. This reproduces the original transfer comparison. |
+| `uniform` | Give every ten-minute block the same percentage quota. At 10% review, each full block contributes 12 of its 120 clips. |
+| `shifted` | Start with a five-minute block, then continue with ten-minute blocks. |
+| `short` | Apply the percentage quota every 100 seconds (20 clips). |
+| `hour` | Apply the percentage quota every hour (720 clips). |
+| `swapped` | Count the slots each method’s `file` queue uses in each ten-minute block. Give that count to the other method, which retains its own ordering within the block. |
+
+Use the union of selected clips to measure coverage, including when a mark crosses a block boundary. Credit an annotation once per threshold for strictly positive overlap (`any`), at least half the eligible duration (`half`) and all of it (`complete`). The primary test used `any` on pooled `uniform` queues at 10% review. Preserving the original reversal required a gain from the local difference for trees and a loss for logistic regression on every sample. Both classifiers gained on all five samples, so this criterion failed.
+
+#### What the time limit cost
+
+Compare `uniform` against `file` within each method at 10% review. With the local difference, trees reached 187–367 fewer marks and logistic regression ranged from 37 fewer to 18 more. With the clip alone, logistic regression reached 126–183 fewer marks. A positive comparison between inputs under the new rule can coincide with a drop in absolute retrieval.
+
+At 10%, the local difference helped trees on all 25 individual file and seed pairs under `uniform`. It helped logistic regression on 21 pairs and hurt it on four, all from the 23 November 2011 recording. At 20%, the first logistic sample reached nine fewer marks pooled under `uniform`, three fewer under `shifted` and 24 fewer under `hour`. With each fixed percentage policy, both classifiers gained on the pooled half and full duration measures at all three budgets.
+
+#### Separating allocation from ordering
+
+Read four counts for the same classifier, seed, recording, review budget and threshold.
+
+| Count | Policy | Method used for ordering | Source of ten-minute slot counts |
+| --- | --- | --- | --- |
+| A | `file` | `current` | `current` |
+| B | `file` | `relative` | `relative` |
+| C | `swapped` | `current` | `relative` |
+| D | `swapped` | `relative` | `current` |
+
+Changing allocation first gives **C − A** for the allocation change and **B − C** for ordering. Changing ordering first gives **D − A** for ordering and **B − D** for allocation. Average the two allocation changes and the two ordering changes separately. The averages sum to **B − A**. Half units come from averaging two integer changes.
+
+For example, the first logistic sample at 10% review has pooled `any` counts A = 1,174, B = 1,028, C = 1,015 and D = 1,167. The allocation changes are −159 and −139, averaging −149. The ordering changes are +13 and −7, averaging +3. Together they account for the original loss of 146 marks.
+
+These swaps describe the rankings on this partition. They cannot establish why a classifier favors certain times, how many calls were unmarked, or which policy a listener would prefer. The public verifier checks the file baselines, quotas, counts and swap arithmetic. Reconstructing the selected clips requires the original scores and tie order.
+
 ## Cape Cod Bay candidate replay
 
 [Timestamp inventory](cape/timestamps.csv) counts records, distinct whole-second values and distinct millisecond suffixes by UTC date. All 7,279 records on 8 April 2008 had zero whole seconds within the minute. We excluded that date before refitting. Five remaining dates in 2008 trained the models, three set thresholds and eight in 2009 formed the test. The reverse split trains on six dates in 2009, sets thresholds on two and evaluates eight in 2008. Both splits reuse the same array and dates.

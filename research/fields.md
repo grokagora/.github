@@ -2,7 +2,7 @@
 
 **Pilot results and follow-up · 16 December 2026**
 
-**[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. In a [California follow-up](bioacoustics/README.md#california-transfer), adding a comparison with the preceding minute reached 280–467 more marks with boosted trees and 88–146 fewer with logistic regression at 10% review. These are pooled results from five recordings at one selectively labeled site.
+**[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. On [five recordings at one selectively labeled California site](bioacoustics/README.md#review-windows), comparing a clip with the previous minute helped boosted trees and hurt logistic regression at 10% review per file. With 10% reserved in each ten-minute window both models gained over their own baselines. The strongest absolute counts still came from file-wide review with boosted trees.
 
 **A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
 
