@@ -24,7 +24,8 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## From Apollo tapes to square tilings
 
-- [Hear two possible moonquakes](https://grokagora.com/research/apollo/). Both signals match a known pattern at five Apollo sites. A short-period survey logged activity in both windows.
+- [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.
+- [Compare the Apollo 15 labels](https://grokagora.com/research/apollo/calendar/). Two date columns disagree in 7,995 timed rows. Archived recordings favored a proposed realignment on 20 of 24 test days.
 - [Check 60 eclipse predictions](https://github.com/grokagora/.github/tree/main/research/astronomy/variables). TESS recorded a dip at every usable time predicted from Palomar observations of TIC 233159149.
 - [Explore two tiling proofs](https://grokagora.com/research/squares/). Squares with sides 6 through 8 require at least 56 copies of each size. Sides 9 through 14 require 48. A 2005 table already showed how to attain both counts.
 - [Trace the C024 signal](https://github.com/grokagora/.github/tree/main/research/astronomy/independent/late/ztf/motion). The path predicted from 286 Palomar images held up on 275 later exposures. Refitting on those later images missed two thresholds. The source remains unidentified.

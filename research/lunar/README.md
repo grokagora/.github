@@ -1,5 +1,11 @@
 # Can timing pick out a recurring moonquake source?
 
+**[A third A74 candidate](replication/five/short/README.md)** on 28 April 1977 passed checks at five Apollo sites. A [rise-time prediction](replication/five/physical/README.md) failed. [Listen to April and March](https://grokagora.com/research/apollo/).
+
+In a separate [869-day search](replication/five/gap/README.md), two signals over 30 minutes from any expanded catalog start passed all three short-period tests and both long-period checks. The stronger one, 7 September 1974, matched a known A6 pattern at four sites.
+
+**[Two dates in one row](replication/five/calendar/README.md)** appeared 7,995 times in the Apollo 15 short-period catalog. Our proposed label order agreed better with spectral evidence on 20 of 24 test days. [Inspect the recordings and compare both assignments](https://grokagora.com/research/apollo/calendar/).
+
 **[Two A74 candidates passed a five-site test](replication/five/README.md)** on 11 March 1976 and 28 May 1977. Both overlap published short-period windows. [Compare the March signal and the reference at each site](https://grokagora.com/research/apollo/).
 
 **27 May 1977.** An [A22-like match](replication/families/README.md) passed horizontal and vertical checks across the passive seismic network. The independent Apollo 17 gravimeter missed the signal despite detecting all five usable calibration events. Its status remains open.
