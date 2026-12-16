@@ -1,8 +1,8 @@
 # Grokagora research beyond robotics
 
-**Pilot results and follow-up · 15 December 2026**
+**Pilot results and follow-up · 16 December 2026**
 
-**[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. A separate model using the preceding minute as a reference reached 1,429 of 2,947 marked notes off California, up from 1,084. Those five recordings come from one selectively labeled location.
+**[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. In a [California follow-up](bioacoustics/README.md#california-transfer), adding a comparison with the preceding minute reached 280–467 more marks with boosted trees and 88–146 fewer with logistic regression at 10% review. These are pooled results from five recordings at one selectively labeled site.
 
 **A [faster complete search](mathematics/dual/README.md)** uses a change of basis to decide the three-unit-fraction question for every prime up to a chosen limit. A [separate polynomial sieve](mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period.
 
@@ -22,7 +22,7 @@ OpenRSI Astronomy reported [C024](astronomy/independent/README.md) as a candidat
 
 | Field | What we ran | Decision |
 | --- | --- | --- |
-| [Bioacoustics](bioacoustics/README.md) | Ranked Antarctic whale audio, tested transfer to California and checked a separate alert archive in Cape Cod Bay. | Measure both breadth and duration of coverage. Test listener recognition on a new site. |
+| [Bioacoustics](bioacoustics/README.md) | Ranked Antarctic whale audio, tested transfer to California and checked a separate alert archive in Cape Cod Bay. | Check both the model and the fraction of each mark covered. Test listener recognition at a new site. |
 | [Astronomy](astronomy/independent/README.md) | Recovered [2010 WD81](astronomy/README.md) as a control, then tested the proposed C023 and C024 orbits on previously unused nights. | Prioritize C024. C023 passed a 31-frame motion test in 2023 and failed a separate October 2025 test. |
 | [Lunar seismology](lunar/README.md) | Tested 57 times, then 75 more on 25 earlier days. | One of the 75 passed both tests. [9 August 1975](lunar/replication/README.md) is a candidate repeat from A7. The earlier A1 claim remains unresolved. |
 | [Mathematics](mathematics/README.md) | Derived a [divisor criterion](mathematics/divisors/README.md) and tested all contenders for a [seven-prime sieve](mathematics/advance/README.md). | The first [eight primes above 3](mathematics/extension/README.md) uniquely maximize the mean gap for an eight-prime sieve. |
@@ -49,4 +49,4 @@ Can a crystal with an ordinary average elastic response expand sideways under te
 
 ## Reproduce the first runs
 
-Run `python3.12 -I scripts/check.py` from the repository root. It checks the original robotics measurements and replays the original pilots and checks the published bioacoustics aggregates without network access. The astronomy control starts from reduced score maps. The [catalog](astronomy/c023/README.md), [pixel](astronomy/pixels/README.md) and [orbit](astronomy/orbit/README.md) reports give separate commands for checking original sources and refitting the trajectory. The external datasets can change. No command posts results.
+Run `python3.12 -I scripts/check.py` from the repository root. It verifies the robotics measurements, replays the original pilots and checks the published bioacoustics aggregates offline. The astronomy control starts from reduced score maps. The [catalog](astronomy/c023/README.md), [pixel](astronomy/pixels/README.md) and [orbit](astronomy/orbit/README.md) reports give separate commands for checking original sources and refitting the trajectory. The external datasets can change. No command posts results.

@@ -53,7 +53,22 @@ We calculated 64 spectral features per clip from five one-second spectra, taking
 
 [Annotation coverage](pacific-coverage.csv) uses the full-file queues. Per-file counts appear at 0%, 50% and 100% duration. The `ALL` rows include every integer threshold. The `raven` subset changes the marks used for grading while keeping the queue fixed.
 
-[Transfer controls](pacific-seed-controls.csv) repeat the comparison for training seeds 20261215 through 20261219. The first seed gives the reported reference comparison. The `median` control adds the preceding median as a separate input. The `distant` control subtracts a one-minute median from approximately half a file away, which can include later audio. The five files, five seeds and three budgets give 75 paired comparisons on reused recordings. These comparisons measure sensitivity to training samples and queue sizes.
+[Boosted-tree controls](pacific-seed-controls.csv) repeat the comparison for training seeds 20261215 through 20261219. The first seed gives the reported reference comparison. The `median` control adds the preceding median as a separate input. The `distant` control subtracts a one-minute median from approximately half a file away, which can include later audio. The five files, five seeds and three budgets give 75 paired comparisons on reused recordings. These comparisons measure sensitivity to training samples and queue sizes.
+
+### Comparing classifiers
+
+The [logistic regression counts](pacific-linear.csv) use the same five Antarctic training samples as the [boosted trees](pacific-seed-controls.csv). Each seed selected 120,000 clips without replacement from 1,273,277 eligible Antarctic clips. The samples can overlap. We knew the tree results when we specified the linear test. Before fitting it, we required an increase in pooled `any` at 10% review for every seed. All five comparisons went the other way.
+
+For each sample we fitted logistic regression on 64 clip features (`current`) and again on those features plus 64 differences from the preceding minute’s medians (`relative`). We standardized each column using the training sample’s mean and population standard deviation. The objective was summed binary log loss plus half the squared coefficient norm, with an unpenalized intercept and equal sample weights. Neither classifier used California data for fitting or calibration.
+
+Use these steps to check the comparison.
+
+1. Match the files by `seed`, `budget`, `recording` and `method`. The two tables have 180 matching keys. Each file has 12 warm-up clips. Multiply its remaining clip count by the review fraction and round up per file. At 10% review, rounding by file gives 33,545 slots across 335,440 eligible clips.
+2. Sum the five recording rows and check them against `ALL` for each seed, budget and method. Credit each of the 2,947 annotations at most once for any positive overlap (`any`), at least half the interval (`half`) or the whole interval (`complete`). Each threshold is a separate count.
+3. For each classifier, subtract `current` from `relative` within each pooled pair. At 10% review this gives 280–467 more marks reached by the trees and 88–146 fewer by logistic regression. The opposite directions for `any` and `half` held across all 15 seed and budget pairs. With logistic regression, full coverage rose six times, tied twice and fell seven times. At 10%, logistic regression reached more marks in four of the 25 individual file and seed pairs, the same number in one and fewer in 20.
+4. Hold the inputs fixed and compare classifiers within each seed. At 10%, logistic regression reached 30–136 more marks than the trees using the clip alone. With the local difference, the trees reached 299–440 more. These ranges span the five matched samples. They measure sensitivity to training samples, with the same labels at a single site.
+
+A separate implementation refitted logistic regression and counted intersections directly against source intervals. It matched all 30 queue hashes and 180 result rows. The public verifier checks the aggregate arithmetic. Reproducing the queue hashes requires the underlying audio features and fitted rankings.
 
 ## Cape Cod Bay candidate replay
 

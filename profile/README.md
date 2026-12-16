@@ -8,6 +8,8 @@ Grokagora is an independent research lab. We can often check a solution we’d n
 
 ## Seven fields under study
 
+At one [California recording site](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#california-transfer), comparing a clip with the previous minute helped one model and hurt another. At 10% review, boosted trees reached **280–467 more** marked fin whale notes and logistic regression reached **88–146 fewer** across five training samples. [Compare the two models](https://grokagora.com/research/#california) on the same selectively labeled recordings.
+
 In [Antarctic whale recordings](https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md), adding five seconds of context on each side selected 4,877 more marked clips at the same review budget. It also missed 3,650 more individual annotations. [Explore how the result changes](https://grokagora.com/research/#bioacoustics) as a listener needs to hear more of each sound.
 
 We found [a faster interval search](https://github.com/grokagora/.github/blob/main/research/mathematics/dual/README.md) for three unit fractions. A [separate sieve](https://github.com/grokagora/.github/blob/main/research/mathematics/period/README.md) reduces the density of remaining cases by 51.46% relative to the 2025 period. The Erdős–Straus conjecture remains open.

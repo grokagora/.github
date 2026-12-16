@@ -1,10 +1,10 @@
 # Which whale sounds reach a reviewer?
 
-**First Signal · 15 December 2026 · Exploratory study of archived recordings**
+**First Signal · 15 December 2026 · Updated 16 December 2026 · Exploratory study**
 
 A reviewer can listen to only a fraction of a recording. Which five-second clips should they hear? In Antarctic blue and fin whale recordings, a model that could also hear five seconds on either side selected **4,877 more clips with a marked sound**. Yet it missed **3,650 more individual annotations**. Several selected clips can cover the same long sound.
 
-[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [Data, sources and checks](DATA.md)
+[Explore the duration threshold](https://grokagora.com/research/#bioacoustics) · [California transfer](#california-transfer) · [Data, sources and checks](DATA.md)
 
 ## The measure changes the answer
 
@@ -25,16 +25,33 @@ The model with adjacent clips reached fewer annotations at **all seven sites**, 
 
 ## Can a local reference help?
 
-Instead of using both neighbors, we gave a model the current clip’s sound features and the difference between those features and their median over the preceding minute. In Antarctica this reached **33,294** annotations, 763 more than the clip alone. It gained on this measure at six sites. The change in full coverage was much smaller at +46. See the [uncertainty analysis](uncertainty.csv).
+In a separate comparison, we gave a boosted tree model the current clip’s sound features and the difference between those features and their median over the preceding minute. In Antarctica this reached **33,294** annotations, 763 more than the clip alone. It gained on this measure at six sites. The change in full coverage was much smaller at +46. See the [uncertainty analysis](uncertainty.csv).
 
-We then trained on Antarctic audio alone and applied the models to five recordings from one location off California. Each queue included 33,545 clips at 10% review per recording. The archive contains 2,947 labeled fin whale notes.
+## California transfer
 
-| Model input | Any overlap | At least half | Full marked interval |
-| --- | ---: | ---: | ---: |
-| Clip alone | 1,084 | 995 | 548 |
-| Clip and difference from the preceding minute | 1,429 | 1,340 | 747 |
+**16 December 2026.** The same feature helped boosted trees and hurt logistic regression. We trained both classifiers on the same samples of Antarctic audio. We then ranked five recordings from [one location off California](https://doi.org/10.5281/zenodo.4661495). Each model received the same 33,545 review slots at 10% per file.
 
-The local difference reached **345 more marks** at the same workload. Subtracting a more distant reference reached 1,172. Providing the preceding median separately reached 908. The advantage over clip-only scoring held across [five training seeds and three review budgets](pacific-seed-controls.csv).
+For each classifier we compared the clip alone with the clip plus its difference from the preceding minute’s median. We counted how many of 2,947 marked fin whale notes overlapped the selected audio for any positive duration. Each row represents one sample of 120,000 training clips. The arrows show the counts before and after adding the difference.
+
+| Training seed | Boosted trees | Change | Logistic regression | Change |
+| --- | ---: | ---: | ---: | ---: |
+| 20261215 | 1,084 → 1,429 | +345 | 1,174 → 1,028 | −146 |
+| 20261216 | 1,037 → 1,504 | +467 | 1,173 → 1,085 | −88 |
+| 20261217 | 1,120 → 1,408 | +288 | 1,184 → 1,086 | −98 |
+| 20261218 | 1,170 → 1,519 | +349 | 1,200 → 1,079 | −121 |
+| 20261219 | 1,019 → 1,299 | +280 | 1,110 → 1,000 | −110 |
+
+With the clip alone, logistic regression reached **30–136 more marks** than boosted trees. With the local difference, boosted trees led by **299–440**. These ranges compare the models within each training sample.
+
+We set the criterion for the logistic test before fitting it, after seeing the tree results. We required an increase in pooled retrieval at 10% review in every sample. **All five samples fell short.** The same reversal held at 5% and 20% review, and when we required at least half the marked duration. For complete coverage at 10%, logistic regression gained in two samples, tied in one and lost in two. At the individual file level it reached more marks by any overlap in 4 of 25 comparisons, tied once and lost 20 times.
+
+An independent implementation reproduced the 30 logistic review queues and all 180 result rows. The training samples can overlap and the test recordings recur throughout. This checks sensitivity to model choice on data we had already studied. A new recording site is still needed to test generalization.
+
+[Explore all three review budgets](https://grokagora.com/research/#california) · [Boosted tree counts](pacific-seed-controls.csv) · [Logistic regression counts](pacific-linear.csv) · [How to check the comparison](DATA.md#comparing-classifiers)
+
+### Reference controls and limits
+
+For the first boosted tree fit at 10%, the local difference raised half coverage from 995 to 1,340 and complete coverage from 548 to 747. With a more distant reference the model reached 1,172 marks by any overlap. Providing the preceding median separately reached 908. The local difference reached 1,429. The result depends on how the model uses that information.
 
 The California archive has selective labels, including fixed-duration windows. We can measure retrieval of those marks. We cannot estimate how many unmarked calls were present, how many whales were present or how often a listener would identify the sound. In a separate test restricted to an approximation of the annotated sections, coverage of sequences fell from 14 to 12 of 86 at 10% review. That restriction changes both the available history and the queue.
 
