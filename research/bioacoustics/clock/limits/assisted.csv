@@ -1,0 +1,7 @@
+sample,phase,queries,two_receivers,three_receivers,both_exact,band_only,broadband_only,neither,band_exact,band_wrong,band_tied,broadband_exact,broadband_wrong,broadband_tied
+strict,early,17,8,9,10,2,0,5,12,5,0,10,7,0
+strict,later,11,0,11,3,3,2,3,6,5,0,5,6,0
+expanded,early,17,8,9,10,2,0,5,12,5,0,10,7,0
+expanded,later,50,26,24,20,16,5,9,36,13,1,25,25,0
+followup,all,34,23,11,6,9,10,9,15,17,2,16,17,1
+followup_strict,all,22,14,8,4,6,7,5,10,12,0,11,11,0

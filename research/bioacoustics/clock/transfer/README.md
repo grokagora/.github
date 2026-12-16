@@ -4,6 +4,8 @@
 
 [Try the original search](https://grokagora.com/research/clock/) · [All decisions](decisions.csv) · [Search protocol](missing-source-plan.md) · [Five-station follow-up](axial-plan.md)
 
+**Follow-up.** The [São Jorge array](../limits/README.md) showed why rejection counts need a coverage check. In a [separate California study](../receivers/README.md), a neighboring recorder attracted two false matches. The methods and candidate sets differ, so we report their results separately.
+
 When we took away the correct recording, the search usually declined to answer. Its one false match in 261 hourly tests came from another hydrophone at the same time. Five more seismometers picked that same hour with the same ten-second shift on a five-second grid.
 
 ## How to decide when to answer

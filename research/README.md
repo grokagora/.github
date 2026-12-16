@@ -4,6 +4,8 @@ We tested four ways to carry a 5 cm cube over a divider in MuJoCo. All 32 runs l
 
 In a [separate MuJoCo follow-up](robotics/README.md), we tested three rules on the same 72 new placements. A fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree and the local rule each gave **63/72**, with nine contacts apiece. We kept the fixed margin. [Compare the three rules](https://grokagora.com/results/#clearance).
 
+The [right whale ranking study](bioacoustics/upcalls/README.md) compares four ways to allocate the same listening budget. The [six-receiver test](bioacoustics/clock/limits/README.md) and [bird and whale comparisons](bioacoustics/clock/receivers/README.md) measure how often an archive search answers incorrectly or declines.
+
 [Browse the other fields](fields.md) · [Missing recordings](bioacoustics/clock/transfer/README.md) · [The missing hour](bioacoustics/clock/README.md) · [Pacific recorder audit](bioacoustics/one-bit/transfer/pacific/README.md) · [Whale pulse direction](bioacoustics/one-bit/transfer/playback.md) · [All whale studies](bioacoustics/README.md)
 
 ## Clean placements
