@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Two visits to the Apollo 15 station</title>
+<desc id="description">AT1 is near the level. It fell to 169 during both visits. Solar cells 2 and 3 returned 1 and 0 during the first visit only.</desc>
+<rect width="1400" height="850" fill="#101d29"/>
+<text x="51.00" y="49.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">APOLLO 15     /     HADLEY     /     1 AUGUST 1971</text>
+<text x="1349.00" y="49.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">GROKAGORA     /     LUNAR ARCHIVE</text>
+<text x="49.00" y="108.00" fill="#fcf7e9" font-size="49" font-weight="700" text-anchor="start">The thermometer beside the bubble level</text>
+<text x="51.00" y="151.00" fill="#b9cad7" font-size="25" font-weight="400" text-anchor="start">Its reading fell at both visits. The cause of the rapid change is still open.</text>
+<path d="M51.00 176.00 L1349.00 176.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="51.00" y="218.00" fill="#fcf7e9" font-size="25" font-weight="700" text-anchor="start">Sunshield viewed from above</text>
+<text x="51.00" y="253.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="start">Layout from Apollo 15 drawing 3.1</text>
+<path d="M56 374L139 291H457V648H56Z" fill="#192d3c" stroke="#b9cad7" stroke-width="2"/>
+<path d="M259.00 433.00 L156.00 408.00" stroke="#b9cad7" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="259.00" cy="433.00" r="11" fill="#101d29"/>
+<circle cx="259.00" cy="433.00" r="7" fill="#b9cad7"/>
+<text x="150.00" y="415.00" fill="#b9cad7" font-size="21" font-weight="700" text-anchor="end">AT2</text>
+<path d="M255.00 469.00 L152.00 469.00" stroke="#68e6d3" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="255.00" cy="469.00" r="11" fill="#101d29"/>
+<circle cx="255.00" cy="469.00" r="7" fill="#68e6d3"/>
+<text x="146.00" y="476.00" fill="#68e6d3" font-size="21" font-weight="700" text-anchor="end">AT1</text>
+<path d="M284.00 522.00 L214.00 543.00" stroke="#fcf7e9" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="284.00" cy="522.00" r="11" fill="#101d29"/>
+<circle cx="284.00" cy="522.00" r="7" fill="#fcf7e9"/>
+<text x="208.00" y="550.00" fill="#fcf7e9" font-size="21" font-weight="700" text-anchor="end">Bubble level</text>
+<path d="M434.00 644.00 L341.00 612.00" stroke="#ffcb6b" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="434.00" cy="644.00" r="11" fill="#101d29"/>
+<circle cx="434.00" cy="644.00" r="7" fill="#ffcb6b"/>
+<text x="335.00" y="619.00" fill="#ffcb6b" font-size="21" font-weight="700" text-anchor="end">Cells and AX2</text>
+<text x="256.00" y="705.00" fill="#b9cad7" font-size="16" font-weight="700" text-anchor="middle">SCHEMATIC   /   POSITIONS APPROXIMATE</text>
+<path d="M499.00 206.00 L499.00 710.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="315.00" fill="#b9cad7" font-size="20" font-weight="700" text-anchor="start">AT1 time</text>
+<path d="M532.00 336.00 L1349.00 336.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="375.00" fill="#ffcb6b" font-size="20" font-weight="700" text-anchor="start">Cell 2</text>
+<path d="M532.00 396.00 L1349.00 396.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="435.00" fill="#ffcb6b" font-size="20" font-weight="700" text-anchor="start">Cell 3</text>
+<path d="M532.00 456.00 L1349.00 456.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="495.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">AT1</text>
+<path d="M532.00 516.00 L1349.00 516.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="555.00" fill="#b9cad7" font-size="20" font-weight="700" text-anchor="start">AT2</text>
+<path d="M532.00 576.00 L1349.00 576.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="532.00" y="615.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">Plate AX2</text>
+<path d="M532.00 636.00 L1349.00 636.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="218.00" fill="#fcf7e9" font-size="26" font-weight="700" text-anchor="start">First visit</text>
+<text x="650.00" y="253.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="start">The pilot asks about the level</text>
+<text x="689.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">09:47</text>
+<text x="689.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="689.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="689.00" y="496.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">172</text>
+<text x="689.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="689.00" y="616.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">244</text>
+<text x="774.00" y="316.00" fill="#fcf7e9" font-size="19" font-weight="400" text-anchor="middle">10:41</text>
+<text x="774.00" y="376.00" fill="#ffcb6b" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<text x="774.00" y="436.00" fill="#ffcb6b" font-size="30" font-weight="700" text-anchor="middle">0</text>
+<text x="774.00" y="496.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">169</text>
+<text x="774.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="774.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">247</text>
+<text x="859.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">11:35</text>
+<text x="859.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="859.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="859.00" y="496.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">169</text>
+<text x="859.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="859.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">254</text>
+<text x="944.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">12:30</text>
+<text x="944.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="944.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="944.00" y="496.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">171</text>
+<text x="944.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="944.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">252</text>
+<text x="650.00" y="675.00" fill="#ffcb6b" font-size="23" font-weight="700" text-anchor="start">Two low cell readings</text>
+<text x="1018.00" y="218.00" fill="#fcf7e9" font-size="26" font-weight="700" text-anchor="start">Return visit</text>
+<text x="1018.00" y="253.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="start">Two suspect frames just before AT1</text>
+<text x="1057.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">27:53</text>
+<text x="1057.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="1057.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="1057.00" y="496.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">172</text>
+<text x="1057.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="1057.00" y="616.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">244</text>
+<text x="1142.00" y="316.00" fill="#fcf7e9" font-size="19" font-weight="400" text-anchor="middle">28:48</text>
+<text x="1142.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="1142.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="1142.00" y="496.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">169</text>
+<text x="1142.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="1142.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">248</text>
+<text x="1227.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">29:42</text>
+<text x="1227.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="1227.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="1227.00" y="496.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">171</text>
+<text x="1227.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="1227.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">246</text>
+<text x="1312.00" y="316.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">30:36</text>
+<text x="1312.00" y="376.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">33</text>
+<text x="1312.00" y="436.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">44</text>
+<text x="1312.00" y="496.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">171</text>
+<text x="1312.00" y="556.00" fill="#b9cad7" font-size="30" font-weight="400" text-anchor="middle">166</text>
+<text x="1312.00" y="616.00" fill="#68e6d3" font-size="30" font-weight="700" text-anchor="middle">246</text>
+<text x="1018.00" y="675.00" fill="#fcf7e9" font-size="23" font-weight="700" text-anchor="start">All sampled cells bright</text>
+<path d="M51.00 742.00 L1349.00 742.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="51.00" y="779.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Times are minutes and seconds after 17:00 UTC, truncated to the second. Values are digital counts.</text>
+<text x="51.00" y="815.00" fill="#fcf7e9" font-size="21" font-weight="400" text-anchor="start">Each column spans 9.66 seconds. The cells report about once every 54 seconds. A brief shadow could go unseen.</text>
+</svg>

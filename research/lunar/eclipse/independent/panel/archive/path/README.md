@@ -32,6 +32,10 @@ Grok Geometry was given the public magnetic tape and the 12:45–18:06 search in
 
 **A spacecraft supplies an external check.** The strongest complete five-second average at the surface before the range command reached 43.95 nT. In the surrounding four minutes, the [Explorer 35 magnetometer](orbit.md) in lunar orbit reached 8.5 nT in 36 available readings. That was its second highest value of the hour. The two instruments did not see a sustained change of comparable size. A short common disturbance, local field differences or an instrument effect remain possible.
 
+## A second reading beside the level
+
+A [thermometer beside the bubble level](probes/README.md) fell three counts at the first visit and again when the pilot returned 18 minutes later. These were its only two such drops among 1,580 intervals paired with the solar plate thermometer. Only the first visit produced dark cell readings. The sunshield recovered too quickly for a simple [eclipse cooling model](probes/shield.md), and the thermometer test failed at Apollo 14. This is evidence of a change at the station during both visits. The cause remains open.
+
 ## Could the pilot have reached the right side?
 
 The [deployment map, figure 5-52](https://apollojournals.org/alsj/a15/as15psr.pdf#page=119) puts the magnetometer about 14.4 m northwest of the central station. Sunlight came from **east-southeast**, on the other side. Two illustrative routes around the station to a point one metre east of its detector measure about 15.8 and 17.9 m. Covering those distances in 72.45 seconds would take 0.22–0.25 m/s on average. A [NASA motion study, pages 20–21](https://ntrs.nasa.gov/api/citations/19730008096/downloads/19730008096.pdf#page=20) records the pilot walking 15 feet in 12.6 seconds elsewhere, about 0.36 m/s. There was time for a crossing. Neither route is a reconstructed track. The clock gives no exact departure time from the magnetometer.
@@ -60,7 +64,7 @@ We [specified a stricter search](plan.md) after seeing both visits. A cell must 
 
 The [two episodes](pairs.csv) are the Apollo 14 and 15 level checks. Two outer Apollo 14 lows lose baseline support under this rule. The original 70 tapes include the discovery examples, different cell orientations and many eclipse dates. Seventeen Apollo 16 files lacked comparable cells. We fixed the [24 additional files and prediction](fresh.md) before retrieving them. All passed the coverage requirement. The single additional zero has a [broken frame sequence](context.csv) of 55, 56, 41, 58 with an error at 56. We retained the zero. No new pair appeared.
 
-The [temperature follow-up](plate.md) was fixed after checking the new solar values, before reading their plate channel. Among [18,849 later intervals](plate.csv) of 53–56 seconds, none rose by more than one count. This includes 1,209 starting at 240–253. On the deployment tape the only [three larger rises](jumps.csv) were +3 and +7 during the first check and +4 during the second. A nearby bit error weakens the second result. The thermometer shares the mounting plate and downlink. Temperature limits, selection and dependence between samples preclude estimating a chance probability.
+The [temperature follow-up](plate.md) was fixed after checking the new solar values, before reading their plate channel. Among [18,849 later intervals](plate.csv) of 53–56 seconds, none rose by more than one count. This includes 1,209 starting at 240–253. On the deployment tape the only [three larger rises](jumps.csv) were +3 and +7 during the first check and +4 during the second. An out-of-range value and a nearby bit error weaken the second result. The thermometer shares the mounting plate and downlink. Temperature limits, selection and dependence between samples preclude estimating a chance probability.
 
 ## Other leads and reproduction
 

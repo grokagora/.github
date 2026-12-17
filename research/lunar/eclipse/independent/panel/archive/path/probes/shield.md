@@ -1,0 +1,23 @@
+# Could a short shadow explain the sunshield readings?
+
+On 1 August 1971 the Apollo 15 sunshield channel AT1 [fell from 172 to 169 twice](readings.csv). Both times it recovered from 169 to 171 in one 54.34-second step. Cooling during a whole-station eclipse is much too slow to explain this pattern with a single thermal response.
+
+The [ALSEP A2 channel table](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000675122.pdf#page=102) assigns sunshield temperature 1 to slot 27 and solar cell temperature AX2 to slot 30. The [cell thermometer](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000675122.pdf#page=128) sits beneath a separate cell mounting plate on top of the [honeycomb sunshield](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000574549.pdf#page=10). Each can have its own response. The [Apollo 15 Mission Report, §4.2](https://apollojournals.org/alsj/a15/a15mr-4.htm) records a sunshield drop from +140°F to −143°F at rates up to 260°F per hour during the 6 August eclipse. The calculations below use raw telemetry counts.
+
+## Two checks
+
+* **Amplitude.** During that eclipse [AT1 fell at 0.01788 count/s and rose at 0.01284 count/s](slopes.csv) while passing through 171 ± 7 counts. Compare these slopes at similar temperature to approximately cancel heat losses. Divide their difference by the difference in mean cell output on those branches. Multiply by each cell's unobscured visit reading (48, 33, 44 for AX4–6). This gives 0.0194–0.0208 AT1 count/s for removal of the visit illumination, or about **0.2 count in 10 seconds**. This assumes a linear light proxy and the same response to rapid shading. The later eclipses provide context only, as the solar cells age.
+* **Recovery.** Fit a [first-order heat balance](shield.csv) separately to each eclipse. The eight usable fits give effective time constants of 1,645–1,847 seconds. A three-count deficit would recover by 0.087–0.098 count per 54.34 seconds. Allowing half a count of rounding and equilibrium at most 172.5, the measured 169 → 171 requires recovery of at least (170.5 − 169.5) / (172.5 − 169.5) = ⅓ of the deficit. That requires a time constant at most 54.34 / ln(1.5) ≈ **134 seconds**.
+
+A direct comparison finds [no three-count drop in 3,727 eclipse steps](steps.csv). The [six large drops outside eclipse windows](outside.csv) include both visits. The other four have magnitudes 16–86 counts. The sample comes from selected tapes, so these frequencies cannot establish a chance probability. Frames that pass the quality checks can still contain errors.
+
+The eclipses change illumination gradually across the station. They cannot resolve a rapid response of a small patch to a moving shadow or exclude a readout effect. AT1 should remain an unexplained coincidence with AX2. It cannot independently establish a ten-second shadow or its duration.
+
+## Reproduce
+
+From this directory run `uv run --script shield.py --check`. Omit `--check` to rewrite the four tables. The [decoder](../../../../shield_raw.py) checks MD5 and retrieves any missing Apollo 15 tapes from [JAXA](https://data.darts.isas.jaxa.jp/pub/apollo/pse/). Use `--cache DIR` to change the cache. [Station](../../stations.csv) and [additional](../fresh.csv) manifests supply 38 distinct tapes. Times are ground receipt at frame start.
+
+* The [geometry](../../../../../geometry/README.md) supplies contacts and the visible fraction of the solar disk at Apollo 15. Use first contact through two hours after last contact in 1971–75. Blank fits fail the coverage or variation criteria.
+* For each seven-reading window spanning 6 × 54.337 seconds within one second, regress endpoint change per second on a constant, mean AT1 minus 171 and mean visible fraction. Use means within 15 counts of 171. Require at least ten windows covering light levels ≤0.5 and ≥0.8. The negative reciprocal of the temperature coefficient gives the effective time constant. The visibility coefficient gives the rate per unit visible fraction. Windows overlap.
+* The separate slope check uses ordinary least squares against time before and after maximum obscuration, at least five readings each, gaps ≤120 seconds. Interpolate each solar channel between adjacent measurements at most 56 seconds apart. Require cooling, warming and higher cell outputs on recovery.
+* Step counts require adjacent samples 53–56 seconds apart. Eclipse pairs lie entirely in the analysis window. Outside pairs end beyond the window including a one-hour buffer before first contact. The two sets omit boundary and buffer steps. AX2 changes use adjacent plate measurements with the latter 1.80–1.83 seconds after the corresponding AT1 frame. Blank means no matching pair.
