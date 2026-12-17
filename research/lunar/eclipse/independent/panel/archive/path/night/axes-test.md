@@ -1,0 +1,7 @@
+# Do other sensors at Hadley follow the February curve?
+
+The short-period vertical channel (SHZ) gave larger native fluctuations around February. We have already used it and know the calendar results. Before requesting the corresponding mid-period records, we choose the separate vertical sensor MHZ as the main comparison and both horizontal components MH1 and MH2 as controls.
+
+Use the same [76 windows](midnights.csv) and exactly the same annual cosine peaking on February 1. Keep the two response modes separate by archive location. For each trace count directly adjacent changes in blocks of 66 original samples at 6.625 samples per second. Require at least 60 of 65 differences, nonzero variation and 1,080 eligible blocks for the median RMS score. Record constant blocks and also show a version retaining them. Never bridge missing values. Report the same test after excluding blocks with jumps over eight counts.
+
+Compare log fluctuations on paired dates, by mode, for all dates and the earlier and later intervals. Report groups with at least six dates. A common annual driver extending into the measured mid-period band predicts positive February and SHZ correlations in the vertical channel, including after the jump screen. Compare the residuals after removing linear drift and an annual sine and cosine on shared dates. The mid-period Nyquist frequency is just over 3.3 Hz. A negative result here cannot exclude a physical process mostly at 3–8 Hz. Quantization, instrument state and shared station electronics remain material limitations.
