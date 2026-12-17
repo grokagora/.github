@@ -1,0 +1,4 @@
+file,utc_at_middle,previous,middle,following,flagged_within_5s
+p15s/pse.a15.1.1,1971-08-01T17:10:43.262,244,247,254,0
+p15s/pse.a15.1.1,1971-08-01T17:11:37.598,247,254,252,0
+p15s/pse.a15.1.1,1971-08-01T17:28:49.997,244,248,246,1

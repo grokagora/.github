@@ -8,6 +8,8 @@ The most plausible explanation is a passing local shadow during each inspection.
 
 [Hear the Apollo 15 question about 30 seconds in](https://apollojournals.org/alsj/a15/a15v.1473615.mpg) · [Read the transcript](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1473643) · [Inspect the nine-minute Apollo 15 record](traverse/hadley-detail.csv) · [See the second-mission prediction](https://github.com/grokagora/.github/blob/068ed34/research/lunar/eclipse/independent/panel/archive/traverse/transfer.md)
 
+[Follow the pilot from the magnetometer to the level check](path/README.md) · [See the annual pattern in 76 lunar midnights](path/night/README.md)
+
 ## Two seconds before the question
 
 At Hadley on August 1, the commander was working with a drill. The lunar module pilot walked over to the science station. Its [dust detector](https://ntrs.nasa.gov/api/citations/20120017948/downloads/20120017948.pdf) carried three small upward-facing solar cells. One at a time, the station sent their electrical readings back to Earth.

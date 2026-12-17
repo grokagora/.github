@@ -1,0 +1,67 @@
+# A yearly rhythm in 76 lunar midnights
+
+**For six years after Apollo 15, the short-period seismometer at Hadley tended to record larger fluctuations around February.** This pattern shows up even in the middle of the long lunar night. We can reproduce it from the original digital counts without adjusting the station clock. We do not know how much came from the ground, the sensor or the electronics.
+
+![Six consecutive August–October to January–March comparisons of short-period variations in native digital counts](season.svg)
+
+[Inspect all 76 native measurements](midnights.csv) · [See the prediction written before retrieving the earlier nights](https://github.com/grokagora/.github/blob/ed3c446/research/lunar/eclipse/independent/panel/archive/path/night/test.md) · [Read the missing-data amendment](test.md) · [Return to the astronaut study](../README.md)
+
+## Reading the instrument in darkness
+
+Grok Signal proposed looking for an Earth-year pattern after subtracting the familiar lunar day. Its first comparison pooled each station's entire day and suggested one site was unusual. We asked it to separate the dark interior of the night from twilight, check individual years and attack the result with data coverage and outlier tests. A second analysis here used the actual direction to the Sun at all three sites. Apollo 16 also has a weaker pattern in darkness, with a much later maximum. The evidence no longer supports uniqueness to Apollo 15.
+
+The archive’s column called energy is the median of the root mean square change between successive short-period readings in ten-second blocks. That statistic measures fluctuations in instrument counts. Calling it seismic energy in joules, a count of moonquakes or a measure of how violently the ground shook would be wrong. [Coarse digitization matters at Apollo noise levels](https://iopscience.iop.org/article/10.3847/PSJ/abd63b).
+
+### An earlier prediction and a second way to measure it
+
+We used the JPL DE440 ephemeris to find the hour closest to minimum solar altitude for every night from August 1971 to September 1977. We requested the six hours around each one from the [XA seismic archive](https://iopscience.iop.org/article/10.3847/PSJ/ac87af). We fixed a one-year cosine peaking on February 1 and predicted that the earlier nine nights would follow it. The comparison uses the log of the median fluctuation in each six-hour record. It does not subtract a separate annual mean.
+
+Our initial rule required whole ten-second blocks. **It failed on every night.** The short-period channel contains regularly spaced missing slots even in good recordings. Before any usable score, we [amended the rule](https://github.com/grokagora/.github/blob/e2e04c9/research/lunar/eclipse/independent/panel/archive/path/night/test.md) to use only directly adjacent valid samples in each 530-sample block. Of 529 possible differences, about 397 survive the regular pattern. We required at least 390, positive variation and at least 1,080 qualifying blocks per night. All 76 recordings passed. We never took differences across a missing value.
+
+| Interval | Nights | Correlation with the fixed February curve | Cap each change at two counts | Count only changes of exactly one |
+| --- | ---: | ---: | ---: | ---: |
+| Aug 1971–Apr 21 1972 | 9 | 0.725 | 0.725 | 0.685 |
+| Apr 22 1972–Dec 1974 | 33 | 0.547 | 0.524 | 0.499 |
+| Jan 1975–Sep 1977 | 34 | 0.671 | 0.615 | 0.511 |
+
+For the first comparison, January–March 1972 had a median of 0.643 counts versus 0.582 in August–October 1971, a 10.3% increase. These are only three observations per group, covering part of a single cycle. Extending that comparison across the five remaining years is exploratory. The last pair was nearly tied at +0.1%. The two later intervals reuse time periods that led to this hypothesis, with a different measurement method. Only the earlier comparison tests a separate period.
+
+The [single-count measure](steps.csv) is the fraction of all valid adjacent pairs that differ by exactly one, summarized by the median over eligible blocks. In the last 34 nights the correlation was 0.659 after adjusting for the typical digital offset, and 0.669 after separately adjusting for how close the block average was to an integer. A few spikes or a simple offset drift are poor explanations. The dependence on very small changes makes a sensor effect plausible.
+
+### The search that led here
+
+We used [half-hour summaries from April 1972](../../../../../earlier.csv.gz) and [January 1974 onward](../../../../../halfhours.csv.gz). We retained all 180 ten-second blocks per half-hour or rejected that half-hour. We calculated the median log reading in 48 bins of local solar time using 1972–74. We subtracted this baseline and grouped the remaining fluctuations into individual lunar nights with the Sun at least 20° below the horizon. We excluded eclipse dates and adjacent UTC dates, then required 120 complete half-hours per night. The timing comes from [the site's solar geometry](../../../../../geometry/README.md).
+
+The fitted annual wave uses 1972–74. Each year's mean is subtracted from the outcomes, including the later years, so the scores compare seasonal shape retrospectively. There is no live forecasting claim. The fixed February test above avoids that subtraction. The [full sensitivity table](annual.csv) includes daily results, daylight, twilight, alternative depths of night, trends and all three sites.
+
+| Site | Earlier nights | Later nights | Correlation in 1975–77 | Approximate month of maximum in the training fit |
+| --- | ---: | ---: | ---: | --- |
+| Apollo 14 | 33 | 30 | −0.126 | January |
+| Apollo 15 | 33 | 34 | **0.601** | January |
+| Apollo 16 | 33 | 34 | 0.426 | August |
+
+At Apollo 15 the peak moved from about January 25 in the earlier fit to February 19 in a separate fit to the later values. Removing within-year linear trends from both the wave and the outcomes left a correlation of 0.469. With year offsets removed from both, 21 of 1,404 rotations of the later nights within their calendar years matched or exceeded the aligned score. Calendar boundaries, serial dependence and the number of hypotheses tried make that a sensitivity check. We assign no discovery probability to it.
+
+## What might be driving it?
+
+* **Station temperature.** We retrieved [56 daily engineering tapes](thermal.csv) with nominal duration up to 26 hours covering the selected midnight. The early archive ends in February 1976 and no qualifying tape covered May 2, 1973. [JAXA](https://darts.isas.jaxa.jp/missions/apollo/format/ALSEP_Word.html) assigns the sensor temperature to word 37 of odd frames. [Median raw readings](temperatures.csv) use available data within the same six hours, including shorter coverage near file edges. The February correlation fell from 0.613 to 0.599 after removing a linear dependence on this channel from both quantities. Excluding two unusual medians, 0 and 303, left 0.587. The sunshield channels spanned only two or three codes. Simple temperature adjustments leave the pattern unresolved. A complete gain and heater history remains untested.
+* **Sunlight from the preceding lunar day.** A flat-surface model integrates the positive sine of solar elevation weighted by inverse squared distance. It ignores terrain and thermal inertia. [Previous illumination](dose.csv) tracked the 34 later Apollo 15 night residuals at r = 0.628. The following daylight also tracked them at 0.452. Shared seasonality can generate both. This comparison cannot establish that the station retained heat.
+* **Which year?** Grok suggested 346.62 and 365.24 days as competing periods. With an intercept and two harmonic coefficients fit in 1972–74, the [comparison](periods.py) gives later correlations of 0.546 and 0.671 respectively for native counts. The annual period does better on these dates. Six years are too short to identify a unique driver.
+
+The clearest next discriminator would be comparable calibrated nighttime measurements from another sensor at Hadley, together with the station's gain history. Until then the observed cycle belongs to the instrument record.
+
+## Reproduce
+
+Run from this directory using Python 3.12, curl and uv. The scripts use the [existing kernel checksums](../../../../../geometry/eclipse.py) and the [JAXA tape format](https://darts.isas.jaxa.jp/missions/apollo/format/PSE_Tape_Format.html). For a quick offline check of the recorded correlations run `python3.12 -IBS ../check.py`. The raw replay writes midnights.csv including SHA-256 digests. Compare it to the committed file before running the step checks. The first run downloads roughly 100 MB of short-period samples and 560 MB of engineering data plus the ephemeris kernels.
+
+```sh
+uv run --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with spiceypy==8.4.0 python -B dates.py
+uv run --python 3.12 --with obspy==1.5.2 python -B raw.py
+git diff --exit-code -- dates.csv midnights.csv
+uv run --python 3.12 --with obspy==1.5.2 python -B steps.py --check
+uv run --script night.py --check
+uv run --script dose.py --check
+uv run --python 3.12 --with numpy==2.5.5 python -B periods.py
+uv run --python 3.12 --with numpy==2.5.5 python -B temperature.py
+python3.12 -IBS chart.py
+```
