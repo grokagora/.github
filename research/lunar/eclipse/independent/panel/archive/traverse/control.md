@@ -1,0 +1,3 @@
+# A walk past another instrument
+
+The Apollo 14 and 15 level checks both had dim readings. The other Apollo 15 visit did not. Before reading the initial Apollo 12 tape, try the [nearby instrument inspection](https://apollojournals.org/alsj/a12/a12.trvhead.html#1320120) at 132:01:20–132:02:23 elapsed time on November 20, 1969. The radio record puts the commander near SIDE, away from the central station, with motion apparent on the seismometer. Expect no match to the same 156-second rule centered on 04:23:52 UTC. Check minute starts from 03:55 to 07:44 UTC for context. Apollo 12 has a different detector orientation. This is a negative control for motion near the experiments, with no expectation that passing a distant instrument should block the cells.
