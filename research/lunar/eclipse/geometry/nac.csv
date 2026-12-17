@@ -1,0 +1,4 @@
+station,product,azimuths,site_height_m,highest_local_deg,min_regional_minus_local_deg
+S14,NAC_DTM_APOLLO14_E034S3425,801,-1063.83,1.1345,1.5820
+S15,NAC_DTM_APOLLO15_E261N0036,1101,-1921.65,2.0182,4.9843
+S16,NAC_DTM_APOLLO16_E091S0155,801,11.90,0.7387,0.4148

@@ -1,0 +1,13 @@
+method,pool,1974-11-29,1975-05-25,1975-11-18,1974-06-04
+search,min,6,5,1,33
+search,median,49,12,11,29
+second,min,3,56,2,33
+second,median,32,64,20,110
+adjacent,min,4,19,1,7
+adjacent,median,51,17,33,106
+uniform,min,3,17,4,6
+uniform,median,70,41,44,57
+energy,min,2,5,3,1
+energy,median,4,9,6,5
+band,min,1,4,2,3
+band,median,3,10,5,7
