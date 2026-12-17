@@ -1,0 +1,13 @@
+# A fixed-gain check
+
+The short-period channel changed gain during the antenna visit. The two horizontal long-period axes, MH1 and MH2, retained −10 dB gain and the vertical long-period axis, MHZ, retained 0 dB. The instrument table documents these settings. This check uses the same archived telemetry and timing as the short-period analysis. It is an exploratory cross-channel comparison.
+
+The two horizontal channels provide the cleanest check. The median absolute difference between consecutive valid samples falls from 46 to 5 counts on MH1 and from 104 to 16 on MH2 in the ten seconds on either side of the command second. Combined by geometric mean, this is a ratio of 0.129. At the return announcement the equivalent contrast rises by a factor of 8.66. Requiring at least 53 valid pairs out of approximately 65 per window and axis, these rank first among 15,696 eligible decreases at 12:00:14 and third among 15,701 increases at 12:02:50. The strongest increase under that rule is at 12:02:49. The morning gain changes do not produce similar shifts on the horizontal channels.
+
+The departure result depends on the window. At 30 seconds the horizontal decrease still ranks second and the increase ranks 4,263rd. The vertical channel hits the digitizer rails frequently. Allowing only 33 valid pairs per ten seconds admits the vertical channel and a large, heavily clipped burst near 12:02:02, shortly before the first recovered AX6 reading. Its precise magnitude is unreliable. The telemetry does not establish who moved, the mechanism of the burst or a causal link to the cell reading.
+
+## Method
+
+After running seismic.py, run `uv run --python 3.12 longperiod.py` in the same folder and with the same cache. The test uses four long-period slots per ATT frame. It interpolates sample times and leaves the signal values unchanged. It removes missing values, both ADC rails and adjacent pairs spaced outside 0.1 to 0.2 seconds. lp_control.csv lists count differences, coverage and rail hits in the two windows. The noon comparison skips the command second and the departure comparison uses contiguous windows. The morning checks also skip each command second.
+
+lp_rank.csv scans every whole-second split in the second EVA with identical window spacing for each comparison. Each axis must have a positive median difference and at least 3.3 or 5.3 usable sample pairs per second averaged across each window. Blank ratios denote insufficient coverage. Ranks are descriptive. The windows are overlapping and the bands, axes, lengths and coverage choices were examined after noticing the short-period signal.

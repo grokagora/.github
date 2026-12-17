@@ -4,6 +4,8 @@
 
 [Proposals](#who-chose-the-methods) · [Local test plan](plan.md) · [Frozen predictions](predictions.csv) · [Partial eclipse scores](scores.csv) · [All position fits](edges.csv)
 
+Follow-up research uses the same solar cells to look for [shadows during two moonwalks](archive/README.md) and to test [how the response changed over six years](archive/delay.md).
+
 ## What changes if we keep only one edge?
 
 We timed the first drop to half each cell’s usual daytime output. As before, we used one timing per eclipse. We fitted one shared timing adjustment on Apollo 14 and used the full [JPL DE440 geometry](../../geometry/README.md) to solve for each of the other two locations. We knew the reference coordinates and selected dates. The fitted sites are the nearby central stations, scored against the seismometers. The position solver starts at zero latitude and longitude and gets no list of landing sites.

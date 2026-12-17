@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Two moonwalks, two possible shadows</title>
+<desc id="description">Solar cell counts fell to zero or one in all three Apollo 14 channels and two Apollo 15 channels near radio calls about the station level. Each mark is one sample.</desc>
+<rect width="1400" height="940" fill="#101d29"/>
+<text x="64.00" y="51.00" font-size="19" fill="#66e0d5" font-weight="700" text-anchor="start">GROKAGORA     /     APOLLO TELEMETRY</text>
+<text x="64.00" y="114.00" font-size="52" fill="#f6f1de" font-weight="700" text-anchor="start">Two moonwalks, two possible shadows</text>
+<text x="64.00" y="156.00" font-size="25" fill="#b1c2cf" font-weight="400" text-anchor="start">Each dot is a solar-cell reading. The station sampled each cell once every 54 seconds.</text>
+<path d="M64.00 187.00 L1330.00 187.00" stroke="#30404e" stroke-width="2"/>
+<text x="64.00" y="228.00" font-size="24" fill="#ffca62" font-weight="700" text-anchor="start">APOLLO 14</text>
+<text x="237.00" y="228.00" font-size="24" fill="#f6f1de" font-weight="700" text-anchor="start">Commander reports the station alignment</text>
+<text x="1330.00" y="228.00" font-size="22" fill="#b1c2cf" font-weight="400" text-anchor="end">06 Feb 1971   /   12:00:22 UTC</text>
+<path d="M314.00 276.00 L314.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="314.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">−2 min</text>
+<path d="M482.00 276.00 L482.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="482.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">−1 min</text>
+<path d="M650.00 276.00 L650.00 502.00" stroke="#66e0d5" stroke-width="2"/>
+<text x="650.00" y="265.00" font-size="19" fill="#66e0d5" font-weight="400" text-anchor="middle">Radio call</text>
+<path d="M818.00 276.00 L818.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="818.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+1 min</text>
+<path d="M986.00 276.00 L986.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="986.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+2 min</text>
+<path d="M1154.00 276.00 L1154.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="1154.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+3 min</text>
+<path d="M1322.00 276.00 L1322.00 502.00" stroke="#30404e" stroke-width="1"/>
+<text x="1322.00" y="265.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+4 min</text>
+<path d="M221.00 341.00 L1330.00 341.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="327.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 1</text>
+<text x="150.00" y="327.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX4</text>
+<g><title>AX4 at 11:58:02.518 UTC, 49 counts</title>
+<path d="M259.45 302.78 L259.45 341.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="259.45" cy="302.78" r="6.5" fill="#ffca62"/>
+<text x="259.45" y="290.78" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">49</text>
+</g>
+<g><title>AX4 at 11:58:56.854 UTC, 49 counts</title>
+<path d="M411.59 302.78 L411.59 341.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="411.59" cy="302.78" r="6.5" fill="#ffca62"/>
+<text x="411.59" y="290.78" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">49</text>
+</g>
+<g><title>AX4 at 11:59:51.190 UTC, 1 counts</title>
+<circle cx="563.73" cy="340.22" r="16" fill="#66e0d5"/>
+<text x="563.73" y="347.22" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g><title>AX4 at 12:00:45.525 UTC, 1 counts</title>
+<circle cx="715.87" cy="340.22" r="16" fill="#66e0d5"/>
+<text x="715.87" y="347.22" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g><title>AX4 at 12:01:39.861 UTC, 1 counts</title>
+<circle cx="868.01" cy="340.22" r="16" fill="#66e0d5"/>
+<text x="868.01" y="347.22" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g><title>AX4 at 12:02:34.196 UTC, 0 counts</title>
+<circle cx="1020.15" cy="341.00" r="16" fill="#66e0d5"/>
+<text x="1020.15" y="348.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX4 at 12:03:28.532 UTC, 50 counts</title>
+<path d="M1172.29 302.00 L1172.29 341.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1172.29" cy="302.00" r="6.5" fill="#ffca62"/>
+<text x="1172.29" y="290.00" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">50</text>
+</g>
+<path d="M221.00 417.00 L1330.00 417.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="403.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 2</text>
+<text x="150.00" y="403.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX5</text>
+<g><title>AX5 at 11:58:21.838 UTC, 36 counts</title>
+<path d="M313.55 388.92 L313.55 417.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="313.55" cy="388.92" r="6.5" fill="#ffca62"/>
+<text x="313.55" y="376.92" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">36</text>
+</g>
+<g><title>AX5 at 11:59:16.173 UTC, 35 counts</title>
+<path d="M465.68 389.70 L465.68 417.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="465.68" cy="389.70" r="6.5" fill="#ffca62"/>
+<text x="465.68" y="377.70" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">35</text>
+</g>
+<g><title>AX5 at 12:00:10.509 UTC, 0 counts</title>
+<circle cx="617.83" cy="417.00" r="16" fill="#66e0d5"/>
+<text x="617.83" y="424.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX5 at 12:01:04.844 UTC, 0 counts</title>
+<circle cx="769.96" cy="417.00" r="16" fill="#66e0d5"/>
+<text x="769.96" y="424.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX5 at 12:01:59.180 UTC, 0 counts</title>
+<circle cx="922.10" cy="417.00" r="16" fill="#66e0d5"/>
+<text x="922.10" y="424.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX5 at 12:02:53.516 UTC, 37 counts</title>
+<path d="M1074.24 388.14 L1074.24 417.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1074.24" cy="388.14" r="6.5" fill="#ffca62"/>
+<text x="1074.24" y="376.14" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">37</text>
+</g>
+<g><title>AX5 at 12:03:47.851 UTC, 36 counts</title>
+<path d="M1226.38 388.92 L1226.38 417.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1226.38" cy="388.92" r="6.5" fill="#ffca62"/>
+<text x="1226.38" y="376.92" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">36</text>
+</g>
+<path d="M221.00 493.00 L1330.00 493.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="479.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 3</text>
+<text x="150.00" y="479.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX6</text>
+<g><title>AX6 at 11:58:30.893 UTC, 45 counts</title>
+<path d="M338.90 457.90 L338.90 493.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="338.90" cy="457.90" r="6.5" fill="#ffca62"/>
+<text x="338.90" y="445.90" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">45</text>
+</g>
+<g><title>AX6 at 11:59:25.229 UTC, 45 counts</title>
+<path d="M491.04 457.90 L491.04 493.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="491.04" cy="457.90" r="6.5" fill="#ffca62"/>
+<text x="491.04" y="445.90" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">45</text>
+</g>
+<g><title>AX6 at 12:00:19.565 UTC, 0 counts</title>
+<circle cx="643.18" cy="493.00" r="16" fill="#66e0d5"/>
+<text x="643.18" y="500.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX6 at 12:01:13.900 UTC, 0 counts</title>
+<circle cx="795.32" cy="493.00" r="16" fill="#66e0d5"/>
+<text x="795.32" y="500.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX6 at 12:02:08.236 UTC, 46 counts</title>
+<path d="M947.46 457.12 L947.46 493.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="947.46" cy="457.12" r="6.5" fill="#ffca62"/>
+<text x="947.46" y="445.12" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">46</text>
+</g>
+<g><title>AX6 at 12:03:02.572 UTC, 46 counts</title>
+<path d="M1099.60 457.12 L1099.60 493.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1099.60" cy="457.12" r="6.5" fill="#ffca62"/>
+<text x="1099.60" y="445.12" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">46</text>
+</g>
+<g><title>AX6 at 12:03:56.907 UTC, 46 counts</title>
+<path d="M1251.74 457.12 L1251.74 493.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1251.74" cy="457.12" r="6.5" fill="#ffca62"/>
+<text x="1251.74" y="445.12" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">46</text>
+</g>
+<path d="M64.00 531.00 L1330.00 531.00" stroke="#30404e" stroke-width="2"/>
+<text x="64.00" y="574.00" font-size="24" fill="#ffca62" font-weight="700" text-anchor="start">APOLLO 15</text>
+<text x="237.00" y="574.00" font-size="24" fill="#f6f1de" font-weight="700" text-anchor="start">Pilot asks about the bubble level</text>
+<text x="1330.00" y="574.00" font-size="22" fill="#b1c2cf" font-weight="400" text-anchor="end">01 Aug 1971   /   17:10:43 UTC</text>
+<path d="M314.00 622.00 L314.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="314.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">−2 min</text>
+<path d="M482.00 622.00 L482.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="482.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">−1 min</text>
+<path d="M650.00 622.00 L650.00 848.00" stroke="#66e0d5" stroke-width="2"/>
+<text x="650.00" y="611.00" font-size="19" fill="#66e0d5" font-weight="400" text-anchor="middle">Radio call</text>
+<path d="M818.00 622.00 L818.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="818.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+1 min</text>
+<path d="M986.00 622.00 L986.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="986.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+2 min</text>
+<path d="M1154.00 622.00 L1154.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="1154.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+3 min</text>
+<path d="M1322.00 622.00 L1322.00 848.00" stroke="#30404e" stroke-width="1"/>
+<text x="1322.00" y="611.00" font-size="19" fill="#b1c2cf" font-weight="400" text-anchor="middle">+4 min</text>
+<path d="M221.00 687.00 L1330.00 687.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="673.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 1</text>
+<text x="150.00" y="673.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX4</text>
+<g><title>AX4 at 17:08:32.853 UTC, 48 counts</title>
+<path d="M285.59 649.56 L285.59 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="285.59" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="285.59" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:09:27.190 UTC, 48 counts</title>
+<path d="M437.73 649.56 L437.73 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="437.73" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="437.73" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:10:21.527 UTC, 48 counts</title>
+<path d="M589.88 649.56 L589.88 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="589.88" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="589.88" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:11:15.863 UTC, 48 counts</title>
+<path d="M742.02 649.56 L742.02 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="742.02" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="742.02" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:12:10.200 UTC, 48 counts</title>
+<path d="M894.16 649.56 L894.16 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="894.16" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="894.16" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:13:04.537 UTC, 48 counts</title>
+<path d="M1046.30 649.56 L1046.30 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1046.30" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="1046.30" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<g><title>AX4 at 17:13:58.874 UTC, 48 counts</title>
+<path d="M1198.45 649.56 L1198.45 687.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1198.45" cy="649.56" r="6.5" fill="#ffca62"/>
+<text x="1198.45" y="637.56" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">48</text>
+</g>
+<path d="M221.00 763.00 L1330.00 763.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="749.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 2</text>
+<text x="150.00" y="749.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX5</text>
+<g><title>AX5 at 17:08:52.173 UTC, 33 counts</title>
+<path d="M339.68 737.26 L339.68 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="339.68" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="339.68" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<g><title>AX5 at 17:09:46.510 UTC, 33 counts</title>
+<path d="M491.83 737.26 L491.83 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="491.83" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="491.83" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<g><title>AX5 at 17:10:40.846 UTC, 1 counts</title>
+<circle cx="643.97" cy="762.22" r="16" fill="#66e0d5"/>
+<text x="643.97" y="769.22" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g><title>AX5 at 17:11:35.183 UTC, 33 counts</title>
+<path d="M796.11 737.26 L796.11 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="796.11" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="796.11" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<g><title>AX5 at 17:12:29.520 UTC, 33 counts</title>
+<path d="M948.26 737.26 L948.26 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="948.26" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="948.26" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<g><title>AX5 at 17:13:23.857 UTC, 33 counts</title>
+<path d="M1100.40 737.26 L1100.40 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1100.40" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="1100.40" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<g><title>AX5 at 17:14:18.194 UTC, 33 counts</title>
+<path d="M1252.54 737.26 L1252.54 763.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1252.54" cy="737.26" r="6.5" fill="#ffca62"/>
+<text x="1252.54" y="725.26" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">33</text>
+</g>
+<path d="M221.00 839.00 L1330.00 839.00" stroke="#30404e" stroke-width="1"/>
+<text x="64.00" y="825.00" font-size="21" fill="#f6f1de" font-weight="700" text-anchor="start">Cell 3</text>
+<text x="150.00" y="825.00" font-size="17" fill="#b1c2cf" font-weight="400" text-anchor="start">AX6</text>
+<g><title>AX6 at 17:09:01.229 UTC, 44 counts</title>
+<path d="M365.04 804.68 L365.04 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="365.04" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="365.04" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<g><title>AX6 at 17:09:55.566 UTC, 44 counts</title>
+<path d="M517.18 804.68 L517.18 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="517.18" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="517.18" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<g><title>AX6 at 17:10:49.903 UTC, 0 counts</title>
+<circle cx="669.33" cy="839.00" r="16" fill="#66e0d5"/>
+<text x="669.33" y="846.00" font-size="21" fill="#101d29" font-weight="700" text-anchor="middle">0</text>
+</g>
+<g><title>AX6 at 17:11:44.239 UTC, 44 counts</title>
+<path d="M821.47 804.68 L821.47 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="821.47" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="821.47" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<g><title>AX6 at 17:12:38.576 UTC, 44 counts</title>
+<path d="M973.61 804.68 L973.61 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="973.61" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="973.61" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<g><title>AX6 at 17:13:32.913 UTC, 44 counts</title>
+<path d="M1125.76 804.68 L1125.76 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1125.76" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="1125.76" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<g><title>AX6 at 17:14:27.250 UTC, 44 counts</title>
+<path d="M1277.90 804.68 L1277.90 839.00" stroke="#967c48" stroke-width="2"/>
+<circle cx="1277.90" cy="804.68" r="6.5" fill="#ffca62"/>
+<text x="1277.90" y="792.68" font-size="18" fill="#f6f1de" font-weight="400" text-anchor="middle">44</text>
+</g>
+<path d="M64.00 878.00 L1330.00 878.00" stroke="#30404e" stroke-width="2"/>
+<text x="64.00" y="916.00" font-size="20" fill="#b1c2cf" font-weight="400" text-anchor="start">Raw counts   /   Zero or one highlighted in teal</text>
+<text x="1330.00" y="916.00" font-size="20" fill="#b1c2cf" font-weight="400" text-anchor="end">JAXA DARTS   +   Apollo Lunar Surface Journal</text>
+</svg>
