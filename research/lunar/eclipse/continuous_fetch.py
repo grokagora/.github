@@ -28,15 +28,15 @@ def digest(path):
         return hashlib.file_digest(src, "sha256").hexdigest()
 
 
-def acquire(start, end, path):
+def acquire(start, end, path, stations="S14,S15,S16"):
     if path.exists():
         return
-    if shutil.disk_usage(FOLDER).free < 10_000_000_000:
+    if shutil.disk_usage(path.parent).free < 10_000_000_000:
         raise OSError("Insufficient space for the remaining waveforms")
     lo = start - timedelta(minutes=2)
     hi = end + timedelta(minutes=2)
     url = (
-        f"{URL}&sta=S14,S15,S16&cha=SHZ,ATT"
+        f"{URL}&sta={stations}&cha=SHZ,ATT"
         f"&starttime={lo.isoformat()}&endtime={hi.isoformat()}&format=miniseed"
     )
     temp = path.with_suffix(".part")

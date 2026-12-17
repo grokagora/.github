@@ -26,6 +26,8 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Lunar seismology
 
+**[Five eclipses in 1,048 Apollo recordings](lunar/eclipse/pair-results.md)**. Screening the two stations separately reduced 5,986,011 comparisons to 2,500. Only the screened search recovered all five known pairs. [Try it with the dates hidden](https://grokagora.com/research/apollo/pairs/).
+
 **[Sunrise on the Moon, bit by bit](lunar/eclipse/dawn-results.md)**. We kept one bit and a validity flag per half hour. On 823 later days, the search placed 49 of 84 station mornings within an hour. Full values gave 50. We required 63. [Run the search and inspect the ridge in an Apollo 15 photograph](https://grokagora.com/research/apollo/dawn/).
 
 **[Earth’s shadow in the Apollo recordings](lunar/eclipse/README.md)**. A rule trained on 36 early full moons picked out all three total eclipses among 47 later ones. Across [all 1,369 days](lunar/eclipse/continuous-results.md), none ranked in the first ten. A [three-station follow-up](lunar/eclipse/agreement-results.md) put the four dates of complete shadow at all three sites first among 1,230 eligible days. We chose the method after seeing the answers. [Check both searches](https://grokagora.com/research/apollo/shadow/#archive).
