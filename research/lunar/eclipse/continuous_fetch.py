@@ -40,23 +40,37 @@ def acquire(start, end, path):
         f"&starttime={lo.isoformat()}&endtime={hi.isoformat()}&format=miniseed"
     )
     temp = path.with_suffix(".part")
-    status = subprocess.check_output(
-        [
-            "curl",
-            "-fsSL",
-            "--retry",
-            "4",
-            "--retry-all-errors",
-            "--max-time",
-            "300",
-            "-o",
-            str(temp),
-            "-w",
-            "%{http_code}",
-            url,
-        ],
-        text=True,
-    )
+    for attempt in range(5):
+        result = subprocess.run(
+            [
+                "curl",
+                "-sSL",
+                "--max-time",
+                "300",
+                "-o",
+                str(temp),
+                "-w",
+                "%{http_code}:%header{retry-after}",
+                url,
+            ],
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+        )
+        status, _, retry = result.stdout.partition(":")
+        if result.returncode == 0 and status in {"200", "204"}:
+            break
+        if status == "429":
+            delay = int(retry.strip() or 3600)
+            print(f"Service quota reached. Waiting {delay} seconds", flush=True)
+            time.sleep(delay + 2)
+            continue
+        if attempt == 4:
+            result.check_returncode()
+            raise ValueError(f"{start.date()} returned HTTP {status}")
+        time.sleep(2**attempt)
+    else:
+        raise RuntimeError("Quota unavailable after five waits. Resume when available.")
     if status not in {"200", "204"} or temp.stat().st_size % 4096:
         raise ValueError(f"Incomplete record for {start} ({status})")
     if status == "200" and not temp.stat().st_size:
