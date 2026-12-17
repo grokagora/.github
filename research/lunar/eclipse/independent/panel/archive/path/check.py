@@ -56,7 +56,9 @@ def check_controls():
     assert {r["tape"] for r in rows("pairs.csv")} == {"pse.a14.1.1", "pse.a15.1.1"}
     assert not rows("matches.csv")
     for band, count in [("all", 18849), ("240-253", 1209)]:
-        data = [r for r in rows("plate.csv") if r["start_band"] == band and Path(r["file"]).name in fresh]
+        data = [
+            r for r in rows("plate.csv") if r["start_band"] == band and Path(r["file"]).name in fresh
+        ]
         assert len(data) == 12 and sum(int(r["pairs"]) for r in data) == count
         assert all(r["gt1"] == "0" for r in data)
     assert [int(r["middle"]) - int(r["previous"]) for r in rows("jumps.csv")] == [3, 7, 4]
@@ -75,16 +77,82 @@ def check_nights():
     later = [r for r in rows("night/nights.csv") if r["site"] == "15" and r["split"] == "test"]
     assert len(later) == 34
     assert isclose(
-        correlation([float(r["centered_dex"]) for r in later], [float(r["prediction_dex"]) for r in later]),
+        correlation(
+            [float(r["centered_dex"]) for r in later], [float(r["prediction_dex"]) for r in later]
+        ),
         0.600754,
         abs_tol=0.000001,
     )
 
 
+def check_sunshield():
+    readings = rows("probes/readings.csv")
+    rejected = [(r["slot"], r["rejection"]) for r in readings if r["rejection"]]
+    assert rejected == [("24", "invalid_hk"), ("25", "bit_error")]
+    scans = [r for r in rows("probes/scans.csv") if r["slot"] == "27"]
+    assert [r["persistent"] for r in scans] == ["0", "1", "0"]
+    assert [r["values"] for r in scans] == ["158 157 157 157", "169 169", "169 171"]
+    hits = [
+        r for r in rows("probes/thermal_hits.csv") if r["event"] == "paired" and int(r["value1"]) <= -2
+    ]
+    assert [(r["utc1"][11:], r["value2"]) for r in hits] == [
+        ("17:10:41.450", "3"),
+        ("17:28:48.185", "4"),
+    ]
+    first, *controls, total = rows("probes/thermal.csv")
+    assert (first["pairs"], first["down_at1"], first["both"]) == ("1580", "2", "2")
+    for field, n in [("pairs", 18805), ("skip_pairs", 18802), ("ge2", 0), ("down_at1", 0)]:
+        assert sum(int(r[field]) for r in controls) == int(total[field]) == n
+    eclipse = rows("probes/steps.csv")[0]
+    assert (eclipse["pairs"], eclipse["down_ge3"]) == ("3727", "0")
+
+
+def check_stations():
+    for field, metric, expected in [
+        ("blocks", "rms", (62, 0.095, 0.615, -0.256)),
+        ("clean_blocks", "clean_rms", (59, 0.063, 0.590, -0.266)),
+    ]:
+        common = {}
+        for r in rows("night/simultaneous.csv"):
+            if int(r[field]) >= 1080:
+                common.setdefault(utc(r), {})[r["station"]] = log(float(r[metric]))
+        dates = [d for d, group in common.items() if len(group) == 3]
+        phase = [
+            cos(2 * pi * (d - datetime(1972, 2, 1)).total_seconds() / (86400 * 365.2422)) for d in dates
+        ]
+        scores = [correlation(phase, [common[d][s] for d in dates]) for s in ("S14", "S15", "S16")]
+        assert (len(dates), *(round(x, 3) for x in scores)) == expected
+        for year in range(1972, 1978):
+            x, y = zip(*[(p, common[d]["S15"]) for d, p in zip(dates, phase) if d.year == year])
+            assert correlation(x, y) > 0
+    for sensor, n, score in [("TC11", 40, 0.003), ("TC21", 39, 0.005)]:
+        matched = [r for r in rows("night/matched.csv") if r["temperature_k"] and r["sensor"] == sensor]
+        assert len(matched) == n
+        x, y = zip(*[(float(r["temperature_k"]), log(float(r["rms"]))) for r in matched])
+        assert round(correlation(x, y), 3) == score
+
+
+def check_calibration():
+    gain = rows("night/gain.csv")
+    assert len(gain) == 76 and all(0 <= float(r["median4"]) <= 0o25 for r in gain)
+    assert [sum(int(r[k]) for r in gain) for k in ("n4", "db0", "cmd067")] == [26746, 26744, 0]
+    pulses = rows("night/pulses.csv")
+    assert len(pulses) == 23 and all(
+        (float(r["signed_median5"]) > 0) == (r["sp_after"] == "on") for r in pulses
+    )
+    band = rows("night/band.csv")
+    assert len(band) == 57 and all(min(int(r["n1"]), int(r["n2"])) >= 70 for r in band)
+    ratios = [float(r["on_off"]) for r in rows("night/switches.csv") if r["on_off"]]
+    assert (len(ratios), sum(x > 1 for x in ratios), round(median(ratios), 4)) == (63, 34, 1.0133)
+
+
 if __name__ == "__main__":
     check_visit()
     check_controls()
+    check_sunshield()
     check_nights()
+    check_stations()
+    check_calibration()
     print(
-        "Verified the magnetic and solar timing, orbit, daylight controls, plate intervals and lunar nights"
+        "Verified the station visits, orbit, solar and thermal controls, lunar nights and calibration checks"
     )

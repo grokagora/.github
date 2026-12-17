@@ -14,12 +14,14 @@ CACHE = HERE / ".raw"
 URL = "https://service.iris.edu/fdsnws/dataselect/1/query?net=XA&sta=S15&cha=SHZ"
 
 
-def fetch(t):
-    path = CACHE / f"{t:%Y-%j}.mseed"
+def fetch(t, station="S15"):
+    prefix = "" if station == "S15" else f"{station}-"
+    path = CACHE / f"{prefix}{t:%Y-%j}.mseed"
     if path.exists():
         return path
     radius = timedelta(hours=3)
-    url = f"{URL}&starttime={(t - radius).isoformat()}&endtime={(t + radius).isoformat()}&format=miniseed"
+    base = URL.replace("S15", station)
+    url = f"{base}&starttime={(t - radius).isoformat()}&endtime={(t + radius).isoformat()}&format=miniseed"
     tmp = path.with_suffix(".part")
     subprocess.run(["curl", "-fsSL", "--max-time", "90", "--retry", "3", url, "-o", tmp], check=True)
     if tmp.stat().st_size % 4096:
@@ -28,21 +30,29 @@ def fetch(t):
     return path
 
 
-def measure(path):
+def fluctuations(stream, station):
     complete = 0
-    rms = []
-    if path.stat().st_size:
-        for trace in read(str(path), format="MSEED"):
-            if trace.stats.station != "S15" or trace.stats.channel != "SHZ":
-                raise ValueError(trace.id)
-            blocks = trace.data[: len(trace.data) // 530 * 530].reshape(-1, 530)
-            valid = blocks != -1
-            complete += int(np.sum(np.all(valid, axis=1) & (np.ptp(blocks, axis=1) > 0)))
-            adjacent = valid[:, 1:] & valid[:, :-1]
-            n = adjacent.sum(axis=1)
-            squares = np.sum(np.diff(blocks.astype(float), axis=1) ** 2, axis=1, where=adjacent)
-            keep = (n >= 390) & (squares > 0)
-            rms.extend(np.sqrt(squares[keep] / n[keep]))
+    rms, clean = [], []
+    for tr in stream:
+        if (tr.stats.station, tr.stats.channel, tr.stats.sampling_rate) != (station, "SHZ", 53):
+            raise ValueError(f"Unexpected data {tr.id}")
+        blocks = tr.data[: len(tr) // 530 * 530].reshape(-1, 530)
+        valid = blocks != -1
+        complete += int(np.sum(np.all(valid, axis=1) & (np.ptp(blocks, axis=1) > 0)))
+        adjacent = valid[:, 1:] & valid[:, :-1]
+        d = np.where(adjacent, np.diff(blocks.astype(float), axis=1), 0)
+        n = adjacent.sum(axis=1)
+        peak = np.max(abs(d), axis=1)
+        keep = (n >= 390) & (peak > 0)
+        values = np.sqrt((d[keep] ** 2).sum(axis=1) / n[keep])
+        rms.extend(values)
+        clean.extend(values[peak[keep] <= 8])
+    return complete, rms, clean
+
+
+def measure(path):
+    stream = read(str(path), format="MSEED") if path.stat().st_size else []
+    complete, rms, _ = fluctuations(stream, "S15")
     return complete, len(rms), round(float(np.median(rms)), 9) if rms else None
 
 
