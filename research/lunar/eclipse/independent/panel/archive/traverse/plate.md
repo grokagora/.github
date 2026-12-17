@@ -1,0 +1,5 @@
+# Does the plate do this when no one is there?
+
+Apollo 15's AX2 thermistor counts just stepped up 3 then 7 during the first visit and 4 during the second. These are the only upward steps above one over a nominal sampling interval on the first tape. This was found after testing the light channels. An increase may mean cooling. No conversion to temperature is assumed. The second visit includes a bit error five frames before the AX2 reading.
+
+Compare all valid pairs 53–56 seconds apart on the next three returns to approximately the same lunar morning. Center a 24-hour window one, two and three mean synodic months (29.530588 days) from August 1, 1971 17:10:43 UTC. Compare against all such pairs on the first tape. Count single rises of at least four, two successive steps totaling at least ten, and all excursions greater than one. Also check the light rule on one-minute starts with baseline support. Report usable samples, saturation, noise and gaps. Solar angle and instrument temperature can differ between months. There is no assumption of uniform coverage or independent trials.
