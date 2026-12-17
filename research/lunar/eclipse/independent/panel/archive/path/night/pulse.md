@@ -1,0 +1,7 @@
+# Do calibration pulses change with the annual signal?
+
+An initial inspection of state changes inside the midnight records suggested a larger response in February 1974 than that summer. Some changes lack a matching ground command. Before measuring the larger command-based sample, we choose the following check.
+
+Use the Apollo 15 command supplement, PSE and work tapes. Keep command 3, accepted, with both date and data flags clear. For each of the 76 midnights select the nearest adjacent pair 20 to 120 seconds apart by its midpoint, within 48 hours. Use the original short-period counts within 10 seconds either side of each command. Ignore missing samples. Measure the largest absolute departure from the local median and the root sum of squares around that peak within ±1 second. Require both peaks to exceed 40 counts, be opposite in direction and have at least 75% of the nominal samples within the shorter window. Report coverage and omissions.
+
+Compare the pair mean of each measure with the February cosine and with the original fluctuation, on log scales for positive measurements. Divide the latter by each calibration measure in turn. Use the same dates for each comparison. A roughly proportional change in test response could account for the overall cycle. A stable response or a small change would leave a large cycle unexplained. A step injection and ambient noise have different spectra and pass through different parts of the instrument. A ratio is a sensitivity test, not a physical correction.
