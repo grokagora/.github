@@ -1,0 +1,7 @@
+# Do other radio calls show the same short-period pause?
+
+We have already found a pair of short-period dips in two unequal intervals. The first runs for 20 seconds from 17:10:43 UTC and the second for 36 seconds from 17:28:30. This was exploratory. The centered ten-second test failed. We know the full motion record and the radio times. We have yet to rank the other calls.
+
+Use all time-stamped pilot, commander and Houston speech starts on the same [journal page](https://apollojournals.org/alsj/a15/a15.heatflow2.html), without selecting for subject or audibility. Report the two ratios separately among pilot starts and all starts. Compare each duration at each start, from the median successive-change RMS in the short-period channel divided by the smaller median in equal windows immediately before and after. Require 80% coverage and no short-period gain change across the three intervals.
+
+Give every call the same freedom to choose a duration from 10 to 45 seconds in whole seconds. Report the lowest ratio and the median ratio over that grid at each start, then repeat excluding other starts within 60 seconds of either target. Also let every paired placement within Station 8 optimize the two durations independently at fixed 1,067-second separation. Require coverage at all widths for the optimization comparison. The ranks are descriptive. Overlapping speech, movement by both people and the earlier choices of calls, measurements and time range prevent a blind test.
