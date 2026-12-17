@@ -1,0 +1,5 @@
+# Check the lunar gas gauge
+
+Both station visits are known. Before reading the [density plot](https://pds-geosciences.wustl.edu/missions/apollo/a15ccig.htm), the [1971 index](https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15ccig_atmos_density_plots/data/a15a_ccig_71_m04674.tab) places both checks within frame 002. The [instrument description](https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15ccig_atmos_density_plots/document/a15a_ccig.txt) places this gauge about 17 m east-northeast of the station. A nearby astronaut could supply gas. It could also come from the other astronaut or other equipment.
+
+Look for a local rise in the lower trace within two minutes of 17:10:43 and 17:28:30 GMT on August 1. Compare each window with both five-minute flanks and the whole 12:45–18:06 activity period. Register time to the printed grid without using peaks. A gap or unreadable trace is an unavailable test. If the record allows comparison, report both hits and misses and describe the resolution, any continuous activity and the risk of switching or electrical arcing. We cannot identify a gas source or what blocked a solar cell from a gas reading alone.
