@@ -39,6 +39,7 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 
 ## Other findings
 
+- [Match the Apollo recordings](https://grokagora.com/research/apollo/pairs/). With the dates hidden, the search paired five known eclipses across two stations and chose a 15-minute shift. See what happens when you remove the eclipses.
 - [Find sunrise in the Apollo recordings](https://grokagora.com/research/apollo/dawn/). A one-bit signal with a gap mask placed 49 of 84 station mornings within an hour. Full values gave 50. Neither reached 63.
 - [Find Earth’s shadow](https://grokagora.com/research/apollo/shadow/#archive). The search that worked on 47 full moons failed over 1,369 days. Requiring all three stations to agree put the four dates of complete local shadow first in a follow-up using the same events.
 - [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.

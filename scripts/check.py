@@ -173,9 +173,12 @@ def check_studies():
         subprocess.run([sys.executable, "-I", ROOT / "research/lunar" / study / "check.py"], check=True)
     eclipse = ROOT / "research/lunar/eclipse"
     for script in ("verify_days.py", "verify_dawn.py", "check_skyline.py",
-                   "verify_agreement.py", "audit_agreement.py"):
+                   "verify_agreement.py", "audit_agreement.py", "verify_transit.py",
+                   "verify_clip_match.py", "verify_offsets.py"):
         subprocess.run([sys.executable, "-I", eclipse / script], check=True)
-    for script in ("review_days.py", "compare_dawn.py", "breakdown.py", "local_shadow.py"):
+    subprocess.run([sys.executable, "-BS", eclipse / "verify_shortlist.py"], check=True)
+    for script in ("review_days.py", "compare_dawn.py", "breakdown.py", "local_shadow.py",
+                   "transit.py", "dropouts.py"):
         subprocess.run([sys.executable, "-BS", eclipse / script, "--check"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
