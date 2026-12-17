@@ -1,0 +1,10 @@
+# Hide the center of the recording
+
+The [12-hour test](forecast.md) selected the three global totals first, followed by June 4, 1974. The adjacent-reading control did equally well. Both relied on the same strong hint, the time of full moon. Can the two frozen methods still do this if we conceal that time in three days of data?
+
+This is a tougher follow-up on the same 47 dates, not a second set of eclipses. Their original centers have been scored. The extra surrounding recordings have not been ranked. Freeze this test before fetching them.
+
+* For each of the 47 full moons, take a continuous 72 h clip. Put the full moon 12 h plus a pseudorandom offset from 0 to 48 h into that clip. Compute the offset by interpreting SHA-256 of the ASCII ISO full moon date (YYYY-MM-DD) as an unsigned big-endian integer modulo 2,881 minutes. Align the short-period records and abnormally long gaps as before. Do not pass absolute times, dates or offset to either reader.
+* Split each clip into 144 half-hours from its own beginning. Sweep the original 12 h rule over every possible contiguous 24-bin slice (121 positions). Use the same station eligibility in each slice, with two or more stations required. Rank each clip by its strongest score. Take the earliest in case of an exact tie. Apply the same rules to both sparse controls. Keep the original 30 s sampling phase and 8 decimal places. No re-training or use of the narrower score.
+* Report global total ranks, the June 4 rank, all false positives and the time difference from the independent NASA maximum for those four. For the retrieval task require all four among the top five. For timing require at least three of those four centers within ±30 minutes. The time comparison is separate from the rank comparison. Show the effect of knowing only the 72 h midpoint. Never replace a missing date. Clocks or gaps could still give indirect hints.
+* These clips sample regions near full moon. This is not a continuous whole-mission search. Time slicing magnifies false alarms. New archive downloads and alignment still incur a cost.
