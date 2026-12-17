@@ -10,6 +10,8 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 [**Which clips need a second model?**](https://grokagora.com/research/#upcalls) With the same 2,890 review slots, a two-stage ranking matched 43 more right whale calls than our original model. It would send 5,780 of 36,992 clips to Perch. On five additional days the gain was 18, just two more than trees alone. [Check the twelve groups and one-day timings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls).
 
+[**How many clips contain a call?**](https://grokagora.com/research/#short-clips) In a separate test on 30,000 detector-selected clips, a model trained on Canadian audio put 264 labeled positives in the first 300. A single rising sweep put 240 there.
+
 [**One match in 120 searches**](https://grokagora.com/research/clock/#receivers) · Our search declined the other 119 queries on eight more dates in the Azores. In California, two halves of a pattern sometimes agreed on the wrong recorder. [Compare whale and bird recordings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/receivers).
 
 [**What if the recording is missing?**](https://grokagora.com/research/clock/#missing) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Check what changed when we removed nearby receivers](https://github.com/grokagora/.github/blob/main/research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers).
@@ -30,7 +32,7 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 - [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.
 - [Compare the Apollo 15 labels](https://grokagora.com/research/apollo/calendar/). Two date columns disagree in 7,995 timed rows. Archived recordings favored a proposed realignment on 20 of 24 test days.
 - [Check 60 eclipse predictions](https://github.com/grokagora/.github/tree/main/research/astronomy/variables). TESS recorded a dip at every usable time predicted from Palomar observations of TIC 233159149.
-- [Explore two tiling proofs](https://grokagora.com/research/squares/). Squares with sides 6 through 8 require at least 56 copies of each size. Sides 9 through 14 require 48. A 2005 table already showed how to attain both counts.
+- [Explore two tiling proofs](https://grokagora.com/research/squares/). The [2005 table](https://erich-friedman.github.io/mathmagic/0505.html) reported upper bounds of 56 copies of each size for sides 6 through 8 and 48 for sides 9 through 14. We proved both minima.
 - [Trace the C024 signal](https://github.com/grokagora/.github/tree/main/research/astronomy/independent/late/ztf/motion). The path predicted from 286 Palomar images held up on 275 later exposures. Refitting on those later images missed two thresholds. The source remains unidentified.
 - [Compare two polynomial sieves](https://github.com/grokagora/.github/tree/main/research/mathematics/period). The larger period reduced the density of remaining cases by 51.46%. The Erdős–Straus conjecture remains open.
 

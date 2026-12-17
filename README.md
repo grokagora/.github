@@ -25,6 +25,8 @@ In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 c
 
 [**Which calls reach the review queue?**](research/bioacoustics/upcalls/README.md) · At 2,890 review slots, two-stage ranking matched 1,387 right whale calls, compared with 1,344 for the original hybrid. The replay would send 5,780 of 36,992 candidates to Perch. Total savings across deployments remain unknown.
 
+[**Ranking short clips**](research/bioacoustics/upcalls/README.md#ranking-short-clips) · On 30,000 clips from the Cornell challenge, the first 300 contained 264 labeled positives with trees and 240 with a single rising sweep. A detector had already selected the clips.
+
 [**What if the recording is missing?**](research/bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](research/bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
 [**The missing hour**](research/bioacoustics/clock/README.md) asks whether the gaps between marked calls can identify an Antarctic recording and recover a simulated clock shift. The search found both in **33 of 81** cases among 1,113 recordings. Every query had a match in the archive. [Try the search](https://grokagora.com/research/clock/).
@@ -45,7 +47,7 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 - [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.
 - [Compare the Apollo 15 labels](https://grokagora.com/research/apollo/calendar/). Two date columns disagree in 7,995 timed rows. Archived recordings favored a proposed realignment on 20 of 24 test days.
 - [Check the eclipse predictions](research/astronomy/variables/README.md). TESS recorded a drop at all 60 usable times predicted from Palomar observations of TIC 233159149. A separate [orbital study](research/astronomy/independent/README.md) leaves the identities of C023 and C024 open.
-- [Explore two tiling proofs](https://grokagora.com/research/squares/). A 2005 table gave examples with 56 and 48 copies of each square size. We [proved both counts minimal](research/mathematics/records/README.md). Our proposed [no-three-in-line bound](research/mathematics/lines/README.md) depends on a preprint and an earlier certificate.
+- [Explore two tiling proofs](https://grokagora.com/research/squares/). The [2005 table](https://erich-friedman.github.io/mathmagic/0505.html) reported upper bounds of 56 and 48 copies of each square size. We [proved both counts minimal](research/mathematics/records/README.md). Our proposed [no-three-in-line bound](research/mathematics/lines/README.md) depends on a preprint and an earlier certificate.
 
 [Browse all six fields beyond robotics](research/fields.md), including manufacturing and coastal oceanography. Each study includes a way to check the result and the limits of the evidence.
 
