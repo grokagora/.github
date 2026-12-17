@@ -4,7 +4,7 @@
 
 For the same 2,890 review slots, a two-stage ranking matched **1,387 of 3,228 reference calls**, up from **1,344** with our original ranking. A tree model narrowed the list before the hybrid ranked the remaining clips using a more expensive audio model, Perch. The shorter list would require **84.4% fewer Perch evaluations**. The tree model still had to score every candidate.
 
-[Counts by recording group](groups.csv) · [Single-day timings](brunswick.csv) · [Check the totals](verify.py) · [Other acoustic studies](../README.md)
+[Counts by recording group](groups.csv) · [Single-day timings](brunswick.csv) · [Short-clip rankings](clips.csv) · [Check the totals](verify.py) · [Other acoustic studies](../README.md)
 
 ## What changed at the same review budget?
 
@@ -65,6 +65,40 @@ The hybrid used three CPU threads and batches of 32. The trees used three worker
 
 The archive teams supplied the reference annotations. We specified the shortlist and ranking rule. The models scored clips. The experiment does not establish that AI invented the procedure. We did not measure the cost of discovering and tuning it, so we cannot estimate how many uses would recover those costs.
 
+## Ranking short clips
+
+**Added 17 December 2026.** A separate experiment asked which clips a reviewer should hear first when a detector has already chosen the candidates. We trained on Canadian examples and used the Cornell challenge training release as an external test. Its 30,000 two-second clips include 7,027 labeled positives. The tree model placed **264 positives in the first 300**. A single rising sweep placed 240 there. The 103-sweep filter placed 209.
+
+These rankings address a different question from the recording search above. Every method sees the same clips. A positive is a labeled clip. Multiple clips may represent related sounds. Calls that the original detector missed are outside the evaluation.
+
+### Does the result depend on the review budget?
+
+The primary comparison used **average precision** across the entire ranking. It weights precision at each score threshold by the increase in recall. We tested whether trees beat the 103-sweep filter on all three sets, both before and after removing repeated waveforms. The scores were fixed before grading. Higher precision across a ranking need not help at a specific cutoff.
+
+| Evaluation set | Positive clips / total | Single sweep | 103 sweeps | Logistic regression | Trees |
+|---|---:|---:|---:|---:|---:|
+| Canadian buoy, 2019 | 56 / 306 | 0.9258 | 0.9335 | 0.9334 | 0.9706 |
+| Canadian mooring, 2018 | 341 / 579 | 0.9276 | 0.9377 | 0.9495 | 0.9644 |
+| Cornell | 7,027 / 30,000 | 0.6381 | 0.6401 | 0.6597 | 0.7214 |
+| Cornell, unique waveforms | 7,021 / 29,361 | 0.6390 | 0.6400 | 0.6597 | 0.7216 |
+
+The tree ranking passed that test. When we limited review to the top 1% of clips, rounded up, the four methods in the table tied on both Canadian sets. All four selected four positives in four slots on the buoy and six in six on the mooring.
+
+| Cornell review queue | Slots | Single sweep | 103 sweeps | Logistic regression | Trees |
+|---|---:|---:|---:|---:|---:|
+| All clips | 300 | 240 | 209 | 226 | 264 |
+| Unique waveforms | 294 | 235 | 203 | 222 | 259 |
+
+A single sweep was the strongest of the simpler methods at the 300-clip cutoff. It beat 103 sweeps there despite having slightly lower average precision. The [complete table](clips.csv) also includes a falling sweep control and the difference between the rising and falling scores.
+
+### How we tested it
+
+We specified the acoustic paths, features, training split and comparisons. A logistic model used three acoustic scores. An ensemble of 256 extremely randomized trees learned from 415 features on 5,071 distinct training waveforms. The Canadian validation clips were three seconds long. We found no full-waveform matches between training and evaluation after resampling and normalization. Hashes cannot exclude partial overlap or dependence within a deployment.
+
+The first grading attempt stopped on one buoy clip with no validation label. We excluded that clip and kept the scores fixed. Two pairs of duplicate training waveforms had conflicting labels. Removing both groups and retraining gave 263 positives in the Cornell top 300. Removing 639 repeat waveforms from the Cornell evaluation alone left 259 positives in 294 slots with the original trees.
+
+An independent recount from saved scores and source labels reproduced the queue counts and average precision for all 36 rows. The [aggregate checker](verify.py) checks budgets, the direction of the comparisons and the two tables above. Recomputing average precision itself requires the individual rankings and labels. These figures measure ranking quality. Training cost, discovery cost, cost per new clip and performance on a fresh continuous deployment remain unknown.
+
 ## Check the evidence
 
 Run this command from the repository root with Python 3.12. It uses only the standard library.
@@ -82,3 +116,5 @@ A separate calculation using the archived candidate scores and reference times r
 The [Gulf of St. Lawrence archive](https://doi.org/10.20383/101.0241) supplies Canadian recordings and annotations. Its [catalog entry](https://catalogue.cioosatlantic.ca/en/dataset/ca-cioos_d081aca2-ec02-4063-9cd9-29dd3e1f1a05) describes the collection and license. We used resampled audio and report derived counts.
 
 The US recordings come from NOAA's Northeast Fisheries Science Center [DCLDE 2013 archive](https://doi.org/10.25921/zaea-1s39) and [eight additional days](https://doi.org/10.25921/2c09-ng58). The [NOAA annotation guide](https://www.fisheries.noaa.gov/resource/data/noaa-nefsc-north-atlantic-right-whale-acoustic-data-and-annotations) explains the distinction between definite and possible detections.
+
+For the external clip test we used the [Cornell challenge release](https://huggingface.co/datasets/monster-monash/CornellWhaleChallenge/tree/3c729eb1f30903121d8d3386d09d13d810cc0aa1). The [benchmark description](https://pmc.ncbi.nlm.nih.gov/articles/PMC6969184/) explains how the clips were selected. The Canadian clips come from the Gulf of St. Lawrence archive linked above.

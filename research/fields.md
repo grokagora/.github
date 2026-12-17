@@ -10,6 +10,8 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 [**Which calls reach the review queue?**](bioacoustics/upcalls/README.md) · At 2,890 review slots, two-stage ranking matched 1,387 right whale calls, compared with 1,344 for the original hybrid. The replay would send 5,780 of 36,992 candidates to Perch. Total savings across deployments remain unknown.
 
+[**Ranking short clips**](bioacoustics/upcalls/README.md#ranking-short-clips) · On 30,000 clips from the Cornell challenge, the first 300 contained 264 labeled positives with trees and 240 with a single rising sweep. A detector had already selected the clips.
+
 [**What if the recording is missing?**](bioacoustics/clock/transfer/README.md) We searched 2,241 hours of audio from three oceans using the timing of fin whale calls. Requiring two halves of each pattern to agree gave **83 exact matches**, 178 declines and no wrong answers. When we removed the correct recording for each query, one false match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid. [Withholding simultaneous receivers](bioacoustics/clock/transfer/README.md#withholding-nearby-receivers) removed that false match, but withholding an entire archive produced another on one of three splits.
 
 **[The missing hour](bioacoustics/clock/README.md).** We removed recording names and shifted 81 lists of marked fin whale calls. We searched 1,113 Antarctic recordings and recovered both the recording and simulated shift in **33/81** cases. The search succeeded for 31 of 44 patterns with at least 20 marked clips and none of 23 with one to four. Every pattern had a known match. [Try all 81 searches](https://grokagora.com/research/clock/).
@@ -46,7 +48,7 @@ In a separate [869-day search](lunar/replication/five/gap/README.md), two signal
 
 ## Mathematics
 
-**[Two square tilings](mathematics/records/README.md).** A 2005 table showed how to tile a rectangle with 56 copies each of squares with sides 6, 7 and 8, and another with 48 copies each for sides 9 through 14. We proved both minima. [Try smaller rectangles](https://grokagora.com/research/squares/).
+**[Two square tilings](mathematics/records/README.md).** The [2005 table](https://erich-friedman.github.io/mathmagic/0505.html) reported upper bounds of 56 copies of each size for sides 6 through 8 and 48 for sides 9 through 14. Only the first entry linked to a tiling. We constructed a [tiling for the second](mathematics/records/nine.md) and proved both minima. [Try smaller rectangles](https://grokagora.com/research/squares/).
 
 Our proposed [301-stage finish](mathematics/lines/README.md) for the no-three-in-line puzzle depends on a preprint and an earlier certificate. It awaits external review.
 

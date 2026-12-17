@@ -24,8 +24,55 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_clips(report):
+    sets = {
+        ("buoy", "all"): ("Canadian buoy, 2019", 306, 56),
+        ("mooring", "all"): ("Canadian mooring, 2018", 579, 341),
+        ("cornell", "all"): ("Cornell", 30000, 7027),
+        ("cornell", "unique"): ("Cornell, unique waveforms", 29361, 7021),
+    }
+    methods = ("single", "rising", "logistic", "forest")
+    rows = defaultdict(dict)
+    for row in table("clips.csv"):
+        key = row["collection"], row["sample"]
+        group, sample = key
+        require(sample in {"all", "unique"}, f"Unexpected sample {key}")
+        source = key if group == "cornell" else (group, "all")
+        _, total, positives = sets[source]
+        method = row["method"]
+        require(method not in rows[key], f"Duplicate clip ranking {key} {method}")
+        require(int(row["clips"]) == total and int(row["positive"]) == positives,
+                f"Check clip population {key}")
+        slots = (total + 99) // 100
+        hits = int(row["positive_in_queue"])
+        ap = Decimal(row["average_precision"])
+        require(int(row["slots"]) == slots and 0 <= hits <= min(slots, positives),
+                f"Invalid clip queue {key} {method}")
+        require(0 <= ap <= 1, f"Invalid average precision {key} {method}")
+        rows[key][method] = ap, hits
+
+    require(len(rows) == 6, "Expected three sets before and after deduplication")
+    for key, scores in rows.items():
+        require(set(scores) == {*methods, "falling", "margin"}, f"Check methods {key}")
+        require(scores["forest"][0] > scores["rising"][0], f"Check primary comparison {key}")
+    for group in ("buoy", "mooring"):
+        require(rows[group, "all"] == rows[group, "unique"], f"Check repeats in {group}")
+        slots = (sets[group, "all"][1] + 99) // 100
+        require(all(rows[group, "all"][k][1] == slots for k in methods), f"Check ties in {group}")
+    for key, (name, total, positives) in sets.items():
+        precision = " | ".join(f"{rows[key][k][0]:.4f}" for k in methods)
+        require(f"| {name} | {positives:,} / {total:,} | {precision} |" in report,
+                f"Check precision table for {name}")
+    for sample, label in (("all", "All clips"), ("unique", "Unique waveforms")):
+        scores = rows["cornell", sample]
+        slots = (sets["cornell", sample][1] + 99) // 100
+        counts = " | ".join(str(scores[k][1]) for k in methods)
+        require(f"| {label} | {slots} | {counts} |" in report, f"Check queue for {label}")
+
+
 def check():
     report = (ROOT / "README.md").read_text(encoding="utf-8")
+    check_clips(report)
     totals = defaultdict(Counter)
     stages = defaultdict(Counter)
     gains = {}
@@ -136,7 +183,7 @@ def check():
         require(line in report, f"Check timing row {line}")
     require(measured == {"hybrid", "trees", "two_stage"}, "Check timing methods")
     print(
-        "Verified 12 groups at three tolerances, equal review budgets and Brunswick timing summaries."
+        "Verified 12 groups at three tolerances, Brunswick timings and 36 short-clip rankings."
     )
 
 
