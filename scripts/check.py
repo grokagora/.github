@@ -180,6 +180,10 @@ def check_studies():
     for script in ("review_days.py", "compare_dawn.py", "breakdown.py", "local_shadow.py",
                    "transit.py", "dropouts.py"):
         subprocess.run([sys.executable, "-BS", eclipse / script, "--check"], check=True)
+    independent = eclipse / "independent"
+    for script in ("shield.py", "optical.py"):
+        subprocess.run([sys.executable, "-BS", independent / script, "--check"], check=True)
+    subprocess.run([sys.executable, "-I", independent / "verify_optical.py"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",
                    "transfer/neighbors/verify.py", "families/check.py", "five/check.py",

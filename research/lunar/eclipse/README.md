@@ -1,5 +1,7 @@
 # Finding Earth's shadow in Apollo seismic recordings
 
+[Finding Apollo with five eclipses](independent/README.md). Solar cells recorded the shadow independently of the vibrations. The times placed Apollo 12 and Apollo 15 within 73 and 77 km of their known locations. [Run the fit](https://grokagora.com/research/apollo/locate/).
+
 [Match five eclipses without the dates](pair-results.md). A follow-up using two independent lists of 524 recordings recovered the five known pairs and a common 15-minute shift. [Run it yourself](https://grokagora.com/research/apollo/pairs/).
 
 **Two readings per minute per station were enough to pick out all three total eclipses among 47 full moons.** A method selected on earlier recordings placed the three totals first, second and third. It did so again when we hid each full moon inside three days of data. In that harder search, the peaks were within 16 minutes of the times in [NASA's eclipse tables](https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade1971.html). The rule missed our wider target for a fourth, partial eclipse.
