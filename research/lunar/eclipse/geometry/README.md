@@ -12,6 +12,8 @@ On **June 4, 1974**, a globally partial eclipse, Earth completely covered the so
 
 On July 26, 1972 the Sun disappeared at Apollo 14 and 16 but reached only 83.7% coverage at Apollo 15. On January 18, 1973, a globally penumbral eclipse, Apollo 15 reached 54.9% coverage. On July 15, 1973 none of the four sites saw any part of the solar disk covered.
 
+The [level horizon](horizon.md), [terrain profiles](terrain.md) and [fit to a 1971 photograph](register.md) address the separate question of local sunrise.
+
 ## Files
 
 * [contacts.csv](contacts.csv) lists 16 eclipses at S12, S14, S15 and S16. The date and type refer to NASA's global event. T means total, P partial, N penumbral. Times give local first and last disk contact, both 50% crossings, entry and exit from complete occultation, and a time of maximum coverage. During complete occultation the peak time is one representative instant near closest alignment. Blanks mean the corresponding level was never reached. A zero in `deployed` marks a calculation for a location before installation. A one does not guarantee telemetry.

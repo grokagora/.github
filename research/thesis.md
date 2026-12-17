@@ -32,6 +32,12 @@ In the [Apollo experiment](lunar/eclipse/README.md), the AI specified a search o
 
 We then hid the full-moon times in three-day recordings from those same dates. The selected rule needed three recordings under review to include all three totals. The adjacent one needed seven. Neither passed our four-in-five requirement that also included a partial eclipse. The common work of acquiring and aligning the records dominates computation. The smaller number of amplitudes alone would greatly overstate the saving.
 
+The [full calendar](lunar/eclipse/continuous-results.md) exposed false matches. The totals ranked 15th, 16th and 55th. Trying twelve variants on these data revealed how much changes if all three instruments must agree. We chose a [three-site rule](lunar/eclipse/agreement-results.md) after seeing the answers. On 618 earlier eligible days the fixed cutoff gave no false alarms. Stopping as soon as one station failed saved 65% of the spectral calculations with identical decisions. There were no new positive examples. The shortcut is a simple property of taking a minimum. This measures a saving for a fixed decision, leaving the much harder question of finding a genuinely new method open.
+
+## Keeping one bit per half hour
+
+For a different task we asked whether the AI could discard most of each measurement and still tell when morning came. A [pattern search](lunar/eclipse/dawn-results.md) chose the measurement, threshold and timing rule at each Apollo site. We fixed those rules before testing 823 later days. One bit per measurement placed 49 of 84 mornings within an hour, compared with 50 for full values. The one-bit stream including gap masks and parameters took 40,538 bytes against 496,590. Both missed the 63-hit target. They overlapped on only 40 hits. The smaller representation is useful for this replay, but we have yet to demonstrate equal performance or lower total cost on a new deployment.
+
 ## How we would test a new method
 
 1. **Define success before the search.** Choose a strong human-designed method, a target level of performance, a resource to measure and limits on what can get worse. Reserve unfamiliar cases for an independent test.

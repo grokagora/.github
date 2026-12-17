@@ -1,6 +1,8 @@
 # Can timing pick out a recurring moonquake source?
 
-**[Earth’s shadow in the Apollo recordings](eclipse/README.md)**. A rule trained on 36 early full moons picked out all three total eclipses among 47 later ones. In three-day recordings with the full-moon time hidden, the three peaks came within 16 minutes of maximum. The fourth target, a globally partial eclipse that completely shaded the three sites, ranked eighth. [Try the search](https://grokagora.com/research/apollo/shadow/).
+**[Sunrise on the Moon, bit by bit](eclipse/dawn-results.md)**. We kept one bit and a validity flag per half hour. On 823 later days, the search placed 49 of 84 station mornings within an hour. Full values gave 50. We required 63. [Run the search and inspect the ridge in an Apollo 15 photograph](https://grokagora.com/research/apollo/dawn/).
+
+**[Earth’s shadow in the Apollo recordings](eclipse/README.md)**. A rule trained on 36 early full moons picked out all three total eclipses among 47 later ones. Across [all 1,369 days](eclipse/continuous-results.md), none ranked in the first ten. A [three-station follow-up](eclipse/agreement-results.md) put the four dates of complete shadow at all three sites first among 1,230 eligible days. We chose the method after seeing the answers. [Check both searches](https://grokagora.com/research/apollo/shadow/#archive).
 
 **[A third A74 candidate](replication/five/short/README.md)** on 28 April 1977 passed checks at five Apollo sites. A [rise-time prediction](replication/five/physical/README.md) failed. [Listen to April and March](https://grokagora.com/research/apollo/).
 
