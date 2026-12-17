@@ -24,6 +24,7 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## From Apollo tapes to square tilings
 
+- [Find Earth’s shadow in the Apollo tapes](https://grokagora.com/research/apollo/shadow/). Two readings per minute per station picked out all three total eclipses among 47 full moons. Hiding the times inside three-day recordings left the three at the top. A partial eclipse missed our wider target.
 - [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.
 - [Compare the Apollo 15 labels](https://grokagora.com/research/apollo/calendar/). Two date columns disagree in 7,995 timed rows. Archived recordings favored a proposed realignment on 20 of 24 test days.
 - [Check 60 eclipse predictions](https://github.com/grokagora/.github/tree/main/research/astronomy/variables). TESS recorded a dip at every usable time predicted from Palomar observations of TIC 233159149.

@@ -26,6 +26,12 @@ A [right whale study](bioacoustics/upcalls/README.md) tests that distinction out
 
 The archive teams supplied the recordings and annotations. Separate computations checked the rankings and counts. We have no record establishing that AI independently devised the ranking procedure. A stronger claim needs a documented proposal and a comparison against the best alternative on previously unseen deployments.
 
+## Searching for Earth’s shadow
+
+In the [Apollo experiment](lunar/eclipse/README.md), the AI specified a search over 5,670 ways to compare pairs of readings. The program selected a separation of 51 samples on 36 early full moons. At two readings per minute per site, it picked out all three total eclipses among 47 later full moons. Using adjacent readings did just as well when the recordings were centered on full moon.
+
+We then hid the full-moon times in three-day recordings from those same dates. The selected rule needed three recordings under review to include all three totals. The adjacent one needed seven. Neither passed our four-in-five requirement that also included a partial eclipse. The common work of acquiring and aligning the records dominates computation. The smaller number of amplitudes alone would greatly overstate the saving.
+
 ## How we would test a new method
 
 1. **Define success before the search.** Choose a strong human-designed method, a target level of performance, a resource to measure and limits on what can get worse. Reserve unfamiliar cases for an independent test.

@@ -1,0 +1,19 @@
+# The frozen reader
+
+The first [plan](protocol.md) predates the downloads. Here we lock the code, [development scores](train_ranks.csv) and [selected rules](rules.json) before processing the 47 later recordings. Archive checksums and file sizes are already available. All 36 development dates were used, including early dates with only one instrument. For the later test we require two sites as planned.
+
+## What was selected
+
+The lab's AI proposed differencing two readings a few samples apart. Inspection of training traces showed relatively broad changes in background amplitude and in some cases two distinct peaks. A program searched 105 spacings from 2 to 106 samples at 53 Hz, three percentiles, six choices of time interval and three pooling functions. The 5,670 combinations are variations on one idea. The procedure selected the one that maximized the number of ordered total versus other pairs in training, breaking ties by the smallest separation then by average separation, both larger first. It did not optimize for speed. It used the same date labels for the four simpler alternatives. All used all 54 combinations of temporal summaries and site pooling.
+
+**Take the absolute difference between two readings, 51 samples apart, starting 30 seconds into each minute.** In each half-hour use the 80th percentile of these differences. Take the median across the six half-hours whose midpoints fall one to two and a half hours on either side of the window center. Contrast it against the median across the twelve outer half-hours using the difference divided by the sum plus 1e−8. Take the median across usable stations. Suppress unavailable measurements at each step. A missing contrast is zero. This uses 1,440 of 2,289,600 aligned amplitudes per trace. The archive was acquired and aligned in full. Dates were only used to construct the windows, define the training labels and break ties.
+
+The two sparse controls take either the immediately adjacent reading or a pair 30 seconds apart. The full energy control takes the root mean square of first differences. The full spectral control takes the square root of the total power around 4 and 8 Hz after subtracting the mean and applying the Hann taper, without a constant normalization that would cancel in the ratio. The catalog comparison counts starts inside the middle six hours minus starts in the remainder per qualifying station. The ranker averages that difference across sites.
+
+Eligibility uses 10-second blocks on the common grid, with at least 1,080 usable blocks per half of the 6 h versus 6 h comparison. Exclude constant blocks and blocks intersecting an SHZ gap over 0.1 seconds or a clock gap over 2 seconds. For a station with nonmonotone corrected time, return no data. Compare feature and contrast times in memory, one warmup and seven measured passes, in the randomized order in [rank.py](rank.py). Fold disk access, sample alignment and development back into any estimate of total cost.
+
+## One additional prediction before scoring
+
+A local shadow calculation predicts that **4 June 1974**, a globally partial eclipse, completely hid the Sun at all three instruments. This date must count against the primary ranking. We separately predict that the searched rule puts this date and all three later global total eclipses **together in the first five**, and report how often they fill the first four. This is a supplemental test based on the geometry seen before opening the test signals. The other totals and this partial date are the only test dates with complete geometric cover at all three sites. Do not select or refit a new rule based on these results.
+
+For sensitivity, repeat the selected comparison at all integer starting seconds 0 through 59 of each minute with the same lag. Use the same rule for all stations and all dates. Report the full distribution and leave the 30-second choice as the main result. Adjacent shifts are correlated. They do not add more eclipses.

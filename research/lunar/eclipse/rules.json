@@ -1,0 +1,52 @@
+{
+  "band": {
+    "input": "band",
+    "stat": "median",
+    "inner": 0,
+    "outer": 5,
+    "pool": "mean",
+    "wins": 99.0,
+    "gap": 0.01687111,
+    "mean": 0.24432636
+  },
+  "energy": {
+    "input": "energy",
+    "stat": "median",
+    "inner": 0,
+    "outer": 6,
+    "pool": "mean",
+    "wins": 98.0,
+    "gap": -0.01856675,
+    "mean": 0.20888625
+  },
+  "adjacent": {
+    "input": "adjacent",
+    "stat": "upper",
+    "inner": 2,
+    "outer": 5,
+    "pool": "mean",
+    "wins": 99.0,
+    "gap": 0.02545697,
+    "mean": 0.25978347
+  },
+  "uniform": {
+    "input": "uniform",
+    "stat": "median",
+    "inner": 0,
+    "outer": 4,
+    "pool": "median",
+    "wins": 99.0,
+    "gap": 0.06800943,
+    "mean": 0.32826243
+  },
+  "search": {
+    "input": 51,
+    "stat": "upper",
+    "inner": 2,
+    "outer": 5,
+    "pool": "median",
+    "wins": 99.0,
+    "gap": 0.20644496,
+    "mean": 0.29285463
+  }
+}
