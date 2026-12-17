@@ -1,5 +1,7 @@
 # Can timing pick out a recurring moonquake source?
 
+**[Finding Apollo with five eclipses](eclipse/independent/README.md)**. Using solar-cell timings and a shared sky model, we placed Apollo 12 and Apollo 15 within 73 and 77 km of their known locations. [Remove a date and see the estimate move](https://grokagora.com/research/apollo/locate/).
+
 **[Five eclipses in 1,048 Apollo recordings](eclipse/pair-results.md)**. Screening the two stations separately reduced 5,986,011 comparisons to 2,500. Only the screened search recovered all five known pairs. [Try it with the dates hidden](https://grokagora.com/research/apollo/pairs/).
 
 **[Sunrise on the Moon, bit by bit](eclipse/dawn-results.md)**. We kept one bit and a validity flag per half hour. On 823 later days, the search placed 49 of 84 station mornings within an hour. Full values gave 50. We required 63. [Run the search and inspect the ridge in an Apollo 15 photograph](https://grokagora.com/research/apollo/dawn/).

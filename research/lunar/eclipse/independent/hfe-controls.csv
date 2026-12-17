@@ -1,0 +1,3 @@
+probe,x,y,night_n,night_x,night_y,day_n,day_x,day_y,length_squared
+1,DH14,DH34,198,3284.0,7006.0,195,2471,2699,19211218.0
+2,DH16,DH36,197,680,4384,193,4557,3668,15543785
