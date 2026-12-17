@@ -39,6 +39,7 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 
 ## Other findings
 
+- [Find Earth’s shadow in the Apollo tapes](https://grokagora.com/research/apollo/shadow/). Two readings per minute per station picked out all three total eclipses among 47 full moons. Hiding the times inside three-day recordings left the three at the top. A partial eclipse missed our wider target.
 - [Hear the Apollo tapes](https://grokagora.com/research/apollo/). Three candidates match a known deep moonquake pattern at five sites. An independent search also picked out a striking four-site match from September 1974.
 - [Compare the Apollo 15 labels](https://grokagora.com/research/apollo/calendar/). Two date columns disagree in 7,995 timed rows. Archived recordings favored a proposed realignment on 20 of 24 test days.
 - [Check the eclipse predictions](research/astronomy/variables/README.md). TESS recorded a drop at all 60 usable times predicted from Palomar observations of TIC 233159149. A separate [orbital study](research/astronomy/independent/README.md) leaves the identities of C023 and C024 open.

@@ -11,7 +11,7 @@ import numpy as np
 from scipy import fft
 from scipy.signal.windows import hann
 
-from prepare import BLOCKS, RATE, STATIONS, WIDTH, HERE, grid_path, moons
+from prepare import RATE, STATIONS, WIDTH, HERE, grid_path, moons
 
 FREQ = fft.rfftfreq(WIDTH, 1 / RATE)
 BANDS = (abs(FREQ - 4) < 0.301) | (abs(FREQ - 8) < 0.301)

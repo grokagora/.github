@@ -26,6 +26,8 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Lunar seismology
 
+**[Earth’s shadow in the Apollo recordings](lunar/eclipse/README.md)**. A rule trained on 36 early full moons picked out all three total eclipses among 47 later ones. In three-day recordings with the full-moon time hidden, the three peaks came within 16 minutes of maximum. The fourth target, a globally partial eclipse that completely shaded the three sites, ranked eighth. [Try the search](https://grokagora.com/research/apollo/shadow/).
+
 **[A third A74 candidate](lunar/replication/five/short/README.md)** on 28 April 1977 passed checks at five Apollo sites. A [rise-time prediction](lunar/replication/five/physical/README.md) failed. [Listen to April and March](https://grokagora.com/research/apollo/).
 
 In a separate [869-day search](lunar/replication/five/gap/README.md), two signals over 30 minutes from any expanded catalog start passed all three short-period tests and both long-period checks. The stronger one, 7 September 1974, matched a known A6 pattern at four sites.
