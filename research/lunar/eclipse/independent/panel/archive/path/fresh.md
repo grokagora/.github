@@ -1,0 +1,5 @@
+# More mornings after the crews left
+
+Prediction before retrieving the [24 additional daily tapes](fresh.csv) from [JAXA](https://data.darts.isas.jaxa.jp/pub/apollo/pse/) for this analysis. We expect no two-cell episodes under the [same five-minute daylight rule](plan.md) at the two stations 4 through 15 lunar cycles later. A match will count against specificity even if an instrument command looks likely. Require 2,000 supported readings to call a tape a well-covered negative. Show all counts including those from incomplete tapes. No substitution.
+
+Use the nominal 29.53059-day period from 1971-02-06 12:00 UTC and 1971-08-01 17:10:43 UTC. Take the nearest midpoint of an uncached 23–25 hour tape within 36 hours, excluding the previous sample and the ignition list. All selected midpoints lie within 12 hours. This approximates the lighting in the original visits. The Sun will be at a different angle on individual days. These are repeated measurements on two instruments and cannot yield odds of an astronaut casting a shadow.
