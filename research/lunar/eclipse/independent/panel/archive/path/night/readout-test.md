@@ -1,0 +1,7 @@
+# Does February add independent readout noise?
+
+This records the design used before calculating the lag products. The annual signal and the earlier frequency analysis were already known.
+
+Keep the regular ten-second SHZ blocks from the spectrum check, restricting the primary comparison to blocks with no jump above eight counts. Remove the recurring difference pattern every 64 nominal slots, with eight repeats. Estimate typical lag products within each block at lags 0 to 15. Use only observed adjacent differences. A measurement error that is independent from reading to reading contributes at lag zero and one in the differences. At lags two and longer the pairs are disjoint, including their 64-slot repetitions.
+
+Use the pre-1975 nights, without season labels, to fix the direction of the typical covariance vector for lags 2–15. Project each block onto it. Compare the median and lower tenth percentile of this projection and of ordinary difference power against the same February curve on all dates and separately before and after 1975. Include the ratio of projected to total power to check simple rescaling. Add independent one-count errors at 5% of sample positions on copies of the same accepted blocks as a positive control for the power measure and a negative control for the projection. Report the effect of this intervention separately. A surviving variation in lagged products can reflect either instrument or external inputs. Signal-dependent quantization can differ from independent jitter.

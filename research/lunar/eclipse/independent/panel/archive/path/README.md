@@ -8,6 +8,10 @@
 
 [Verify the central results offline](check.py) with `python3.12 -IBS check.py` from this folder.
 
+## What happens when engineers switch off the cells?
+
+[Switching off the amplifiers](shade.md) made all three outputs zero. The plate temperature channel stayed flat across 44 readings. During an eclipse the temperature channel moved ten counts toward cold from the same starting value. During the first station visit it also moved ten counts toward cold, from a different starting value. The thermal channel strengthens the case for physical shading. The later check still has no direct light loss.
+
 ## The station kept transmitting through the magnetic gap
 
 [The 32-second break](continuity.md) was the day's longest gap between valid magnetic readings. A separate tape contains all 53 expected station frames, including two ordinary solar readings. The other nine gaps longer than three seconds each preserved at most one good frame. The recorded field changed most strongly in the same reconstructed direction on both sides, with opposite signs. This helps rule out a general radio outage. The true field inside the gap remains unknown.
@@ -18,7 +22,7 @@
 
 [The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The [powered drill test](nearby/drill.md) failed to distinguish drilling reliably. TV shows the commander standing back at the strongest ten-second peak. He was at the drill again when the cells darkened.
 
-On the next moonwalk the crew [counted together to free a stuck core](nearby/pulls.md). All twelve counting calls scored above the median of the other crew calls for short-period seismic motion. The solar cells stayed bright. This gives us a separate check on the seismometer during crew activity away from the station.
+On the next moonwalk the crew [counted together to free a stuck core](nearby/pulls.md). All twelve counting calls scored above the median of the other crew calls for short-period seismic motion. The solar cells stayed bright. The [previous day’s solo attempts](nearby/solo.md) passed a separate timing check. The [TV record](nearby/sight.md) shows the shaft swinging after the final joint effort.
 
 ## Two instruments about 14 metres apart
 

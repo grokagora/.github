@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="955" viewBox="0 0 1360 955" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Two movements, fifteen seconds apart</title>
+<desc id="description">First one astronaut leans back with the stem nearly still. After a joint lift the stem swings sideways. Seismic readings are higher during the second action across all seven clock offsets tested.</desc>
+<rect width="100%" height="100%" fill="#101d29"/>
+<text x="57.00" y="55.00" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="start">APOLLO 15     /     2 AUGUST 1971     /     THIRD MOONWALK</text>
+<text x="54.00" y="119.00" fill="#fcf7e9" font-size="50" font-weight="700" text-anchor="start">Two movements, fifteen seconds apart</text>
+<text x="57.00" y="165.00" fill="#b9cad7" font-size="24" font-weight="400" text-anchor="start">The rover camera saw the difference. The seismometer recorded more motion the second time.</text>
+<text x="57.00" y="229.00" fill="#fcf7e9" font-size="28" font-weight="700" text-anchor="start">One astronaut leans back</text>
+<text x="717.00" y="229.00" fill="#fcf7e9" font-size="28" font-weight="700" text-anchor="start">The drill swings after both lift</text>
+<text x="57.00" y="272.00" fill="#b9cad7" font-size="20" font-weight="400" text-anchor="start">Vertical shift in pixels</text>
+<text x="717.00" y="272.00" fill="#b9cad7" font-size="20" font-weight="400" text-anchor="start">Sideways shift in pixels</text>
+<circle cx="292.00" cy="265.00" r="6" fill="#68e6d3"/>
+<text x="307.00" y="272.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">Backpack</text>
+<circle cx="465.00" cy="265.00" r="6" fill="#ffcb6b"/>
+<text x="480.00" y="272.00" fill="#ffcb6b" font-size="20" font-weight="700" text-anchor="start">Fitting</text>
+<circle cx="956.00" cy="265.00" r="6" fill="#68e6d3"/>
+<text x="971.00" y="272.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">Fender</text>
+<circle cx="1099.00" cy="265.00" r="6" fill="#ffcb6b"/>
+<text x="1114.00" y="272.00" fill="#ffcb6b" font-size="20" font-weight="700" text-anchor="start">Shaft</text>
+<text x="89.00" y="536.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-15</text>
+<path d="M104.00 530.00 L621.00 530.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="89.00" y="501.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-10</text>
+<path d="M104.00 495.00 L621.00 495.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="89.00" y="466.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-5</text>
+<path d="M104.00 460.00 L621.00 460.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="89.00" y="431.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M104.00 425.00 L621.00 425.00" stroke="#324452" stroke-width="2" stroke-dasharray="none"/>
+<text x="89.00" y="396.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">5</text>
+<path d="M104.00 390.00 L621.00 390.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="89.00" y="361.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">10</text>
+<path d="M104.00 355.00 L621.00 355.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="89.00" y="326.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">15</text>
+<path d="M104.00 320.00 L621.00 320.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="104.00" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">35 s</text>
+<text x="276.33" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">36 s</text>
+<text x="448.67" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">37 s</text>
+<text x="621.00" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">38 s</text>
+<polyline points="104.00,425.00 121.23,425.00 138.47,418.00 155.70,411.00 172.93,411.00 190.17,411.00 207.40,411.00 224.63,411.00 241.87,418.00 259.10,432.00 276.33,446.00 293.57,467.00 310.80,495.00 328.03,502.00 345.27,509.00 362.50,516.00 379.73,516.00 396.97,516.00 414.20,516.00 431.43,509.00 448.67,502.00 465.90,502.00 483.13,502.00 500.37,502.00 517.60,502.00 534.83,502.00 552.07,502.00 569.30,502.00 586.53,502.00 603.77,495.00 621.00,495.00" fill="none" stroke="#68e6d3" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="104.00,425.00 121.23,425.00 138.47,425.00 155.70,425.00 172.93,425.00 190.17,425.00 207.40,425.00 224.63,425.00 241.87,425.00 259.10,425.00 276.33,425.00 293.57,425.00 310.80,425.00 328.03,425.00 345.27,425.00 362.50,425.00 379.73,425.00 396.97,425.00 414.20,425.00 431.43,425.00 448.67,425.00 465.90,425.00 483.13,425.00 500.37,425.00 517.60,425.00 534.83,425.00 552.07,425.00 569.30,425.00 586.53,425.00 603.77,425.00 621.00,425.00" fill="none" stroke="#ffcb6b" stroke-width="4" stroke-linejoin="round"/>
+<text x="745.00" y="536.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-15</text>
+<path d="M760.00 530.00 L1277.00 530.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="501.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-10</text>
+<path d="M760.00 495.00 L1277.00 495.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="466.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-5</text>
+<path d="M760.00 460.00 L1277.00 460.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="431.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M760.00 425.00 L1277.00 425.00" stroke="#324452" stroke-width="2" stroke-dasharray="none"/>
+<text x="745.00" y="396.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">5</text>
+<path d="M760.00 390.00 L1277.00 390.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="361.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">10</text>
+<path d="M760.00 355.00 L1277.00 355.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="326.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">15</text>
+<path d="M760.00 320.00 L1277.00 320.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="760.00" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">51 s</text>
+<text x="892.56" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">52 s</text>
+<text x="1025.13" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">53 s</text>
+<text x="1157.69" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">54 s</text>
+<text x="1277.00" y="567.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">54.9 s</text>
+<polyline points="760.00,425.00 773.26,425.00 786.51,432.00 799.77,432.00 813.03,432.00 826.28,432.00 839.54,432.00 852.79,432.00 866.05,432.00 879.31,432.00 892.56,432.00 905.82,432.00 919.08,432.00 932.33,432.00 945.59,432.00 958.85,432.00 972.10,432.00 985.36,432.00 998.62,432.00 1011.87,432.00 1025.13,439.00 1038.38,432.00 1051.64,432.00 1064.90,432.00 1078.15,432.00 1091.41,432.00 1104.67,439.00 1117.92,432.00 1131.18,432.00 1144.44,432.00 1157.69,432.00 1170.95,432.00 1184.21,425.00 1197.46,425.00 1210.72,418.00 1223.97,425.00 1237.23,425.00 1250.49,418.00 1263.74,418.00 1277.00,425.00" fill="none" stroke="#68e6d3" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="760.00,425.00 773.26,425.00 786.51,418.00 799.77,418.00 813.03,418.00 826.28,404.00 839.54,376.00 852.79,376.00 866.05,369.00 879.31,348.00 892.56,341.00 905.82,327.00 919.08,327.00 932.33,327.00 945.59,334.00 958.85,334.00 972.10,341.00 985.36,348.00 998.62,355.00 1011.87,369.00 1025.13,376.00 1038.38,383.00 1051.64,383.00 1064.90,390.00 1078.15,397.00 1091.41,397.00 1104.67,411.00 1117.92,411.00 1131.18,425.00 1144.44,432.00 1157.69,432.00 1170.95,439.00 1184.21,439.00 1197.46,446.00 1210.72,446.00 1223.97,453.00 1237.23,446.00 1250.49,446.00 1263.74,453.00 1277.00,460.00" fill="none" stroke="#ffcb6b" stroke-width="4" stroke-linejoin="round"/>
+<text x="57.00" y="614.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="start">Movie time in clip 1641702. Both views use nearby terrain as a reference. The shaft is partly hidden during the rise.</text>
+<path d="M57.00 648.00 L1300.00 648.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="57.00" y="700.00" fill="#fcf7e9" font-size="27" font-weight="700" text-anchor="start">Five seconds on the seismic tape</text>
+<text x="57.00" y="747.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Median short-period change in digital counts.</text>
+<text x="57.00" y="782.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Each pair uses the same clock adjustment</text>
+<text x="57.00" y="812.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">for the lean and the lift.</text>
+<circle cx="65.00" cy="864.00" r="7" fill="#68e6d3"/>
+<text x="81.00" y="871.00" fill="#68e6d3" font-size="21" font-weight="700" text-anchor="start">Lean</text>
+<circle cx="198.00" cy="864.00" r="7" fill="#ffcb6b"/>
+<text x="214.00" y="871.00" fill="#ffcb6b" font-size="21" font-weight="700" text-anchor="start">Joint lift</text>
+<path d="M660.00 827.55 L660.00 814.99" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="660.00" cy="827.55" r="7" fill="#68e6d3"/>
+<text x="660.00" y="855.55" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">35</text>
+<circle cx="660.00" cy="814.99" r="7" fill="#ffcb6b"/>
+<text x="660.00" y="798.99" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">44</text>
+<text x="660.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+1 s</text>
+<path d="M755.00 823.94 L755.00 762.17" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="755.00" cy="823.94" r="7" fill="#68e6d3"/>
+<text x="755.00" y="851.94" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">38</text>
+<circle cx="755.00" cy="762.17" r="7" fill="#ffcb6b"/>
+<text x="755.00" y="746.17" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">81</text>
+<text x="755.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+2 s</text>
+<path d="M850.00 822.50 L850.00 733.62" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="850.00" cy="822.50" r="7" fill="#68e6d3"/>
+<text x="850.00" y="850.50" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">39</text>
+<circle cx="850.00" cy="733.62" r="7" fill="#ffcb6b"/>
+<text x="850.00" y="717.62" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">100</text>
+<text x="850.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+3 s</text>
+<path d="M945.00 823.34 L945.00 724.02" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="945.00" cy="823.34" r="7" fill="#68e6d3"/>
+<text x="945.00" y="851.34" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">38</text>
+<circle cx="945.00" cy="724.02" r="7" fill="#ffcb6b"/>
+<text x="945.00" y="708.02" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">107</text>
+<text x="945.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+4 s</text>
+<path d="M1040.00 823.09 L1040.00 724.02" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="1040.00" cy="823.09" r="7" fill="#68e6d3"/>
+<text x="1040.00" y="851.09" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">39</text>
+<circle cx="1040.00" cy="724.02" r="7" fill="#ffcb6b"/>
+<text x="1040.00" y="708.02" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">107</text>
+<text x="1040.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+5 s</text>
+<path d="M1135.00 805.11 L1135.00 722.91" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="1135.00" cy="805.11" r="7" fill="#68e6d3"/>
+<text x="1135.00" y="833.11" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">51</text>
+<circle cx="1135.00" cy="722.91" r="7" fill="#ffcb6b"/>
+<text x="1135.00" y="706.91" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">108</text>
+<text x="1135.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+6 s</text>
+<path d="M1230.00 805.11 L1230.00 725.46" stroke="#b9cad7" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="1230.00" cy="805.11" r="7" fill="#68e6d3"/>
+<text x="1230.00" y="833.11" fill="#68e6d3" font-size="19" font-weight="700" text-anchor="middle">51</text>
+<circle cx="1230.00" cy="725.46" r="7" fill="#ffcb6b"/>
+<text x="1230.00" y="709.46" fill="#ffcb6b" font-size="19" font-weight="700" text-anchor="middle">106</text>
+<text x="1230.00" y="890.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">+7 s</text>
+<text x="945.00" y="929.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="middle">Seconds added to movie time after 09:51:00 UTC</text>
+</svg>

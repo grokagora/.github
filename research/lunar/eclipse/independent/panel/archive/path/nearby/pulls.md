@@ -8,6 +8,14 @@ On August 2, 1971, the Apollo 15 astronauts counted to three as they pulled toge
 
 The [09:47:44 UTC call](https://apollojournals.org/alsj/a15/AS15_TEC.PDF#page=998) includes two counts. On our original measure that ten-second window ranked first among 1,251 overlapping windows starting at whole seconds from 09:38:00 to 09:58:50. It begins **8.875 seconds into playback**. Excluding frames that touch a digital limit moves it to fifth. The new leader starts at 09:49:48, a second before another count. [All 12 remain above the other calls’ median](limits.csv).
 
+## What can be checked independently?
+
+* **Another day.** The commander [tried to lift the same core alone](solo.md) on August 1. Both efforts passed a separate timing test. The horizontal motion failed to identify a repeatable direction across days.
+* **Another measurement.** The [rover camera shows the shaft swinging](sight.md) after the final joint lift. Earlier in the clip one astronaut changes posture while the stem remains nearly stationary. At the three clock offsets suggested by the radio, five-second seismic readings during the joint lift are 2.57–2.78 times those during the earlier lean. The film cannot verify the strongest seismic window.
+* **The crew's exertion.** The [mission report’s heart-rate plots](https://an.rsl.wustl.edu/apollo/data/A15/resources/A15_MissionReport.pdf#page=153) cover the work from mission time 164:09:36 to 164:17:57. The commander's trace rises toward 100 beats per minute. The pilot’s is near 120–125 around the end of the extraction, with similar levels earlier. These are approximate readings of Figure 10-5 on PDF pages 153–154. At about a minute per original image column, the charts cannot test the ten-second windows. The [journal commentary](https://apollojournals.org/alsj/a15/a15.coreextract.html#1641757) already discusses them.
+
+NASA’s [sample compendium](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a15/A15DeepCoreDrill15001-006Lunar%20SampleCompendium.pdf#page=1) documents the 242 cm core, samples 15001–15006. The [mission report](https://apollojournals.org/alsj/a15/a15mr-14.htm) describes the difficult removal and plans for a mechanical jack. The struggle and recovery are historical facts. The comparison here connects that work with a specific pattern on the seismic tape.
+
 ## The last pull is on camera
 
 The rover camera missed the strongest episode. A [later TV clip around 50 seconds](https://apollojournals.org/alsj/a15/a15v.1641702.mpg) shows the crew rising together as the core came loose. The [final counting call](https://apollojournals.org/alsj/a15/a15.coreextract.html#1641752) starts at 09:51:52 UTC. The reply five seconds later describes nearly taking off with the core.

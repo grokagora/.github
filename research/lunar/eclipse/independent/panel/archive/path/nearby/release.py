@@ -61,6 +61,17 @@ def recording(source, check):
     table(rows, "release.csv", "s_after_095100 sp lp limit", check)
     for a in range(44, 64, 5):
         print(a, round(np.median(metrics["SP"][(seconds >= a) & (seconds < a + 5)]), 3))
+    posture = []
+    for offset in range(1, 8):
+        for width in (5, 10):
+            # The two actions start in movie seconds 35 and 50. Keep a common clock offset.
+            starts = np.array([35, 50]) + offset
+            for name, values in [*metrics.items(), ("SP_trim", np.where(rails, np.nan, metrics["SP"]))]:
+                scores, n = scan(seconds, values, starts, width, 0.8)
+                if not np.all(np.isfinite(scores)):
+                    raise ValueError(f"Check frame coverage at {starts}")
+                posture.append([offset, width, name, *n, *np.round(scores, 4)])
+    table(posture, "posture.csv", "offset seconds channel lean_n lift_n lean lift", check)
     grid = np.arange(BEGIN, END - 9)
     with (HERE / "voice.csv").open() as fp:
         lines = list(csv.DictReader(fp))

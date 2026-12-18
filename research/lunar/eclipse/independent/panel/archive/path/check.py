@@ -356,11 +356,69 @@ def check_transfer():
     )
 
 
+def check_lifts():
+    solo = [r for r in rows("nearby/solo.csv") if r["metric"] == "SP"]
+    scores = [float(r["score"]) for r in solo]
+    lifts = [i for i, r in enumerate(solo) if r["label"] == "lift"]
+    others = [float(r["score"]) for r in solo if r["label"] == "other"]
+    assert lifts == [23, 41] and len(others) == 10 and len(scores) == 91
+    weaker = min(scores[i] for i in lifts)
+    assert weaker > median(others)
+    ranks = [i for i, v in enumerate(scores[:-18]) if min(v, scores[i + 18]) >= weaker]
+    assert ranks == [23, 24]
+    assert all(r["pass"] == "0" for r in rows("nearby/direction_scores.csv"))
+    stem = {r["video_s"]: r for r in rows("nearby/stem.csv")}
+    assert [int(stem[t]["x"]) for t in ("51.0", "52.2", "54.9")] == [135, 149, 129]
+    posture = rows("nearby/posture.csv")
+    assert len(posture) == 42 and all(float(r["lift"]) > float(r["lean"]) for r in posture)
+    ratios = [
+        float(r["lift"]) / float(r["lean"])
+        for r in posture
+        if r["seconds"] == "5" and r["channel"] == "SP" and 3 <= int(r["offset"]) <= 5
+    ]
+    assert [round(r, 2) for r in ratios] == [2.57, 2.78, 2.77]
+
+
+def check_shade():
+    controls = rows("cutoff.csv")
+    off = [r for r in controls if r["event"] == "shutdown"]
+    (command,) = [r for r in off if r["channel"] == "command"]
+    assert command["reading"] == "031"
+    cells = [r for r in off if r["channel"] in {"AX4", "AX5", "AX6"} and utc(r) > utc(command)]
+    assert len(cells) == 66 and all(r["reading"] == "0" for r in cells)
+    assert [r["reading"] for r in off if r["channel"] == "AX2"] == ["91"] * 44
+    cold = [int(r["reading"]) for r in controls if r["event"] == "eclipse" and r["channel"] == "AX2"]
+    assert cold == [91, 93, 96, 98, 101]
+    assert all(2.46 <= float(r["nine_s"]) <= 2.68 for r in rows("shade.csv"))
+
+
+def check_lags():
+    (later,) = [
+        r
+        for r in rows("night/readout_scores.csv")
+        if (r["limit"], r["period"], r["measure"]) == ("8", "later", "lag")
+    ]
+    assert later["n"] == "34" and round(float(later["r"]), 3) == 0.485
+    sites = {
+        r["station"]: r
+        for r in rows("night/lag_scores.csv")
+        if (r["mode"], r["period"], r["offset"]) == ("native", "all", "0")
+    }
+    assert len(sites) == 3 and all(r["n"] == "54" for r in sites.values())
+    assert float(sites["S15"]["lag_min"]) > 0.06
+    assert 0.05 < float(sites["S16"]["omit_last"]) / float(sites["S16"]["lag"]) < 0.06
+    fits = [float(r["S15"]) for r in rows("night/influence.csv") if r["offset"] == "0" and r["omit"]]
+    assert len(fits) == 54 and (round(min(fits), 1), round(max(fits), 1)) == (10.3, 12.4)
+
+
 if __name__ == "__main__":
     check_visit()
     check_gap()
     check_month()
     check_extraction()
+    check_lifts()
+    check_shade()
+    check_lags()
     check_transfer()
     check_sampling()
     check_motion()

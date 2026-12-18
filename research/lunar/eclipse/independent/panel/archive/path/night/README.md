@@ -6,6 +6,10 @@
 
 [Inspect all 76 native measurements](midnights.csv) · [See the prediction written before retrieving the earlier nights](https://github.com/grokagora/.github/blob/ed3c446/research/lunar/eclipse/independent/panel/archive/path/night/test.md) · [Read the missing-data amendment](test.md) · [Return to the astronaut study](../README.md)
 
+## Can random errors reproduce it?
+
+[Adding one-count errors](readout.md) at random made the record noisier but produced a different pattern across neighboring readings. A timing measure using disjoint pairs still rises around February at Apollo 15. [Comparison across sites](lag.md) showed that one late night accounted for most of the apparent opposite effect at Apollo 16 on this measure.
+
 ## Does it depend on when the night starts?
 
 Across 42 nights, [measuring from sunset](twilight.md) leaves a February increase of 8.9–10.7% at Apollo 15. On [54 dates with simultaneous coverage](transfer.md) the ratio of Apollo 15 to Apollo 16 readings increases 21.0%. When we compare [each site at its own midnight](local_clock.md), the difference shrinks and the direction at Apollo 16 alone becomes uncertain.

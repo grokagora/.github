@@ -18,12 +18,12 @@ AWAY = np.abs((np.arange(257) + 8) % 16 - 8) > 2
 INTERVALS = [slice(9), slice(9, 42), slice(42, None), slice(None)]
 
 
-def blocks(path, row):
+def blocks(path, row, station="S15"):
     if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
         raise ValueError(f"{path.name} digest")
     stream = read(str(path), format="MSEED")
     if any(
-        t.stats.sampling_rate != 53 or t.stats.channel != "SHZ" or t.stats.station != "S15"
+        t.stats.sampling_rate != 53 or t.stats.channel != "SHZ" or t.stats.station != station
         for t in stream
     ):
         raise ValueError(f"Unexpected channel or rate in {path.name}")
@@ -34,12 +34,15 @@ def blocks(path, row):
     n = adjacent.sum(1)
     keep = (n >= 390) & (np.max(abs(d), axis=1) > 0)
     raw = np.sqrt((d[keep] ** 2).sum(1) / n[keep])
-    if len(raw) != int(row["blocks"]) or round(float(np.median(raw)), 9) != float(row["median_rms"]):
+    if "median_rms" in row and (
+        len(raw) != int(row["blocks"]) or round(float(np.median(raw)), 9) != float(row["median_rms"])
+    ):
         raise ValueError(f"Original statistic changed in {path.name}")
+    count = {"S14": 30, "S15": 28, "S16": 29}[station]
     regular = (
         (valid[:, 32:] == valid[:, :-32]).all(1)
-        & (valid[:, :32].sum(1) == 28)
-        & (adjacent[:, :32].sum(1) == 24)
+        & (valid[:, :32].sum(1) == count)
+        & (adjacent[:, :32].sum(1) == 2 * count - 32)
     )
     return d[keep & regular], adjacent[keep & regular]
 
