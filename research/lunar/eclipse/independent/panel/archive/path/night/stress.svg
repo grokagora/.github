@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="822" viewBox="0 0 1320 822" role="img" aria-labelledby="title desc">
+<title id="title">The February rise lacks a strong 8–10 Hz peak</title><desc id="desc">The seasonal spectrum has less power above 8 Hz than expected from scaling up thermal events.</desc>
+<rect width="100%" height="100%" fill="#fff8eb"/>
+<text x="58" y="53" text-anchor="start" font-family="Arial,sans-serif" font-size="18" fill="#103f3d">G R O K A G O R A     /     A P O L L O     ·     L U N A R   S E I S M O L O G Y</text>
+<text x="56" y="117" text-anchor="start" font-family="Georgia,serif" font-size="47" fill="#103f3d">The February rise lacks a strong 8–10 Hz peak</text>
+<text x="58" y="163" text-anchor="start" font-family="Arial,sans-serif" font-size="24" fill="#103f3d">Apollo 15   /   Each curve is scaled to the same total increase between 3 and 8 Hz.</text>
+<polyline points="85.00,214.00 125.00,214.00" fill="none" stroke="#103f3d" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="138" y="221" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">Seasonal change, 1975–77</text>
+<polyline points="497.00,214.00 537.00,214.00" fill="none" stroke="#ac5724" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="550" y="221" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#ac5724">Candidate rock or soil events</text>
+<polyline points="946.00,214.00 986.00,214.00" fill="none" stroke="#486789" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="999" y="221" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#486789">Module candidates, type 1</text>
+<rect x="913" y="289" width="314" height="339" fill="#efe9d4"/>
+<text x="128" y="269" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">Band power change in squared digital counts</text>
+<text x="1070" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#103f3d">8–10 Hz</text>
+<polyline points="128.00,580.00 1227.00,580.00" fill="none" stroke="#849a8b" stroke-width="1.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="110" y="586.0" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">0.00</text>
+<polyline points="128.00,518.00 1227.00,518.00" fill="none" stroke="#d4d7c6" stroke-width="1.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="110" y="524.0" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">0.01</text>
+<polyline points="128.00,456.00 1227.00,456.00" fill="none" stroke="#d4d7c6" stroke-width="1.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="110" y="462.0" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">0.02</text>
+<polyline points="128.00,394.00 1227.00,394.00" fill="none" stroke="#d4d7c6" stroke-width="1.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="110" y="400.0" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">0.03</text>
+<polyline points="128.00,332.00 1227.00,332.00" fill="none" stroke="#d4d7c6" stroke-width="1.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="110" y="338.0" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">0.04</text>
+<polyline points="167.25,581.10 245.75,581.01 324.25,515.39 402.75,471.19 481.25,551.75 559.75,579.11 638.25,579.08 716.75,572.82 795.25,519.95 873.75,562.39 952.25,537.23 1030.75,519.03 1109.25,561.79 1187.75,569.33" fill="none" stroke="#486789" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="167.25" cy="581.1019709504219" r="5.5" fill="#486789"/>
+<circle cx="245.75" cy="581.0108133904881" r="5.5" fill="#486789"/>
+<circle cx="324.25" cy="515.3919931031808" r="5.5" fill="#486789"/>
+<circle cx="402.75" cy="471.1861150238641" r="5.5" fill="#486789"/>
+<circle cx="481.25" cy="551.7463654239436" r="5.5" fill="#486789"/>
+<circle cx="559.75" cy="579.1056674571795" r="5.5" fill="#486789"/>
+<circle cx="638.25" cy="579.0795596809782" r="5.5" fill="#486789"/>
+<circle cx="716.75" cy="572.8241113995031" r="5.5" fill="#486789"/>
+<circle cx="795.25" cy="519.95498596468" r="5.5" fill="#486789"/>
+<circle cx="873.75" cy="562.3948236057608" r="5.5" fill="#486789"/>
+<circle cx="952.25" cy="537.2301280606046" r="5.5" fill="#486789"/>
+<circle cx="1030.75" cy="519.0325687347198" r="5.5" fill="#486789"/>
+<circle cx="1109.25" cy="561.7904850698692" r="5.5" fill="#486789"/>
+<circle cx="1187.75" cy="569.3349263524393" r="5.5" fill="#486789"/>
+<polyline points="167.25,578.70 245.75,574.42 324.25,500.44 402.75,460.05 481.25,551.21 559.75,578.62 638.25,581.76 716.75,579.12 795.25,546.45 873.75,563.04 952.25,534.46 1030.75,534.24 1109.25,562.07 1187.75,567.40" fill="none" stroke="#ac5724" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="167.25" cy="578.7016039946064" r="5.5" fill="#ac5724"/>
+<circle cx="245.75" cy="574.4247535021691" r="5.5" fill="#ac5724"/>
+<circle cx="324.25" cy="500.4362850594965" r="5.5" fill="#ac5724"/>
+<circle cx="402.75" cy="460.0477018738013" r="5.5" fill="#ac5724"/>
+<circle cx="481.25" cy="551.2052358552706" r="5.5" fill="#ac5724"/>
+<circle cx="559.75" cy="578.6214724502645" r="5.5" fill="#ac5724"/>
+<circle cx="638.25" cy="581.7560394634626" r="5.5" fill="#ac5724"/>
+<circle cx="716.75" cy="579.1168360042866" r="5.5" fill="#ac5724"/>
+<circle cx="795.25" cy="546.445432937157" r="5.5" fill="#ac5724"/>
+<circle cx="873.75" cy="563.0410448594854" r="5.5" fill="#ac5724"/>
+<circle cx="952.25" cy="534.4633673028274" r="5.5" fill="#ac5724"/>
+<circle cx="1030.75" cy="534.235275640166" r="5.5" fill="#ac5724"/>
+<circle cx="1109.25" cy="562.0665279288777" r="5.5" fill="#ac5724"/>
+<circle cx="1187.75" cy="567.3963774870509" r="5.5" fill="#ac5724"/>
+<polyline points="167.25,556.52 245.75,548.59 324.25,561.89 402.75,498.76 481.25,536.48 559.75,593.81 638.25,555.07 716.75,541.76 795.25,559.69 873.75,561.23 952.25,571.38 1030.75,573.65 1109.25,578.43 1187.75,580.90" fill="none" stroke="#103f3d" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="167.25" cy="556.521468" r="5.5" fill="#103f3d"/>
+<circle cx="245.75" cy="548.586336" r="5.5" fill="#103f3d"/>
+<circle cx="324.25" cy="561.889552" r="5.5" fill="#103f3d"/>
+<circle cx="402.75" cy="498.75935400000003" r="5.5" fill="#103f3d"/>
+<circle cx="481.25" cy="536.478542" r="5.5" fill="#103f3d"/>
+<circle cx="559.75" cy="593.811988" r="5.5" fill="#103f3d"/>
+<circle cx="638.25" cy="555.067692" r="5.5" fill="#103f3d"/>
+<circle cx="716.75" cy="541.755486" r="5.5" fill="#103f3d"/>
+<circle cx="795.25" cy="559.69159" r="5.5" fill="#103f3d"/>
+<circle cx="873.75" cy="561.234398" r="5.5" fill="#103f3d"/>
+<circle cx="952.25" cy="571.38324" r="5.5" fill="#103f3d"/>
+<circle cx="1030.75" cy="573.64872" r="5.5" fill="#103f3d"/>
+<circle cx="1109.25" cy="578.426812" r="5.5" fill="#103f3d"/>
+<circle cx="1187.75" cy="580.901108" r="5.5" fill="#103f3d"/>
+<text x="128" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">3 Hz</text>
+<text x="285" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">4 Hz</text>
+<text x="442" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">5 Hz</text>
+<text x="599" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">6 Hz</text>
+<text x="756" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">7 Hz</text>
+<text x="913" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">8 Hz</text>
+<text x="1070" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">9 Hz</text>
+<text x="1227" y="661" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103f3d">10 Hz</text>
+<text x="58" y="735" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">At 8–10 Hz the seasonal increase was about one eighth of the amount predicted by the rock or soil comparison.</text>
+<text x="58" y="775" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">Catalog labels are possible origins. The test only addresses fainter events with the same frequency mix.</text>
+</svg>

@@ -2,6 +2,8 @@
 
 **We can see the seasonal change in the recordings. We still cannot say how much of it came from the ground.** The most useful clue came from a device inside Apollo 15’s seismometer. Controllers on Earth could move its suspended mass with a coil. That gave us a way to ask whether the instrument itself became more sensitive.
 
+[Thermal stress and the eclipse tests](stress.md) compare known events, buried thermometers and the travel times between four Apollo 17 geophones.
+
 ## The self-test
 
 If the instrument simply amplified everything more around February, a steady test input should also register more strongly. We found **630 usable calibration steps** near 75 lunar midnights. The background power at 3–8 Hz rose a fitted **28.6%** from August to February. The self-test response changed by **−2.6%**, with a resampling range of −10.0% to +5.2%.

@@ -1,0 +1,7 @@
+# Can the geometry survive further exclusions?
+
+The six pair comparisons and the [first catalog cut](shadow_wave.md) already favor two known dates. We have also seen counts from a larger catalog used for the [boulder comparison](thermal_sources.md). This is a follow-up check.
+
+Keep the six usable Apollo 17 dates, common segments and balanced inner and outer windows from the geophone check. Mask every event in the larger catalog from two minutes before its assigned pick to six minutes after it, to cover most reported durations. Repeat with module candidates only. Compare the increase in agreement at the expected pair delay against the increase after swapping short and long windows. Retain all six pairs and report those individually. No cut can remove unidentified lander sounds with certainty.
+
+Also scan 25 to 70 m/s in 0.5 m/s steps without assuming the 1.4 and 2.4 second windows. At each trial speed, use each pair's true distance divided by that speed, with a window of ±0.25 seconds on each lag sign. Compare the mean of the six inner minus outer RMS changes across speed, repeat after rotating one phone by five segments and with all events masked. Report the speed giving the largest change for each date. Compare it with the roughly 40–45 m/s estimate suggested by the earlier windows. A search maximum is a descriptive check. It cannot measure true wave speed from an unknown distribution of sources.

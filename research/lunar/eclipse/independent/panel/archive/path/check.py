@@ -166,6 +166,70 @@ def check_night_timing():
     assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
 
 
+def check_stress():
+    def records(key, **match):
+        return [r for r in rows(f"night/{key}.csv") if all(r[k] == v for k, v in match.items())]
+
+    events = records("stress_events")
+    assert len(events) == 417 and len({r["start"] for r in events}) == 417
+    for kind, n in (("5", 114), ("1", 113), ("2", 117)):
+        assert sum(r["type"] == kind and bool(r["hz30"]) for r in events) == n
+        (fit,) = records("stress_fits", period="late", source=kind, method="mean", summary="fit")
+        (hi,) = records("stress_fits", period="late", source=kind, method="mean", summary="hi")
+        assert 7 < float(fit["expected8"]) / float(fit["observed8"]) < 9 and float(hi["residual8"]) < 0
+    assert len(records("stress_nights")) == 68
+    (weak,) = records("stress_weak", type="5", group="middle", summary="lo")
+    assert float(weak["mid"]) > 0 and float(weak["excess_product"]) > 0
+    (rate,) = records("stress_rate", exposure="adjusted", period="all", group="5")
+    assert (rate["pre_n"], rate["post_n"], rate["matched"]) == ("182", "83", "68")
+    assert -0.11 < float(rate["pre_r"]) < -0.10
+    for sample, sign in (("between", 1), ("matched", -1)):
+        (mirrored,) = records("mirror", sample=sample, metric="mid", kept_pct="100")
+        assert mirrored["nights"] == "30" and sign * float(mirrored["relative_pct"]) > 0
+    (eclipse,) = records(
+        "shadow_summary", eclipse="complete", screen="all", phase="peak", fit="matched", band="ratio"
+    )
+    assert eclipse["positive"] == eclipse["dates"] == "5" and 197 < float(eclipse["pct"]) < 198
+    dates = {"1976-11-06", "1977-04-04"}
+    for kind in ("none", "module", "all"):
+        trial = records("shadow_speed", screen=kind)
+        assert len(trial) == 6
+        top = sorted(trial, key=lambda r: float(r["difference"]), reverse=True)[:2]
+        assert {r["moon"] for r in top} == dates
+        for r in top:
+            assert 39 <= float(r["best_mps"]) <= 41
+            pairs = records("shadow_speed_pairs", moon=r["moon"], screen=kind)
+            score = sum(float(p["predicted"]) - float(p["swapped"]) for p in pairs) / 6
+            assert len(pairs) == 6 and isclose(score, float(r["difference"]), abs_tol=2e-8)
+    for date in dates:
+        for sample in ("all", "cut"):
+            controls = records("shadow_days", moon=date, sample=sample)
+            assert len(controls) == 3
+            for key in ("g3", "mean_change"):
+                assert max(controls, key=lambda r: float(r[key]))["days"] == "0"
+
+    for group, rank in (("short", "1"), ("long", "6")):
+        (subset,) = records("shadow_subset", screen="all", moon="1976-11-06", group=group)
+        assert subset["rank"] == rank
+
+    phases = records("thermal_source_phases")
+    assert sum(int(r["rock"]) for r in phases) == 45
+    assert sum(int(r["rock"]) for r in phases if r["phase"].startswith("night")) == 2
+    for k in ("TG11", "TG22"):
+        (test,) = records(
+            "gradient_scores", bridge=k, sample="main", band="ratio", predictor="prior_change"
+        )
+        assert abs(float(test["r"])) < 0.04 and float(test["reduction_pct"]) < 0
+    for term in ("gradient", "cooling"):
+        (model,) = records(
+            "shallow_fits", minutes="30", direction="prior", outcome="ratio", term=term, mode="add"
+        )
+        assert float(model["model_rmse"]) > float(model["calendar_rmse"])
+    for r in records("tilt_scores", sample="far12"):
+        if r["measure"] in ("x", "y"):
+            assert r["nights"] == "52" and abs(float(r["ratio_r"])) < 0.05
+
+
 def check_ground():
     def records(key, **match):
         return [r for r in rows(f"night/{key}.csv") if all(r[k] == v for k, v in match.items())]
@@ -1038,6 +1102,7 @@ if __name__ == "__main__":
     check_sunshield()
     check_nights()
     check_night_timing()
+    check_stress()
     check_ground()
     check_between_sites()
     check_between()
