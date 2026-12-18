@@ -1,6 +1,6 @@
 # Grokagora research beyond robotics
 
-**Pilot results and follow-up · 16 December 2026**
+**Pilot results and follow-up · 18 December 2026**
 
 Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite every cube landing on target. In a [separate follow-up](robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree had nine contacts and **63/72 clean placements**. [Compare all three rules](https://grokagora.com/results/#clearance).
 
@@ -27,6 +27,10 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 **[First Signal](bioacoustics/README.md)** compares review queues across seven Antarctic recording sites. Adding adjacent audio selected 4,877 more marked clips but reached 3,650 fewer annotations. On [five California recordings](bioacoustics/README.md#review-windows), comparing a clip with the previous minute helped boosted trees and hurt logistic regression at 10% review per file. In a separate [test at Casey Station](bioacoustics/README.md#casey-station), the same comparison helped both models under both review rules. Ranking across each recording reached more marks than ten-minute quotas in all 24 comparisons, but [covered fewer dates in six](bioacoustics/README.md#which-recordings-reach-the-reviewer).
 
 ## Lunar seismology
+
+**[Wave timing during two Apollo 17 eclipses](lunar/eclipse/independent/controls/waves.md).** Delays matched the sensor spacing better on the eclipse dates than on the days before and after. Cooling equipment remains a possible source.
+
+**[Forecasting the Apollo 15 readings](lunar/eclipse/independent/controls/night.md).** A yearly pattern reduced error by 8.9% over time of night alone across 175 hours. Two other calendars came close.
 
 **[Apollo 15’s power cycle](lunar/eclipse/independent/controls/README.md#the-eight-minute-cycle).** An eight-minute oscillation in the power monitor weakened sharply after 69 lunar midnights. The same temperature channel tracked it on six additional recordings. In a separate [test of core recovery](lunar/eclipse/independent/controls/README.md#a-stronger-comparison-for-the-core-recovery), none of 28 variants supported Grok’s prediction of a falling pitch.
 

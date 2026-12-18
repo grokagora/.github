@@ -4,6 +4,8 @@
 
 Run `python3 -IBS check.py` here with Python 3.10 or later. The [offline check](check.py) uses the published instrument tables and aggregate scores. It needs no downloads. Reconstructing the scores from the original tapes is a separate step.
 
+[Test the calendar forecast and calibration at Apollo 15](night.md) · [Compare wave delays during two Apollo 17 eclipses](waves.md)
+
 ## How far can ten minutes reach?
 
 We used 60 ten-second blocks to estimate the typical seismic fluctuation over six hours. One schedule took ten consecutive minutes. The other took ten seconds every six minutes. **Spreading the blocks won in 273 of 274 eligible windows at Apollo 14 and 16** after the initial Apollo 15 test.
