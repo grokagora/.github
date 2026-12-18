@@ -194,9 +194,50 @@ def windows(times, samples, codes):
             ]
 
 
+def lag(x, n):
+    a, b = x[:-n], x[n:]
+    valid = (a >= 0) & (b >= 0)
+    return np.corrcoef(a[valid], b[valid])[0, 1]
+
+
+def tempo(records):
+    for date in (
+        datetime(1971, 9, 21, 21, 30),
+        datetime(1971, 9, 22),
+        OUTLIER,
+        OUTLIER + timedelta(minutes=30),
+    ):
+        end = date + timedelta(minutes=10)
+        time, blocks, _ = zip(*(row for row in records if date <= row[0] < end))
+        gaps = sum(not 0.59 < (b - a).total_seconds() < 0.62 for a, b in itertools.pairwise(time))
+        if gaps:
+            raise ValueError(f"{gaps} timing gaps at {date}")
+        x = np.array(blocks, dtype=float).ravel()
+
+        r, slots = max((lag(x, i), i) for i in range(133, 319))
+        # A longer baseline reduces the quantization of the period by the sample grid.
+        five, span = max((lag(x, i), i) for i in range(5 * slots - 5, 5 * slots + 6))
+        yield [
+            date.isoformat(),
+            len(time),
+            slots,
+            slots / 53,
+            r,
+            lag(x, 189),
+            span,
+            five,
+            span / (53 * 5),
+        ]
+
+
 def scan(cache):
     records = sorted(row for name in TAPES for row in frames(cache / name, START, END))
     times, samples, codes = zip(*records)
+    save(
+        "leveling_tempo.csv",
+        "utc frames slots seconds peak r189 five_slots five_peak period",
+        tempo(records),
+    )
     save(
         "leveling_scan.csv",
         "width guard delay positions observed at_least_as_high peak peak_utc "
@@ -205,7 +246,6 @@ def scan(cache):
     )
     first, second = [i for i, k in enumerate(codes) if k == ((0o72 << 1) | 1)][:2]
 
-    # Preserve one RMS value per frame on the archived time axis around the two switches.
     series = []
     for i in range(0, len(times) - 90, 90):
         if all(0.59 < (v - u).total_seconds() < 0.62 for u, v in itertools.pairwise(times[i : i + 90])):

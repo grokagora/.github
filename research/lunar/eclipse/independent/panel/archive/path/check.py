@@ -192,6 +192,9 @@ def check_leveling():
         if r["start"] >= "1971-09-22T04:00" and r["end"] < "1971-09-22T13:53:18"
     ]
     assert len(periods) == 648 and min(float(r["r189"]) for r in periods) > 0.977
+    tempo = rows("night/leveling_tempo.csv")
+    assert [int(r["slots"]) for r in tempo] == [269, 206, 189, 189]
+    assert all(int(r["five_slots"]) == 943 and float(r["five_peak"]) > .997 for r in tempo[2:])
     events = rows("night/leveling_controls.csv")
     assert len(events) == 69 and len({r["start_x"] for r in events}) == 21
     usable = [r for r in events if r["before_rms"] and r["after_rms"]]
