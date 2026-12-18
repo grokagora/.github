@@ -166,6 +166,42 @@ def check_night_timing():
     assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
 
 
+def check_servo():
+    def selected(name, **values):
+        return [
+            r
+            for r in rows(f"night/{name}.csv")
+            if all(r[k] == v for k, v in values.items())
+        ]
+
+    hour, = selected("leveling_pattern", case="xa_hour", cut="10", spacing="36")
+    assert (hour["peaks"], hour["misses4"], hour["signs"]) == ("4047", "0", "--+-")
+    july, = selected("leveling_reference", start="1971-07-31T22:35", spacing="36")
+    assert (july["matches"], july["pairs"], july["lag"]) == ("719", "730", "191")
+    heater = selected("leveling_heater", receipts="1")
+    loud = [r for r in heater if float(r["rms_before"]) > 1]
+    assert len(heater) == 25 and [float(r["z_before"]) for r in loud] == [846, 413]
+    assert all(float(r["rms_after"]) < .57 for r in loud)
+    pauses = rows("night/leveling_pauses.csv")
+    assert len(pauses) == 4
+    for row in pauses:
+        assert 107 <= float(row["seconds"]) < 110 and row["non_increasing"] == "0"
+        assert 419 <= int(row["x_first"]) <= 424 and 606 <= int(row["x_last"]) <= 607
+    band, = selected("leveling_band", axis="X", low="406", high="617", radius="1.5")
+    assert band["outside"] == band["outside_pulses"] == "2808"
+    assert int(band["inside"]) - int(band["inside_pulses"]) == 350
+
+    scores = selected("crossover", sample="main", target="pooled")
+    assert len(scores) == 5 and all(r["hours"] == "447" and r["test"] == "34" for r in scores)
+    order = sorted(scores, key=lambda r: float(r["log_rmse"]))
+    assert [r["model"] for r in order] == ["annual", "lunar12", "reverse", "flat", "sidereal"]
+    paired, = selected("crossover_comparison", sample="main", target="pooled", alternative="sidereal")
+    assert paired["annual_wins"] == "26" and float(paired["block_lo"]) > 0
+    early, late, pooled = selected("crossover_influence", alternative="flat", removed="2")
+    assert late["dates"] == "1977-07-15 1977-08-14"
+    assert float(late["mse_skill"]) < 0 < float(pooled["mse_skill"]) < float(early["mse_skill"])
+
+
 def check_leveling():
     hours = sorted(rows("night/excursions.csv"), key=lambda r: float(r["r189"]))
     assert len(hours) == 882 and hours[-1]["center"] == "1971-09-22T11:00:00"
@@ -883,6 +919,7 @@ if __name__ == "__main__":
     check_sunshield()
     check_nights()
     check_night_timing()
+    check_servo()
     check_leveling()
     check_forecast()
     check_annual_controls()

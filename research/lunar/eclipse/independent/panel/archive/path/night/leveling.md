@@ -4,6 +4,8 @@
 
 ![Five minutes of the actual range of the short-period signal at Hadley, showing a three-minute pause between Z motor power commands](leveling.svg)
 
+[Follow the four-pulse pattern](servo.md) through planned leveling and a second accidental activation in 1975. [What Apollo engineers already knew](prior_leveling.md)
+
 The equipment was in an unusual state. A [mission report filed two days later](https://www.lpi.usra.edu/lunar/ALSEP/pdf/Apollo_Lunar_Surface_Experiments_Package_Status_Reports_1971.pdf#page=256) says a stray command had switched on a **different** motor the previous day. The team noticed that motor at 15:35 GMT and switched it off eight minutes later. The three-minute pause happened about 100 minutes **before** they noticed it.
 
 ## The mistake that led here

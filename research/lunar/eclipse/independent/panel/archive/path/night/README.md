@@ -4,6 +4,8 @@
 
 [Can the instrument tell which side of midnight it is?](dial.md) One cutoff classified 142 of 144 usable hours taken 3½ Earth days before or after midnight. An error in the wider search exposed [a repeating signal that paused for three minutes between two motor commands](leveling.md).
 
+[Four pauses during a 1975 leveling incident](servo.md) help explain the earlier motor signal. Separately, [a forecast across lunar midnight](crossover.md) beat a 27.32-day wave on 26 of 34 later nights. [Removing hours near commands](crossover-control-results.md) showed where the seasonal prediction breaks down.
+
 [How the timing test started](early.md) · [Station clock and processor temperature](clock.md) · [Which frequencies changed](season_shape.md)
 
 [A yearly curve fitted to the first 42 lunar midnights](forecast.md) reduced prediction error by 25% on the next 34 compared with using the earlier average. [Sunlight during the preceding lunar day](illumination.md) peaks in the same season. The [frequency comparison](power_ratio.md) and [matched instrument readings](offset_pairs.md) narrow the possible explanations.

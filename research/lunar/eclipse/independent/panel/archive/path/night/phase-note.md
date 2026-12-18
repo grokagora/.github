@@ -1,0 +1,7 @@
+# Follow-up on apparent phase rotation
+
+The crossover forecast has already been calculated. The annual fits on the two sides peak about 25 days apart. This prompted the following exploratory comparison, specified before computing the resampling range or the alternative-model phase shifts.
+
+For the same main and complete sets, refit annual curves on the early and late hours separately. Report the signed difference in peak day between sides, wrapped to half a year. Resample whole nights jointly in circular consecutive blocks of three, 10,000 replicates with seed 1504. Repeat for the complete set and the training and test epochs to assess uncertainty. Use within-night weighting as in the crossover forecast. No selection by phase or signal size.
+
+For each alternative period, fit one shared harmonic to both sides together using the same weights and an intercept per signed offset, on all dates in each subset. Generate its noise-free signal using the actual timestamps and gaps. Fit two annual harmonics to that signal, one per side. Compare the resulting peak shifts against the observed shift. Include the annual model as a check. This demonstrates the expected apparent drift for fitted stationary sinusoids on this particular schedule. It does not account for uncertainty in fitting each alternative. It is an exploratory descriptive check on the same measurements, and no new dates have been held out.

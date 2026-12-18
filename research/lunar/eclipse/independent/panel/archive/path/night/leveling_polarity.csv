@@ -1,0 +1,7 @@
+threshold,sample,pulses,positive,negative,r_pre_high
+10,pre_high,1457,722,735,1.0
+10,pre_low,1874,878,996,0.99623435
+10,post_high,452,226,226,0.99924119
+40,pre_high,1316,699,617,1.0
+40,pre_low,960,476,484,0.9947645
+40,post_high,441,221,220,0.99841278
