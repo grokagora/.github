@@ -66,6 +66,55 @@ def check_controls():
     assert [int(r["middle"]) - int(r["previous"]) for r in rows("jumps.csv")] == [3, 7, 4]
 
 
+def check_forecast():
+    dates = rows("night/midnights.csv")[42:]
+    predictions = rows("night/forecast_nights.csv")
+    assert len(predictions) == len(dates) == 34
+    assert [(r["utc"], float(r["observed"])) for r in predictions] == [
+        (r["utc"], float(r["median_rms"])) for r in dates
+    ]
+    fits = {r["model"]: r for r in rows("night/forecast.csv")}
+    for name, result in fits.items():
+        errors = [abs(float(r[name]) - float(r["observed"])) for r in predictions]
+        assert isclose(sum(errors) / 34, float(result["mae"]), abs_tol=1e-8)
+        assert isclose((sum(e**2 for e in errors) / 34) ** 0.5, float(result["rmse"]), abs_tol=1e-8)
+    assert round(100 * (1 - float(fits["year"]["rmse"]) / float(fits["mean"]["rmse"]))) == 25
+    assert float(fits["year"]["mae"]) > float(fits["12_months"]["mae"])
+    paired = {
+        r["model"]: r for r in rows("night/alias.csv") if r["metric"] == "p50" and r["flank_days"] == "2"
+    }
+    assert all(r["test"] == "30" for r in paired.values())
+    assert [round(float(paired[k]["error_rms"]), 5) for k in ("year", "sidereal", "reverse")] == [
+        0.02906,
+        0.04941,
+        0.03598,
+    ]
+
+
+def check_annual_controls():
+    pairs = [
+        r
+        for r in rows("night/offset_pairs.csv")
+        if (r["stage"], r["baseline"], r["width"], r["offset_d"]) == ("local", "odd", "0.1", "0")
+    ]
+    assert len({r[k] for r in pairs for k in ("high", "low")}) == 16
+    assert len(pairs) == 8 and all(
+        abs(float(r["code_high"]) - float(r["code_low"])) <= 0.1 for r in pairs
+    )
+    pct = [100 * (float(r["rms_high"]) / float(r["rms_low"]) - 1) for r in pairs]
+    assert min(pct) > 0 and round(median(pct), 2) == 6.94
+    fit = next(
+        r
+        for r in rows("night/illumination_fit.csv")
+        if (r["station"], r["driver"], r["period"]) == ("S15", "shadow", "before")
+    )
+    assert fit["nights"] == "76" and fit["eclipses"] == "13"
+    assert round(float(fit["raw_r"]), 3) == 0.614 and round(float(fit["residual_r"]), 3) == 0.077
+    power = rows("night/power_ratio.csv")
+    assert len(power) == 12 and all(float(r["mid_pct"]) > float(r["high_pct"]) for r in power)
+    assert len(rows("night/power_dates.csv")) == 3 * 76
+
+
 def check_nights():
     data = rows("night/midnights.csv")
     assert len(data) == 76 and [r["utc"] for r in data] == [r["utc"] for r in rows("night/dates.csv")]
@@ -737,6 +786,8 @@ if __name__ == "__main__":
     check_controls()
     check_sunshield()
     check_nights()
+    check_forecast()
+    check_annual_controls()
     check_stations()
     check_calibration()
     print(
