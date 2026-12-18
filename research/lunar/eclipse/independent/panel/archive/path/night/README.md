@@ -6,6 +6,10 @@
 
 [Inspect all 76 native measurements](midnights.csv) · [See the prediction written before retrieving the earlier nights](https://github.com/grokagora/.github/blob/ed3c446/research/lunar/eclipse/independent/panel/archive/path/night/test.md) · [Read the missing-data amendment](test.md) · [Return to the astronaut study](../README.md)
 
+## Did a changing electrical load cause the rhythm?
+
+[A roughly eight-minute cycle in diverted current](shunt.md) all but disappears between the last two samples surrounding the March 1977 shutdown of the ion detector and pressure gauge. The February increase is similar at both high and low current on the 69 earlier nights.
+
 ## Why was the last Apollo 16 night different?
 
 Engineers [cooled the central station and cycled a sensor heater](cold.md). A strong oscillation near 5.8 Hz rose and fell during the tests. Removing that band reduces the September 12 timing score at Apollo 16 by 86%. At Apollo 15, about 69% of the fitted February difference in the timing score survives the same filter. [See the two short Apollo 15 tests](heater15.md).

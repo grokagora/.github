@@ -34,3 +34,28 @@ On December 18, 2026 we screened NASA technical reports, the Lunar and Planetary
 A reading of the report on drill operations may turn up under different terminology, in unindexed plots, on a private operations loop or in an unpublished station log. This is a bounded search. **No claim of priority.**
 
 [Seismic measurements](pulls.md) · [Earlier attempt](solo.md) · [Camera evidence](sight.md) · [Test against prior timelines](stages.md)
+
+## Three attempts to find a counterexample
+
+We asked three Grok bots to look for earlier public matches to a specific pull, including the August 1 solo efforts. Each was asked to search before December 14, 2026 and exclude this project. None returned such an attribution. Their searches overlap. The reports are leads for verification, with no independent measurement or guarantee of coverage.
+
+* **Apollo Open** checked mission reports, console summaries and the experiment archive. It returned the August 2 drill-operations passage above. We cannot tell from that sentence whether it refers only to the drill motor.
+* **Apollo Signal** checked the scientific literature, catalogs, conference records and dissertations. [Apollo 15 PSE Anomalies, p. 11](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000670487.pdf#page=11) describes crew motion obscuring pulses from a seismometer leveling motor. A [2026 University of Maryland dissertation](https://drum.lib.umd.edu/items/cd110ba0-e2c9-45d1-b327-8c0d8e7ef812/full) already combines lunar TV and seismograms to investigate crew activity. The abstract describes equipment jettisons and lunar module launches. Full text is restricted and both supplementary tables required authorization when checked. The public abstract cannot exclude a mention in the full study.
+* **Apollo Geometry** reported checking X, public projects, code, sonifications and podcasts. Its direct code search was blocked. We could not independently verify exhaustive coverage of X or recordings.
+
+We checked the primary passages above and searched the web separately, including a date-limited pass for December 14–18. We also used GitHub's code search API on December 18. We retained public results from the first page of up to 100 per query. A positive control for `moonquake` returned 100 public files. The following counts are files returned, including copies.
+
+| Query | Public files screened |
+|---|---:|
+| `"pse.a15.1.2"` | 21 |
+| `"pse.a15"` | 79 |
+| `"a15.coreextract.html"` | 0 |
+| `"164:13:44" "apollo" "seismic"` | 0 |
+| `"164:17:52" "apollo" "seismic"` | 0 |
+| `"Apollo 15" "core extraction" "seismic"` | 4 |
+| `"stuck core" "Apollo 15"` | 2 |
+| `"Apollo 15" "drill" "seismometer"` | 100 |
+
+For each query use `GET /search/code` with that text as `q` and `per_page=100`. The 206 results included 169 distinct file contents by Git blob ID. We retrieved all 169, verified their hashes and screened text for extraction times and combinations of pulling, core and seismic terms. The exact tape query included format readers, tests, package listings and import scripts. It also matched longer identifiers. A [NASA safety review, p. 11](https://ntrs.nasa.gov/api/citations/20210021807/downloads/SKC%20Significant%20Incidents%20in%20Extravehicular%20Activity%20revised.pdf#page=11) returned by a stuck-core search describes that injury on Apollo **17**.
+
+The API covers indexed files, results can change, and text screening misses figures, recordings and unlabeled traces. Offline science support logs, console audio and restricted research remain material gaps. The narrow candidate is [time matching and measuring the crew’s counted efforts](match.md). We cannot claim a first detection of drilling, the first reconstruction of astronaut activity from seismograms, or a vibration isolated to the buried shaft.

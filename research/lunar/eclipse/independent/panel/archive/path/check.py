@@ -504,7 +504,99 @@ def check_heaters():
     assert round(100 * effects["bins53_59"] / effects["full"]) == 69
 
 
+def check_borehole():
+    clocks = rows("borehole_clock.csv")
+    assert len(clocks) == 7 and median(float(r["start_utc_second"]) for r in clocks) == 13.4
+    video = rows("borehole_tv.csv")
+    assert len(video) == 84 and all(99 <= float(r["drill_x"]) <= 103 for r in video)
+    for cell, count, second in [("AX5", "1", 27.446), ("AX6", "0", 36.503)]:
+        data = [r for r in rows("borehole.csv") if r["cell"] == cell]
+        assert [r["layout"] for r in data] == ["report", "map", "adverse"]
+        assert [float(r["center_ray_m"]) for r in data] == [8.007, 6.24, 3.829]
+        for r in data:
+            assert r["count"] == count and float(r["clip_s"]) == second
+            assert float(r["min_az_deg"]) > 106 and float(r["north_gap_m"]) > 2.9
+
+
+def check_shape():
+    film = rows("nearby/boots.csv")
+    nominal = {r["action"]: r for r in film if r["width"] == "5" and r["shift_s"] == "0"}
+    assert float(nominal["release"]["sp"]) > float(nominal["walk"]["sp"])
+    for width, larger in [("3", "release"), ("5", "walk")]:
+        scenes = [r for r in film if r["action"] in ("release", "walk") and r["width"] == width]
+        assert (
+            max((r for r in scenes if r["shift_s"] == "0"), key=lambda r: float(r["lp"]))["action"]
+            == larger
+        )
+    for trim in ("0", "1"):
+        data = [r for r in rows("nearby/shape.csv") if r["trim"] == trim]
+        assert len(data) == 165 and min(float(r["coverage"]) for r in data) > 0.8
+        speech = [r for r in data if r["group"] == "speech"]
+        for field, expected in [("score", 351), ("sp", 712.5 if trim == "1" else 710.5)]:
+            counts = [float(r[field]) for r in speech if r["action"] == "count"]
+            others = [float(r[field]) for r in speech if r["action"] == "other"]
+            assert len(counts) == 12 and len(others) == 71
+            assert sum((a > b) + 0.5 * (a == b) for a in counts for b in others) == expected
+        scores = {
+            r["action"]: float(r["score"]) for r in data if r["group"] == "film" and r["shift"] == "0"
+        }
+        assert scores["release"] > max(scores[k] for k in ("pivot", "carry", "walk"))
+
+
+def check_matches():
+    axes = {r["utc"]: r for r in rows("nearby/axes.csv")}
+    assert len(axes) == 168
+    matches = rows("nearby/match.csv")
+    for pool, n, wins, used, ratio in [("after", 8, 8, 19, 1.62351), ("speech", 9, 8, 21, 1.22963)]:
+        ratios, controls = [], set()
+        targets = [r for r in matches if r["pool"] == pool and r["factor"] == "1.25"]
+        assert len(targets) == 12
+        for row in targets:
+            call = axes[row["utc"]]
+            eligible = [
+                t
+                for t, r in axes.items()
+                if r["group"] == pool and all(0.8 <= float(r[k]) / float(call[k]) <= 1.25 for k in "xyz")
+            ]
+            assert eligible == row["controls"].split()
+            if eligible:
+                controls.update(eligible)
+                typical = median(float(axes[t]["sp"]) for t in eligible)
+                value = float(call["sp"]) / typical
+                assert isclose(value, float(row["ratio"]), abs_tol=1e-5)
+                ratios.append(value)
+        assert len(ratios) == n and len(controls) == used
+        assert sum(r > 1 for r in ratios) == wins and isclose(median(ratios), ratio, abs_tol=1e-5)
+
+    def passed(r, pool):
+        n = int(r["n_" + pool])
+        return n >= 8 and 3 * int(r["wins_" + pool]) > 2 * n and float(r["ratio_" + pool]) > 1.2
+
+    shifts = rows("nearby/rotations.csv")
+    assert len(shifts) == 501 and sum(passed(r, "after") and passed(r, "speech") for r in shifts) == 26
+    assert [r["matched"] for r in rows("nearby/spacing.csv")[:3]] == ["39", "7", "3"]
+
+
+def check_shunt():
+    data = rows("night/shunt.csv")
+    before = [r for r in data if r["utc"] < "1977-03-12"]
+    after = data[len(before) :]
+    assert len(before) == 69 and len(after) == 7
+    assert min(float(r["amplitude"]) for r in before) > 7.45
+    assert max(float(r["amplitude"]) for r in after) < 0.23
+    for group, steps, pairs in [(before, 196009, 200711), (after, 5, 106299)]:
+        assert sum(int(r["side_pairs"]) for r in group) == pairs
+        assert sum(int(r["side_steps"]) for r in group) == steps
+    fit = {(r["subset"], r["measure"]): float(r["contrast_pct"]) for r in rows("night/shunt_fit.csv")}
+    assert [round(fit["both", k], 1) for k in ("high", "low")] == [9.2, 9.7]
+    assert [round(fit["all", k], 2) for k in ("raw", "plate_adjusted")] == [10.26, 10.27]
+
+
 if __name__ == "__main__":
+    check_borehole()
+    check_shape()
+    check_matches()
+    check_shunt()
     check_visit()
     check_gap()
     check_month()

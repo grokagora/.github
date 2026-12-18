@@ -1,0 +1,7 @@
+# Does the excess survive a different moonwalk?
+
+The [first comparison](match-test.md) has been scored. The short-period excess after matching all three long-period axes was 62% against later activity and 23% against other calls during recovery. We have already seen the amplitude and waveform results for the [solo attempts](solo.md). This checks how strongly the choice of activity matters. It cannot provide an independent instrument.
+
+Apply the same ten-second frame measures, 80% coverage and factor of 1.25 per axis. Take both August 1 efforts centered on their journal times and the twelve August 2 count starts with ten seconds forward. Compare each to complete ten-second blocks from the August 1 [station visits and heat-flow work](speech.md) from 16:58:42 to 17:30:16 UTC, anchored at the first time. The crew worked on a different hole then, with no extraction of the deep core. Motion near the seismometer may be unusually strong. Repeat the two solo comparisons against the 111 later blocks used on August 2 and against the other solo-day speech starts clear of both effort windows.
+
+Require both solo readings above their matched medians and a median ratio over 1.2 against the August 1 station interval. For the August 2 calls require the same eight matches, over two thirds higher, and median above 1.2. Report failures of coverage separately. Repeat with all ten grid offsets and show factors of 1.15 and 1.50 as sensitivity checks. If large readings are common during these other activities, the excess cannot serve as a general indicator of pulling.

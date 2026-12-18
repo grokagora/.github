@@ -1,0 +1,16 @@
+case,windows,matched,higher,ratio
+ordinary_vs_after,45,39,27,1.19981
+spaced_vs_after,10,7,7,1.54788
+spaced_vs_speech,10,3,2,1.26815
+no_open_or_release_vs_after,9,6,6,1.50005
+no_open_or_release_vs_speech,9,7,6,1.22963
+grid_0,12,8,8,1.62351
+grid_1,12,12,11,1.50812
+grid_2,12,11,11,1.71705
+grid_3,12,10,9,1.72042
+grid_4,12,7,6,1.97324
+grid_5,12,9,9,2.00184
+grid_6,12,6,6,1.76846
+grid_7,12,8,8,1.81582
+grid_8,12,9,9,1.80776
+grid_9,12,7,7,2.09483

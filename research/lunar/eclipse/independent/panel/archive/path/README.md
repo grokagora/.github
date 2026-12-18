@@ -8,6 +8,10 @@
 
 [Verify the central results offline](check.py) with `python3.12 -IBS check.py` from this folder.
 
+## Could the commander have blocked the Sun?
+
+[TV and two site layouts](borehole.md) place the commander at the drill during the first pair of low readings. The drill was six to eight metres north of the station. The Sun was east and slightly south. A shadow cast from the drill would miss the solar cells. The camera does not show the pilot or the cells at that moment.
+
 ## What did another landing site see?
 
 [Apollo 14 sent a normal sunlight reading between the two low Apollo 15 samples](simultaneous.md). The same tracking station in Australia received all three. Five days later, during a known eclipse, those same channels all went nearly dark. The evidence supports a local cause at Apollo 15.
@@ -26,7 +30,7 @@
 
 [The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The [powered drill test](nearby/drill.md) failed to distinguish drilling reliably. TV shows the commander standing back at the strongest ten-second peak. He was at the drill again when the cells darkened.
 
-On the next moonwalk the crew [counted together to free a stuck core](nearby/pulls.md). All twelve counting calls scored above the median of the other crew calls for short-period seismic motion. The solar cells stayed bright. The [previous day’s solo attempts](nearby/solo.md) passed a separate timing check. The [TV record](nearby/sight.md) shows the shaft swinging after the final joint effort.
+On the next moonwalk the crew [counted together to free a stuck core](nearby/pulls.md). All twelve counting calls scored above the median of the other crew calls for short-period seismic motion. The solar cells stayed bright. The [previous day’s solo attempts](nearby/solo.md) passed a separate timing check. The [TV record](nearby/sight.md) shows the shaft swinging after the final joint effort. [Matching the shaking on three axes](nearby/match.md) leaves a short-period excess, but a waveform learned on the first day fails to identify the counted pulls.
 
 ## Two instruments about 14 metres apart
 
