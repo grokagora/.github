@@ -1,0 +1,7 @@
+offset_d,control,pairs,spread_wins,ties,windows,spread_window_wins,control_error,spread_error
+-1,contiguous,2570,2249,1,73,73,0.0982915,0.0184333
+-1,random,2622,1575,3,73,58,0.025797,0.018464
+-1,jitter,2624,1408,2,73,45,0.0208375,0.018464
+1,contiguous,2603,2284,0,74,74,0.089661,0.0172782
+1,random,2661,1561,5,74,53,0.0224681,0.0173799
+1,jitter,2664,1374,10,74,40,0.0185838,0.0173831

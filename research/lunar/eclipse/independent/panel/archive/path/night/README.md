@@ -6,6 +6,12 @@
 
 [Inspect all 76 native measurements](midnights.csv) · [See the prediction written before retrieving the earlier nights](https://github.com/grokagora/.github/blob/ed3c446/research/lunar/eclipse/independent/panel/archive/path/night/test.md) · [Read the missing-data amendment](test.md) · [Return to the astronaut study](../README.md)
 
+## Even the quiet intervals follow the calendar
+
+Across [70 lunar nights](quiet.md) the 10th percentile of short-period changes has a fitted February increase of 9.4% over August at lunar midnight. It also rises two days earlier and two days later. The same signs repeat in the late part of the record. A few exceptionally loud events are a poor explanation. Removing a [repeating electronics effect](mux.md) leaves a 10.5% increase in the typical reading on the original 76 nights.
+
+A separate [test of sampling schedules](sampling.md) used 147 additional six-hour windows. With the same budget of 60 ten-second blocks, spreading them over six hours gave a smaller median estimation error than taking ten consecutive minutes in every window. The distributed method won 87.6% of individual comparisons.
+
 ## Does it survive a change of instrument?
 
 **Only part of the prediction held.** Decoding the [original tapes by receiving station](receivers.md) gives a fitted February increase of 8.6% over August after comparing within the same tracking IDs and rejecting large jumps. The [second vertical sensor at Hadley](axes.md) fails to reproduce the February pattern across both operating modes. Its frequency range covers only part of the suspected signal. The seasonal change in the short-period counts is more secure than any explanation of its origin.
