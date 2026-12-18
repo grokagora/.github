@@ -146,13 +146,71 @@ def check_calibration():
     assert (len(ratios), sum(x > 1 for x in ratios), round(median(ratios), 4)) == (63, 34, 1.0133)
 
 
+def check_motion():
+    minutes = rows("nearby/motion_minutes.csv")
+    for mode in ("xyz", "valid_pairs"):
+        points = [r for r in minutes if r["measure"] == mode and r["coverage"] == "0.9" and r["median"]]
+        ordered = sorted(points, key=lambda r: -float(r["median"]))
+        assert [r["start_utc"] for r in ordered[:3]] == ["17:10:00", "17:08:00", "17:28:00"]
+        if mode == "xyz":
+            assert len(ordered) == 320
+    grids = rows("nearby/motion_offsets.csv")
+    assert len(grids) == sum(int(r["both_in_three"]) for r in grids) == 60
+    assert sum(int(r["both_in_two"]) for r in grids) == 35
+    peaks = rows("nearby/horizontal.csv")
+    assert [(r["center_utc"], r["rank"]) for r in peaks[:2]] == [("17:10:07", "1"), ("17:29:15", "2")]
+    calls = [r for r in rows("nearby/calls.csv") if r["role"] == "pilot"]
+    assert len(calls) == 50
+    for target, key, rank in [
+        ("17:10:43", "ratio20", 1),
+        ("17:28:30", "ratio36", 2),
+        ("17:10:43", "best", 5),
+        ("17:28:30", "best", 3),
+    ]:
+        assert sorted(calls, key=lambda r: float(r[key]))[rank - 1]["utc"] == target
+    changes = [r for r in rows("probes/matching_events.csv") if r["both"] == "1"]
+    assert sorted(r["start_utc"][:10] for r in changes) == [
+        "1971-08-01",
+        "1971-08-01",
+        "1974-06-04",
+        "1975-11-18",
+    ]
+
+
+def check_instruments():
+    nights = rows("night/heater.csv")
+    assert len(nights) == 76
+    assert sum(int(r["auto_off"]) for r in nights) == 327
+    assert [r["utc"][:10] for r in nights if int(r["auto_off"])] == ["1974-09-16"]
+    scores = rows("night/receiver_scores.csv")
+    main = next(r for r in scores if r["test"] == "dominant_30")
+    assert int(main["dates"]) == 76 and round(float(main["within_id_pct"]), 2) == 8.59
+    recovery = [r for r in rows("night/recovery.csv") if r["window"] == "full"]
+    ranked = sorted(recovery, key=lambda r: float(r["curve_pct"]))
+    assert len(ranked) == 56 and ranked[5]["utc"].startswith("1974-09-16")
+    components = rows("night/components.csv")
+    assert len(components) == 3 * len(nights)
+    for mode, n, expected in [("00", 54, 0.207), ("01", 22, -0.212)]:
+        group = [r for r in components if r["mode"] == mode and r["channel"] == "MHZ"]
+        assert len(group) == n and min(int(r["n_clean"]) for r in group) >= 1080
+        seasonal = [
+            cos(2 * pi * (utc(r) - datetime(1972, 2, 1)).total_seconds() / (86400 * 365.2422))
+            for r in group
+        ]
+        for col in ("rms", "clean_rms"):
+            assert round(correlation(seasonal, [log(float(r[col])) for r in group]), 3) == expected
+        assert correlation(seasonal, [log(float(r["shz"])) for r in group]) > 0.61
+
+
 if __name__ == "__main__":
     check_visit()
+    check_motion()
+    check_instruments()
     check_controls()
     check_sunshield()
     check_nights()
     check_stations()
     check_calibration()
     print(
-        "Verified the station visits, orbit, solar and thermal controls, lunar nights and calibration checks"
+        "Verified the station visits, motion, orbit, solar and thermal controls, lunar nights and instruments"
     )

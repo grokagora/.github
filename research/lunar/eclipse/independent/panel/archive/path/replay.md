@@ -9,6 +9,8 @@ python3.12 -IBS ../check.py
 python3.12 -IBS check.py
 python3.12 -IBS plot.py
 python3.12 -IBS geometry.py
+python3.12 -IBS antenna.py
+python3.12 -IBS panorama.py
 python3.12 -IBS night/chart.py
 ```
 
@@ -28,6 +30,8 @@ uv run --python 3.12 --with numpy==2.5.5 python -B nests/nests.py --check
 
 The [magnetometer decoder](field.md) and [spacecraft comparison](orbit.md) can share the same cache. The plate script imports the local daylight module. The TV replay requires ffmpeg. Daylight and plate use [JAXA](https://data.darts.isas.jaxa.jp/pub/apollo/pse/) checksums from [the earlier index](../stations.csv), [the new selection](fresh.csv) and [the ascent list](ignitions.csv). We do not bridge tape boundaries when checking flanks. Sample counts and pair counts are different measures. Each qualifying reading is counted only once even if two other readings match.
 
+Check the [initial thermometer values](probes/matching.md) from the probes directory and the [three seismic minutes](nearby/README.md#replay) from nearby. The [short-period dips](nearby/pause.md#replay) and [other speech turns](nearby/speech.md#replay) use the same deployment tape.
+
 ## Seismic results
 
-From the night directory, use the commands in [the annual study](night/README.md). The [nest rates](nests/README.md) use the [expanded lunar event catalog](https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm). The two experiments ask different questions and use different measurements.
+From the night directory, use the commands in [the annual study](night/README.md). The [nest rates](nests/README.md) use the [expanded lunar event catalog](https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm). The [other sensor modes](night/axes.md#replay), [tracking stations](night/receivers.md#methods-and-replay) and [thermal outage](night/heater.md#replay) have separate checks.

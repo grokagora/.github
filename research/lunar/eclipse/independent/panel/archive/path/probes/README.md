@@ -1,12 +1,14 @@
-# The thermometer beside the bubble level
+# The thermometer beside the roof level
 
-When the Apollo 15 pilot [asked about the bubble level](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1473643), the sunshield thermometer beside it had just fallen three counts. He [checked the station again about 18 minutes later](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1475430). The same thermometer fell three counts again. Those are the only two drops that large in 1,580 paired intervals on the deployment tape.
+When the Apollo 15 pilot [asked about the bubble level](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1473643), the sunshield thermometer beside the roof level had just fallen three counts. The station had [two separate levels](../antenna.md). We cannot tell which one the pilot was reading. He [checked the station again about 18 minutes later](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1475430). The same thermometer fell three counts again. Those are the only two drops that large in 1,580 paired intervals on the deployment tape.
 
 **Only the first visit has direct evidence of lost light.** The second strengthens the connection between the visits and the instrument readings. Neither tells us which object got between the Sun and the detector.
 
 ![The level, thermometers and solar cells on the roof, with four successive scans at each visit](visits.svg)
 
 [Return to the magnetic and optical timeline](../README.md) · [Read the samples and quality flags](readings.csv) · [Check the eclipse comparison](shield.md)
+
+[Matching the initial readings](matching.md) limits what we can learn from the later tapes. No other tape has the same six starting values. Across 38 selected tapes, the two visits and two known eclipses are the only intervals in which the roof fell at least two counts while the plate rose at least two. The eclipses developed over a different timescale. These comparisons were chosen after inspecting the visits.
 
 ## Two locations, one radio link
 

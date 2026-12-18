@@ -8,6 +8,10 @@
 
 [Verify the central results offline](check.py) with `python3.12 -IBS check.py` from this folder.
 
+## A third instrument picked up both visits
+
+[The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The commander and his drill could also have contributed.
+
 ## Two instruments about 14 metres apart
 
 At 17:08:31 UTC on August 1, 1971, the lunar module pilot told Houston, [“I'm tippy-toeing over to the LSM”](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1473431). LSM stood for Lunar Surface Magnetometer. The commander was working with a drill. The [next day's operations report, page 141](https://www.lpi.usra.edu/lunar/ALSEP/pdf/Apollo_Lunar_Surface_Experiments_Package_Status_Reports_1971.pdf#page=141) explicitly says the magnetometer recorded the field of a life-support backpack as the crew passed during this moonwalk. It gives no timestamp.
@@ -32,9 +36,11 @@ Grok Geometry was given the public magnetic tape and the 12:45–18:06 search in
 
 **A spacecraft supplies an external check.** The strongest complete five-second average at the surface before the range command reached 43.95 nT. In the surrounding four minutes, the [Explorer 35 magnetometer](orbit.md) in lunar orbit reached 8.5 nT in 36 available readings. That was its second highest value of the hour. The two instruments did not see a sustained change of comparable size. A short common disturbance, local field differences or an instrument effect remain possible.
 
-## A second reading beside the level
+## A second reading on the roof
 
-A [thermometer beside the bubble level](probes/README.md) fell three counts at the first visit and again when the pilot returned 18 minutes later. These were its only two such drops among 1,580 intervals paired with the solar plate thermometer. Only the first visit produced dark cell readings. The sunshield recovered too quickly for a simple [eclipse cooling model](probes/shield.md), and the thermometer test failed at Apollo 14. This is evidence of a change at the station during both visits. The cause remains open.
+A [thermometer beside the roof level](probes/README.md) fell three counts at the first visit and again when the pilot returned 18 minutes later. These were its only two such drops among 1,580 intervals paired with the solar plate thermometer. Only the first visit produced dark cell readings. The sunshield recovered too quickly for a simple [eclipse cooling model](probes/shield.md), and the thermometer test failed at Apollo 14. This is evidence of a change at the station during both visits. The cause remains open.
+
+Across [58,869 paired intervals on 38 selected Apollo 15 tapes](probes/matching.md), the roof reading fell at least two counts while the plate reading rose at least two on four occasions. Two were the visits. The other two were during known eclipses. No other tape exactly matches all six starting readings. The thresholds were selected after the visits, so this comparison cannot tell us the odds of a shadow.
 
 ## Could the pilot have reached the right side?
 
@@ -44,7 +50,9 @@ The [panorama](https://apollojournals.org/alsj/a15/images15.html#11843) followed
 
 ## Could the station have shaded itself?
 
-Grok Open suggested testing the antenna and the position needed to read the level. We could bound the first explanation. The [deployment instructions](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000673234.pdf#page=6) and available pictures do not fix where a person had to stand.
+The station had [two different levels](antenna.md). The radio exchange alone cannot place a hand beside the thermometer. The antenna points away from the sunlight line at Apollo 15, with a modeled 26 cm of additional separation at the tip. [Two later photographs](panorama.md) show shadows consistent with that direction. They cannot establish where the hardware was during the dip.
+
+Grok Open suggested testing the antenna and the position needed to read the level. The [deployment instructions](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000673234.pdf#page=6) and available pictures do not fix where a person had to stand.
 
 * **Fixed equipment.** Even an irregular fixed silhouette can only gain or lose the area swept by the moving solar disk. In one 54.34-second sampling interval, at most about **1.8 percentage points** of the disk at Apollo 14 or **1.9** at Apollo 15 could change visibility. At Apollo 14 even 163 seconds allows only about 5.4 points. This makes ordinary solar motion a poor explanation for abrupt near-total loss from daylight. These are geometric fractions. We have no calibration equating them to a fraction of the electrical output.
 * **A moving antenna.** The [Apollo 14 drawing](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000601201.pdf#page=35), [Apollo 15 drawing](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000675122.pdf#page=130) and [hardware dimensions](https://www.lpi.usra.edu/lunar/ALSEP/pdf/FSFM_RevB_Chg1-red.pdf#page=37) motivate a rough square model. Put the mast 0.68 m east and 0.68 m south of the detector. The sunlight misses its axis sideways by 0.70 m at Apollo 14 and 0.45 m at Apollo 15. With only 0.50 m southward separation and a 5° adverse alignment error, those misses shrink to 0.46 and 0.21 m. The 44 mm mast itself is a poor candidate. The model cannot exclude an extended component, moved assembly, hand or tool.

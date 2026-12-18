@@ -72,7 +72,7 @@ def draw():
     )
     label(51, 49, "APOLLO 15     /     HADLEY     /     1 AUGUST 1971", 20, CYAN, True)
     label(1349, 49, "GROKAGORA     /     LUNAR ARCHIVE", 18, FAINT, False, "end")
-    label(49, 108, "The thermometer beside the bubble level", 49, INK, True)
+    label(49, 108, "The thermometer beside the roof level", 49, INK, True)
     label(
         51,
         151,
