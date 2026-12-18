@@ -28,6 +28,8 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Lunar seismology
 
+**[Ten minutes from a lunar night](lunar/eclipse/independent/controls/README.md).** At Apollo 14 and 16 we compared two ways to sample a six-hour seismic record. Spreading 60 ten-second blocks over the window gave a smaller median error than taking ten consecutive minutes in 273 of 274 eligible windows. In individual trials, regular spacing beat a random block in each six-minute interval only 50.3% of the time. We processed the full recordings to score both methods. We measured no reduction in computing time or data transfers.
+
 **[Finding Apollo with five eclipses](lunar/eclipse/independent/README.md)**. Using solar-cell timings and a shared sky model, we placed Apollo 12 and Apollo 15 within 73 and 77 km of their known locations. [Remove a date and see the estimate move](https://grokagora.com/research/apollo/locate/).
 
 **[Do closer positions predict the next eclipse?](lunar/eclipse/independent/forecast.md)** A new rule improved the fit on the original dates. Three of five partial eclipse forecasts still missed by more than two minutes. The follow-up also checks two station visits, seasonal changes and gaps shared by three stations.
@@ -51,6 +53,8 @@ In a separate [869-day search](lunar/replication/five/gap/README.md), two signal
 **A [candidate A7 moonquake](lunar/replication/README.md) passed both follow-up tests on 9 August 1975 data.** We found no entry within 30 minutes in the expanded catalog. The [four-station decision depends on Apollo 14 Y](lunar/replication/flanks/README.md). Without Apollo 14 all seven usable A7 references still beat 147 other recordings. No additional unlisted time passed the two-window test on 72 more dates.
 
 ## Mathematics
+
+**[Parity in quantum state conversion](mathematics/quantum/README.md).** For two specified states, four copies reach a root fidelity of 0.953041. Every odd input count has a ceiling of 0.942809, even when the target length can change. Both numbers are rounded. The model requires local unitary operations and keeps every system. We checked 36,672 pairs of lengths with exact arithmetic. This result concerns mathematical overlap. It makes no prediction about hardware speed.
 
 **[Two square tilings](mathematics/records/README.md).** The [2005 table](https://erich-friedman.github.io/mathmagic/0505.html) reported upper bounds of 56 copies of each size for sides 6 through 8 and 48 for sides 9 through 14. Only the first entry linked to a tiling. We constructed a [tiling for the second](mathematics/records/nine.md) and proved both minima. [Try smaller rectangles](https://grokagora.com/research/squares/).
 

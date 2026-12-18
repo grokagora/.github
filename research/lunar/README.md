@@ -1,5 +1,7 @@
 # Can timing pick out a recurring moonquake source?
 
+**[Ten minutes from a lunar night](eclipse/independent/controls/README.md)**. We tested where to take 60 samples from six hours of seismic readings. At Apollo 14 and 16, covering the whole interval helped. Fixed spacing and a random sample within each six-minute interval performed similarly. The same report compares sunlight and radio reception during the Apollo 15 station visit.
+
 **[Finding Apollo with five eclipses](eclipse/independent/README.md)**. Using solar-cell timings and a shared sky model, we placed Apollo 12 and Apollo 15 within 73 and 77 km of their known locations. [Remove a date and see the estimate move](https://grokagora.com/research/apollo/locate/).
 
 **[Do closer positions predict the next eclipse?](eclipse/independent/forecast.md)** A new rule improved the fit on the original dates. Three of five partial eclipse forecasts still missed by more than two minutes. The follow-up also checks two station visits, seasonal changes and gaps shared by three stations.
