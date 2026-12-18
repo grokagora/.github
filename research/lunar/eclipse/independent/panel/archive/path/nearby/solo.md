@@ -31,6 +31,8 @@ The [test plan](https://github.com/grokagora/.github/blob/bcf9643/research/lunar
 
 This is a local comparison with overlapping windows. Prior work had already examined broader motion during the moonwalk. A [later call asking for photographs](https://apollojournals.org/alsj/a15/a15.sta8.html#1483045) scores 102.44, higher than either effort. The measurements can pick up walking and other work. They do not uniquely identify pulling.
 
+A [comparison at similar motion on three axes](solo_match.md) found three later comparison windows across the two efforts. Neither effort had a close match among nearby speech starts clear of both effort windows.
+
 ## A direction test failed
 
 We [specified a second test](https://github.com/grokagora/.github/blob/ee46208/research/lunar/eclipse/independent/panel/archive/path/nearby/direction-test.md) using the two horizontal channels. The principal axes during the solo efforts differed by 29.83°, barely inside the 30° criterion. On August 2 the counting windows resembled the solo pattern more closely than other crew calls in **52.3%** of comparisons, below the two-thirds target. At five seconds the result was 52.8%. [Scores](direction_scores.csv) · [Window data](direction.csv)

@@ -15,6 +15,8 @@ For each of the [twelve counting calls](voice.md), find ten seconds with a simil
 
 Both passed the [criteria set before matching](https://github.com/grokagora/.github/blob/93af5a6/research/lunar/eclipse/independent/panel/archive/path/nearby/match-test.md). The strongest count at 09:47:44 UTC has **no match in either comparison**. At the final count, 09:51:52, the short-period score was 99.17 against 46.19 for two later matches. The ten seconds include the crew rising, freeing the stem and starting to tip it. [Video of the release](https://apollojournals.org/alsj/a15/a15v.1641702.mpg) shows this around 50 seconds. A [brisk walk](boots.md) later produced a larger five-second long-period score than the release.
 
+[Both solo efforts the day before](solo_match.md) were also stronger than their matches after recovery, but they had just two and one comparison windows respectively. A test against movement during the earlier station visits had too few matches.
+
 ## How specific is the excess?
 
 Ordinary calls during recovery also tend to exceed later matches, with a median excess of 20% across 39 matched calls. Much of the contrast between jobs could reflect distance from the sensor or the way the crew worked in each place. The comparison within recovery is more informative and more fragile.

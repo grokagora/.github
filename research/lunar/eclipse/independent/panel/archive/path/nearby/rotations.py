@@ -7,20 +7,18 @@
 import argparse
 
 import numpy as np
-from match import read, sample, table, utc
+from match import compatible, read, sample, table, utc
 
 START, END, STOP = utc("0936"), utc("1757"), utc("3642")
 
 
-def ratios(target, controls):
-    fold = controls[None, :, 1:] / target[:, None, 1:]
-    use = ((fold >= 0.8) & (fold <= 1.25)).all(axis=2)
-    return np.array(
-        [
-            a[0] / np.median(controls[mask, 0]) if mask.any() else np.nan
-            for a, mask in zip(target, use, strict=True)
-        ]
-    )
+def ratios(target, controls, factor=1.25):
+    result = np.full(len(target), np.nan)
+    for i, row in enumerate(target):
+        use = compatible(row, controls, factor)
+        if use.any():
+            result[i] = row[0] / np.median(controls[use, 0])
+    return result
 
 
 def summary(r):

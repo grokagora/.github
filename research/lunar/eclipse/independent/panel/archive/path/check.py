@@ -577,6 +577,27 @@ def check_matches():
     assert [r["matched"] for r in rows("nearby/spacing.csv")[:3]] == ["39", "7", "3"]
 
 
+def check_solo_matches():
+    grid = [r for r in rows("nearby/solo_match.csv") if r["factor"] == "1.25"]
+    both = set(range(10))
+    for group, target, total, need in [("solo", 1, 1, 2), ("joint", 5, 4, 8)]:
+        data = [r for r in grid if r["group"] == group]
+        for pool in ("station", "stable"):
+            first = next(r for r in data if r["pool"] == pool and r["shift"] == "0")
+            assert int(first["matched"]) == int(first["wins"]) == target
+        kept = {int(r["shift"]) for r in data if r["pool"] == "station" and int(r["matched"]) >= need}
+        assert len(kept) == total
+        both &= kept
+    assert not both
+    later = [r for r in rows("nearby/solo_axes.csv") if r["pool"] == "after"]
+    assert [int(r["n"]) for r in later] == [2, 1]
+    assert [round(100 * (float(r["ratio"]) - 1)) for r in later] == [22, 140]
+    settings = rows("nearby/effort_gain.csv")
+    sp = [int(r["value"]) for r in settings if r["slot"] == "68"]
+    assert len(sp) == 103 and sp[0] == 54 and set(sp[1:]) == {109, 110}
+    assert [r["utc"] for r in settings if r["accepted_octal"] == "067"] == ["1971-08-01T16:59:48.202"]
+
+
 def check_shunt():
     data = rows("night/shunt.csv")
     before = [r for r in data if r["utc"] < "1977-03-12"]
@@ -596,6 +617,7 @@ if __name__ == "__main__":
     check_borehole()
     check_shape()
     check_matches()
+    check_solo_matches()
     check_shunt()
     check_visit()
     check_gap()

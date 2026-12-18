@@ -18,7 +18,10 @@ from voice import utc
 def sample(starts, stop):
     sys.path.insert(0, str(HERE.parents[1]))
     source = next(r for r in read("../ignitions.csv") if r["site"] == "15")
-    t, sp, lp = series(source, stop)
+    return scores(starts, *series(source, stop))
+
+
+def scores(starts, t, sp, lp):
     x = np.column_stack([sp, lp.reshape(len(t), -1)])
     rail = ((x == 0) | (x == 1023)).any(axis=1)
     ds = np.diff(sp.astype(float), axis=1)[:, np.diff(SP_WORDS) == 2]
@@ -26,6 +29,11 @@ def sample(starts, stop):
     values = np.sqrt(np.column_stack([(ds**2).mean(axis=1), (dl**2).mean(axis=1)]))
     values[rail] = np.nan
     return np.array([scan(t, channel, starts, 10, 0.8)[0] for channel in values.T]).T
+
+
+def compatible(target, controls, factor):
+    fold = controls[:, 1:] / target[1:]
+    return ((fold >= 1 / factor) & (fold <= factor)).all(axis=1)
 
 
 def replay(check):
@@ -46,8 +54,7 @@ def replay(check):
         comp = values[controls]
         for factor in (1.25, 1.15, 1.5):
             for start, target in zip(counted, values[:k]):
-                fold = comp[:, 1:] / target[1:]
-                use = ((fold >= 1 / factor) & (fold <= factor)).all(axis=1)
+                use = compatible(target, comp, factor)
                 row = [pool, factor, stamp(start), int(use.sum())]
                 if not use.any():
                     pairs.append([*row, "", "", ""])
