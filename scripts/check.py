@@ -8,6 +8,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -41,68 +42,58 @@ def check_links():
                 raise ValueError(f"{page.relative_to(ROOT)} links to invalid target {link}")
 
 
-def read_diagram(path):
-    source = path.read_text(encoding="utf-8")
-    if "<!" in source or "<?" in source:
-        raise ValueError(f"{path.name} must be a standalone SVG")
-    svg = ET.fromstring(source)
-    if svg.get("role") != "img" or svg.get("aria-labelledby") != "title description":
-        raise ValueError(f"{path.name} needs an accessible name and description")
-    for tag, key in (("title", "title"), ("desc", "description")):
-        if not svg.findtext(f"{{*}}{tag}[@id='{key}']", "").strip():
-            raise ValueError(f"{path.name} needs a {tag}")
+def check_diagrams(workflow, calibration):
+    source = ROOT / "scripts/diagrams"
+    manifest = json.loads((source / "sources.json").read_text())
+    layouts = ("bot-teams", "research-workflow")
+    images = [stem + size + ".webp" for stem in layouts for size in ("", "-mobile")]
+    files = ["workflow.css", *(name + ".html" for name in layouts)]
+    for directory, names, key in [(source, files, "templates"), (ROOT / "assets", images, "exports")]:
+        checksums = {name: sha256((directory / name).read_bytes()).hexdigest() for name in names}
+        if checksums != manifest[key]:
+            raise ValueError(f"Refresh the GitHub diagrams after changing {key}")
 
-    ids = [e.get("id") for e in svg.iter() if "id" in e.attrib]
-    references = {f"#{key}" for key in ids}
-    if len(references) != len(ids):
-        raise ValueError(f"Duplicate ID in {path.name}")
-    for element in svg.iter():
-        tag = element.tag.removeprefix("{http://www.w3.org/2000/svg}")
-        if tag not in {"svg", "title", "desc", "defs", "g", "path", "circle", "rect", "use", "text", "tspan"}:
-            raise ValueError(f"Unexpected {tag} in {path.name}")
-        if tag == "use" and element.get("href") not in references:
-            raise ValueError(f"Unknown reference in {path.name}")
-        for name, value in element.attrib.items():
-            if name == "href" and tag == "use":
-                continue
-            if (name.lower().startswith(("{", "on")) or name in {"href", "style"}
-                    or re.search(r"url\s*\(", value, re.I)):
-                raise ValueError(f"Unexpected {name} in {path.name}")
-    return svg
+    inputs = {"brand.css", "logo.svg", "vendor/dm-sans.woff2", "vendor/mono.woff2",
+              "vendor/newsreader.woff2", "vendor/newsreader-italic.woff2", "assets/paper.webp",
+              "assets/calibration.webp", "assets/compact/calibration.webp", "assets/cubes/diagram.webp",
+              "assets/stills/lift.webp", "assets/stills/lift-wide.webp"}
+    if set(manifest["website"]) != inputs:
+        raise ValueError("Check the brand assets and fonts in the diagram export")
 
-
-def check_diagrams(workflow):
-    diagrams = {path.name: read_diagram(path) for path in (ROOT / "assets").glob("*.svg")}
     roles = ["Operations", "Scout", "Researcher", "Tester", "Reviewer", "Writer"]
     if workflow["roles"] != roles or workflow["status"] != "Planned workflow":
         raise ValueError("Check the planned Grok Bot roles and status")
-    labels = {
-        "status": workflow["status"],
-        "private": "Private report",
-        "approval": "Owner approval",
-        "public": "Public release",
-    }
-    for layout in ("bot-teams.svg", "bot-teams-mobile.svg"):
-        diagram = diagrams[layout]
-        names = [e.text for e in diagram.findall(".//{*}text[@class='role']")]
-        if names != roles:
-            raise ValueError(f"{layout} differs from the planned role order")
-        for key, label in labels.items():
-            if diagram.findtext(f".//{{*}}text[@id='{key}']") != label:
-                raise ValueError(f"{layout} must show {label}")
-        description = diagram.findtext("{*}desc")
-        for label in [*roles, "Codex", "private report", "owner approval"]:
-            if label not in description:
-                raise ValueError(f"{layout} description omits {label}")
-    for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
-        names = {e.text for e in diagrams[layout].findall(".//{*}text")}
-        if not set(roles[1:]) <= names or "Operations" in names:
-            raise ValueError(f"{layout} should show the five original roles")
+    team, example = (ET.parse(source / f"{stem}.html").getroot() for stem in layouts)
+    for template, expected in ((team, roles), (example, roles[1:])):
+        names = [e.text for e in template.findall("ol/li/h2")]
+        if names != expected or template.find("header/img").get("src") != "/logo.svg":
+            raise ValueError("Check Grokagora branding and role order")
+    if team.findtext("header/span") != workflow["status"] or "Codex" not in "".join(team.itertext()):
+        raise ValueError("The workflow must show its planned status and supervisor")
+    if [label.text for label in team.findall("footer/span")] != ["Private report", "Owner approval", "Public release"]:
+        raise ValueError("Check the release decision")
+    if "".join(example.find(".//h1").itertext()) != workflow["question"]:
+        raise ValueError("The calibration heading differs from the study")
+    for group, scores in zip(("raw-trials", "calibrated-trials"), zip(*calibration), strict=True):
+        cells = [cell.text for cell in example.findall(f".//tr[@id='{group}']/td")]
+        marks = ["✓" if clean else "×" for clean in scores]
+        if cells != marks + [f"{sum(scores)}/{len(scores)}"]:
+            raise ValueError(f"The {group} diagram disagrees with the trial records")
+
+    for name in ("README.md", "profile/README.md"):
+        content = (ROOT / name).read_text()
+        prefix = RAW if name.startswith("profile/") else ""
+        for stem in layouts:
+            image = re.escape(f"{prefix}assets/{stem}")
+            pattern = (rf'<picture>\s*<source media="\(max-width: 640px\)" srcset="{image}-mobile\.webp">'
+                       rf'\s*<img src="{image}\.webp" alt="[^"]+">\s*</picture>')
+            if not re.search(pattern, content):
+                raise ValueError(f"Check the responsive {stem} artwork and alt text in {name}")
 
 
 def check_workflow(calibration, contacts):
     workflow = json.loads((ROOT / "research/workflow.json").read_text(encoding="utf-8"))
-    check_diagrams(workflow)
+    check_diagrams(workflow, calibration)
     if workflow["study"] != "twinwm" or workflow["source"] != "https://arxiv.org/abs/2612.08422":
         raise ValueError("Check the original calibration source")
     revision = workflow["evidenceRevision"]
@@ -124,13 +115,9 @@ def check_workflow(calibration, contacts):
         page = content.partition("## How Grok Bot teams will work")[2].partition("\n## ")[0]
         if re.findall(r"\d+/\d+", page) != [f"{sum(scores)}/{total}" for scores in zip(*calibration)]:
             raise ValueError(f"{name} differs from the original calibration scores")
-        prefix = RAW if name.startswith("profile/") else ""
         for key in ("status", "question", "source", "trials", "report"):
             if workflow[key] not in page:
                 raise ValueError(f"{name} omits the workflow {key}")
-        if (f'media="(max-width: 640px)" srcset="{prefix}assets/bot-teams-mobile.svg"' not in page
-                or not re.search(rf'<img src="{re.escape(prefix)}assets/bot-teams\.svg" alt="[^"]+"', page)):
-            raise ValueError(f"Check the responsive Grok Bot diagram and alt text in {name}")
     print("Verified the planned team diagrams and calibration evidence links")
 
 
@@ -174,16 +161,6 @@ def check_trials():
 
     calibration = pairs["Reference calibration"]
     check_workflow(calibration, calibration_contacts)
-    for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
-        diagram = ET.parse(ROOT / "assets" / layout)
-        for group, label, scores in zip(("raw-trials", "calibrated-trials"),
-                                        ("baseline", "candidate"), zip(*calibration)):
-            marks = diagram.findall(f".//*[@id='{group}']/{{*}}use")
-            total = diagram.findtext(f".//*[@id='{label}']")
-            expected_marks = ["#clean" if clean else "#contact" for clean in scores]
-            if [m.get("href") for m in marks] != expected_marks or total != f"{sum(scores)}/{len(scores)}":
-                raise ValueError(f"{layout} differs from the {label} calibration trials")
-
     runs = 2 * len(seeds)
     profile = (ROOT / "profile/README.md").read_text(encoding="utf-8")
     if f"**{hits} of {runs} runs**" not in profile or f"**{contacts} runs**" not in profile:

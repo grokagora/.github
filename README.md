@@ -15,8 +15,8 @@ In robotics, scheduled Grok searches already lead to automatic tests when a ques
 **Planned workflow.** A new lead or a schedule will start the team automatically. Operations, the new coordinating role, will route the question to Scout. Researcher will define the test and Tester will run it in the lab.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/bot-teams-mobile.svg">
-  <img src="assets/bot-teams.svg" alt="An event starts the Grok Bot team. Operations routes work through Scout, Researcher, Tester, Reviewer and Writer to a private report. Codex handles exceptions. The owner approves public release.">
+  <source media="(max-width: 640px)" srcset="assets/bot-teams-mobile.webp">
+  <img src="assets/bot-teams.webp" alt="Planned workflow. A scheduled search starts a study. Operations, Scout, Researcher, Tester, Reviewer and Writer prepare a private report under Codex supervision. The lab checks the scores. Public release requires owner approval.">
 </picture>
 
 Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
@@ -34,8 +34,8 @@ In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 c
 The five original roles below illustrate the calibration test. The cube had to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.svg">
-  <img src="assets/research-workflow.svg" alt="The original five roles illustrate calibration in four MuJoCo scenes. Raw readings gave two clean placements. Calibration gave four. Reviewer checks the trials and Writer drafts the brief.">
+  <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.webp">
+  <img src="assets/research-workflow.webp" alt="Recorded MuJoCo simulation. Raw readings caused contact in scenes one and four. Calibration gave four clean placements. Scout, Researcher, Tester, Reviewer and Writer illustrate the original process.">
 </picture>
 
 ## What whale recordings reveal
@@ -90,5 +90,7 @@ We welcome questions from any field. Describe the problem, a possible way to sol
 ## Verify a change
 
 Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and replays the robotics and research tables from saved data. It requires no network access or third-party packages. The [orbit checks](research/astronomy/validation/README.md), [C024 fits](research/astronomy/followup/README.md) and [Apollo waveform analysis](research/lunar/waveforms/README.md) have separate reproduction instructions.
+
+The [diagram templates](scripts/diagrams) use the website’s lockup, fonts and *Scenes of Arcadia*. To refresh the desktop and mobile images, use Python 3.12 with Playwright, WebKit and `cwebp` installed. Run `python3 -I scripts/diagrams/render.py path/to/website/public` against the website checkout. The renderer reads local files only. Inspect the four WebP exports at normal size and commit the [source hashes](scripts/diagrams/sources.json) with them. Use `python3 -I scripts/check.py` to verify the labels, marks, totals and image references.
 
 The [code of conduct](CODE_OF_CONDUCT.md) applies to all project spaces. See [credits and reuse](NOTICE.md) for the scope of the published materials.

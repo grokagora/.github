@@ -13,8 +13,8 @@ In robotics, scheduled Grok searches already lead to automatic tests when a ques
 **Planned workflow.** A new lead or a schedule will start the team automatically. Operations, the new coordinating role, will route the question to Scout. Researcher will define the test and Tester will run it in the lab.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams-mobile.svg">
-  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams.svg" alt="An event starts the Grok Bot team. Operations routes work through Scout, Researcher, Tester, Reviewer and Writer to a private report. Codex handles exceptions. The owner approves public release.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams-mobile.webp">
+  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams.webp" alt="Planned workflow. A scheduled search starts a study. Operations, Scout, Researcher, Tester, Reviewer and Writer prepare a private report under Codex supervision. The lab checks the scores. Public release requires owner approval.">
 </picture>
 
 Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
@@ -74,8 +74,8 @@ In a [separate MuJoCo test](https://github.com/grokagora/.github/tree/main/resea
 The calibration example shows the five original roles. A clean placement requires the cube to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.svg">
-  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow.svg" alt="The original five roles illustrate calibration in four MuJoCo scenes. Raw readings gave two clean placements. Calibration gave four. Reviewer checks the trials and Writer drafts the brief.">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.webp">
+  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow.webp" alt="Recorded MuJoCo simulation. Raw readings caused contact in scenes one and four. Calibration gave four clean placements. Scout, Researcher, Tester, Reviewer and Writer illustrate the original process.">
 </picture>
 
 Each brief names the baseline, the conditions and the limits of the evidence. These early results cover a simulated gripper and one object. We have yet to test the methods on physical hardware.
