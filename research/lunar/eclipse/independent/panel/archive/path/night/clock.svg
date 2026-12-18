@@ -1,0 +1,514 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="795" viewBox="0 0 1360 795" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Apollo 15’s clock tracked a thermometer</title>
+<desc id="description">After allowing for the processor, annual cycle and linear drift, timing varies closely with the processor temperature reading. There is little overall association with short-period seismometer readings.</desc>
+<rect width="100%" height="100%" fill="#101d29"/>
+<text x="51.00" y="48.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">APOLLO 15     /     HADLEY     /     1971–1977</text>
+<text x="1309.00" y="48.00" fill="#b9cad7" font-size="18" font-weight="700" text-anchor="end">GROKAGORA     /     LUNAR ARCHIVE</text>
+<text x="49.00" y="109.00" fill="#fcf7e9" font-size="48" font-weight="700" text-anchor="start">Apollo 15’s clock tracked a thermometer</text>
+<text x="51.00" y="151.00" fill="#b9cad7" font-size="24" font-weight="400" text-anchor="start">Each dot is one of 76 lunar midnights. Both plots use the same timing measurements.</text>
+<path d="M51.00 179.00 L1309.00 179.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="118.00" y="222.00" fill="#fcf7e9" font-size="23" font-weight="700" text-anchor="start">Processor thermometer  /  counts</text>
+<text x="118.00" y="258.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Correlation  −0.970</text>
+<path d="M118.00 596.00 L630.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.00" y="602.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-8</text>
+<path d="M118.00 517.75 L630.00 517.75" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.00" y="523.75" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-4</text>
+<path d="M118.00 439.50 L630.00 439.50" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.00" y="445.50" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M118.00 361.25 L630.00 361.25" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.00" y="367.25" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">4</text>
+<path d="M118.00 283.00 L630.00 283.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.00" y="289.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">8</text>
+<path d="M166.00 283.00 L166.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="166.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">-10</text>
+<path d="M326.00 283.00 L326.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="326.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">0</text>
+<path d="M486.00 283.00 L486.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="486.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">10</text>
+<g><title>1971-08-20 UTC, processor X</title>
+<circle cx="296.91" cy="427.74" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-09-19 UTC, processor X</title>
+<circle cx="355.33" cy="466.06" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-10-18 UTC, processor X</title>
+<circle cx="371.62" cy="462.62" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-11-17 UTC, processor X</title>
+<circle cx="359.05" cy="457.51" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-12-17 UTC, processor Y</title>
+<circle cx="191.78" cy="336.52" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1972-01-15 UTC, processor X</title>
+<circle cx="353.12" cy="467.60" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-02-14 UTC, processor X</title>
+<circle cx="354.79" cy="465.89" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-03-14 UTC, processor X</title>
+<circle cx="390.22" cy="467.15" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-04-13 UTC, processor X</title>
+<circle cx="375.56" cy="471.16" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-05-12 UTC, processor X</title>
+<circle cx="414.50" cy="477.03" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-06-11 UTC, processor X</title>
+<circle cx="401.28" cy="483.40" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-07-10 UTC, processor X</title>
+<circle cx="349.75" cy="449.66" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-08-09 UTC, processor X</title>
+<circle cx="331.76" cy="452.84" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-09-07 UTC, processor X</title>
+<circle cx="355.38" cy="453.13" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-10-07 UTC, processor X</title>
+<circle cx="327.27" cy="450.58" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-11-05 UTC, processor X</title>
+<circle cx="328.45" cy="445.93" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-12-05 UTC, processor X</title>
+<circle cx="302.60" cy="440.49" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-01-04 UTC, processor X</title>
+<circle cx="313.94" cy="435.75" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-02-02 UTC, processor X</title>
+<circle cx="309.65" cy="433.06" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-03-04 UTC, processor X</title>
+<circle cx="319.76" cy="433.21" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-04-02 UTC, processor X</title>
+<circle cx="307.70" cy="436.28" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-05-02 UTC, processor X</title>
+<circle cx="335.25" cy="441.60" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-05-31 UTC, processor X</title>
+<circle cx="331.79" cy="447.97" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-06-30 UTC, processor X</title>
+<circle cx="345.91" cy="473.44" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-07-29 UTC, processor X</title>
+<circle cx="390.92" cy="477.55" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-08-28 UTC, processor X</title>
+<circle cx="367.31" cy="478.94" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-09-26 UTC, processor X</title>
+<circle cx="400.24" cy="477.37" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-10-26 UTC, processor X</title>
+<circle cx="393.43" cy="473.37" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-11-24 UTC, processor X</title>
+<circle cx="368.13" cy="487.61" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-12-24 UTC, processor X</title>
+<circle cx="393.50" cy="482.44" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-01-23 UTC, processor X</title>
+<circle cx="379.04" cy="478.87" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-02-21 UTC, processor X</title>
+<circle cx="410.69" cy="477.92" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-03-23 UTC, processor X</title>
+<circle cx="429.05" cy="479.95" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-04-21 UTC, processor X</title>
+<circle cx="425.17" cy="504.13" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-05-21 UTC, processor X</title>
+<circle cx="485.88" cy="529.84" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-06-19 UTC, processor X</title>
+<circle cx="143.57" cy="301.34" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-07-19 UTC, processor X</title>
+<circle cx="179.63" cy="325.81" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-08-17 UTC, processor X</title>
+<circle cx="180.41" cy="328.27" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-09-16 UTC, processor X</title>
+<circle cx="147.10" cy="288.65" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-10-15 UTC, processor X</title>
+<circle cx="181.91" cy="344.13" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-11-14 UTC, processor X</title>
+<circle cx="186.86" cy="339.13" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-12-13 UTC, processor X</title>
+<circle cx="190.11" cy="333.73" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-01-12 UTC, processor X</title>
+<circle cx="160.70" cy="348.98" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-02-10 UTC, processor X</title>
+<circle cx="180.72" cy="346.98" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-03-12 UTC, processor X</title>
+<circle cx="206.51" cy="367.49" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-04-11 UTC, processor X</title>
+<circle cx="222.76" cy="371.24" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-05-10 UTC, processor X</title>
+<circle cx="252.04" cy="396.54" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-06-09 UTC, processor X</title>
+<circle cx="279.03" cy="422.49" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-07-08 UTC, processor X</title>
+<circle cx="282.53" cy="428.05" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-08-07 UTC, processor X</title>
+<circle cx="305.57" cy="431.50" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-09-05 UTC, processor X</title>
+<circle cx="321.75" cy="451.67" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-10-04 UTC, processor X</title>
+<circle cx="314.45" cy="468.95" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-11-03 UTC, processor X</title>
+<circle cx="369.41" cy="464.47" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-12-03 UTC, processor X</title>
+<circle cx="394.19" cy="478.60" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-01-01 UTC, processor X</title>
+<circle cx="430.18" cy="493.29" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-01-31 UTC, processor X</title>
+<circle cx="394.49" cy="490.33" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-02-29 UTC, processor X</title>
+<circle cx="426.90" cy="509.72" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-03-30 UTC, processor X</title>
+<circle cx="456.25" cy="532.07" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-04-29 UTC, processor Y</title>
+<circle cx="147.51" cy="343.33" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-05-28 UTC, processor Y</title>
+<circle cx="289.48" cy="447.45" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-06-26 UTC, processor Y</title>
+<circle cx="188.03" cy="355.67" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-07-26 UTC, processor Y</title>
+<circle cx="363.39" cy="496.96" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-08-24 UTC, processor Y</title>
+<circle cx="248.68" cy="400.84" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-09-23 UTC, processor Y</title>
+<circle cx="282.85" cy="419.14" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-10-22 UTC, processor Y</title>
+<circle cx="304.43" cy="434.91" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-11-21 UTC, processor Y</title>
+<circle cx="331.74" cy="449.22" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-12-21 UTC, processor Y</title>
+<circle cx="388.95" cy="483.09" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-01-19 UTC, processor Y</title>
+<circle cx="318.24" cy="420.61" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-02-18 UTC, processor Y</title>
+<circle cx="343.63" cy="458.48" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-03-19 UTC, processor Y</title>
+<circle cx="211.71" cy="362.39" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-04-18 UTC, processor Y</title>
+<circle cx="268.29" cy="405.90" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-05-17 UTC, processor Y</title>
+<circle cx="349.81" cy="431.51" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-06-16 UTC, processor Y</title>
+<circle cx="388.23" cy="476.95" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-07-15 UTC, processor Y</title>
+<circle cx="433.94" cy="501.62" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-08-14 UTC, processor Y</title>
+<circle cx="534.77" cy="543.49" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-09-12 UTC, processor Y</title>
+<circle cx="608.54" cy="582.43" r="4.8" fill="#ffcb6b"/>
+</g>
+<text x="374.00" y="666.00" fill="#fcf7e9" font-size="20" font-weight="700" text-anchor="middle">Frame interval  /  parts per million</text>
+<text x="790.00" y="222.00" fill="#fcf7e9" font-size="23" font-weight="700" text-anchor="start">Seismometer  /  log fluctuation</text>
+<text x="790.00" y="258.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Correlation  +0.028</text>
+<path d="M790.00 596.00 L1302.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="602.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-0.24</text>
+<path d="M790.00 543.83 L1302.00 543.83" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="549.83" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-0.18</text>
+<path d="M790.00 491.67 L1302.00 491.67" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="497.67" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-0.12</text>
+<path d="M790.00 439.50 L1302.00 439.50" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="445.50" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">-0.06</text>
+<path d="M790.00 387.33 L1302.00 387.33" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="393.33" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M790.00 335.17 L1302.00 335.17" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="341.17" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0.06</text>
+<path d="M790.00 283.00 L1302.00 283.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="772.00" y="289.00" fill="#b9cad7" font-size="17" font-weight="400" text-anchor="end">0.12</text>
+<path d="M838.00 283.00 L838.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="838.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">-10</text>
+<path d="M998.00 283.00 L998.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="998.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">0</text>
+<path d="M1158.00 283.00 L1158.00 596.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="1158.00" y="625.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">10</text>
+<g><title>1971-08-20 UTC, processor X</title>
+<circle cx="968.91" cy="379.14" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-09-19 UTC, processor X</title>
+<circle cx="1027.33" cy="568.63" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-10-18 UTC, processor X</title>
+<circle cx="1043.62" cy="368.19" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-11-17 UTC, processor X</title>
+<circle cx="1031.05" cy="352.50" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1971-12-17 UTC, processor Y</title>
+<circle cx="863.78" cy="363.08" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1972-01-15 UTC, processor X</title>
+<circle cx="1025.12" cy="347.94" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-02-14 UTC, processor X</title>
+<circle cx="1026.79" cy="381.70" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-03-14 UTC, processor X</title>
+<circle cx="1062.22" cy="425.97" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-04-13 UTC, processor X</title>
+<circle cx="1047.56" cy="429.34" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-05-12 UTC, processor X</title>
+<circle cx="1086.50" cy="372.03" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-06-11 UTC, processor X</title>
+<circle cx="1073.28" cy="362.51" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-07-10 UTC, processor X</title>
+<circle cx="1021.75" cy="344.80" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-08-09 UTC, processor X</title>
+<circle cx="1003.76" cy="326.38" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-09-07 UTC, processor X</title>
+<circle cx="1027.38" cy="353.48" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-10-07 UTC, processor X</title>
+<circle cx="999.27" cy="335.37" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-11-05 UTC, processor X</title>
+<circle cx="1000.45" cy="347.27" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1972-12-05 UTC, processor X</title>
+<circle cx="974.60" cy="358.83" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-01-04 UTC, processor X</title>
+<circle cx="985.94" cy="362.22" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-02-02 UTC, processor X</title>
+<circle cx="981.65" cy="401.50" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-03-04 UTC, processor X</title>
+<circle cx="991.76" cy="422.27" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-04-02 UTC, processor X</title>
+<circle cx="979.70" cy="431.95" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-05-02 UTC, processor X</title>
+<circle cx="1007.25" cy="379.30" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-05-31 UTC, processor X</title>
+<circle cx="1003.79" cy="330.86" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-06-30 UTC, processor X</title>
+<circle cx="1017.91" cy="311.21" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-07-29 UTC, processor X</title>
+<circle cx="1062.92" cy="374.36" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-08-28 UTC, processor X</title>
+<circle cx="1039.31" cy="416.28" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-09-26 UTC, processor X</title>
+<circle cx="1072.24" cy="446.81" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-10-26 UTC, processor X</title>
+<circle cx="1065.43" cy="431.48" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-11-24 UTC, processor X</title>
+<circle cx="1040.13" cy="415.24" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1973-12-24 UTC, processor X</title>
+<circle cx="1065.50" cy="370.29" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-01-23 UTC, processor X</title>
+<circle cx="1051.04" cy="424.20" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-02-21 UTC, processor X</title>
+<circle cx="1082.69" cy="400.49" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-03-23 UTC, processor X</title>
+<circle cx="1101.05" cy="388.56" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-04-21 UTC, processor X</title>
+<circle cx="1097.17" cy="410.06" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-05-21 UTC, processor X</title>
+<circle cx="1157.88" cy="366.25" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-06-19 UTC, processor X</title>
+<circle cx="815.57" cy="459.78" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-07-19 UTC, processor X</title>
+<circle cx="851.63" cy="527.18" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-08-17 UTC, processor X</title>
+<circle cx="852.41" cy="480.37" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-09-16 UTC, processor X</title>
+<circle cx="819.10" cy="404.12" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-10-15 UTC, processor X</title>
+<circle cx="853.91" cy="373.08" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-11-14 UTC, processor X</title>
+<circle cx="858.86" cy="410.64" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1974-12-13 UTC, processor X</title>
+<circle cx="862.11" cy="359.44" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-01-12 UTC, processor X</title>
+<circle cx="832.70" cy="365.29" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-02-10 UTC, processor X</title>
+<circle cx="852.72" cy="401.34" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-03-12 UTC, processor X</title>
+<circle cx="878.51" cy="345.11" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-04-11 UTC, processor X</title>
+<circle cx="894.76" cy="361.73" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-05-10 UTC, processor X</title>
+<circle cx="924.04" cy="319.31" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-06-09 UTC, processor X</title>
+<circle cx="951.03" cy="360.59" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-07-08 UTC, processor X</title>
+<circle cx="954.53" cy="392.94" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-08-07 UTC, processor X</title>
+<circle cx="977.57" cy="407.51" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-09-05 UTC, processor X</title>
+<circle cx="993.75" cy="375.47" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-10-04 UTC, processor X</title>
+<circle cx="986.45" cy="359.66" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-11-03 UTC, processor X</title>
+<circle cx="1041.41" cy="383.44" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1975-12-03 UTC, processor X</title>
+<circle cx="1066.19" cy="384.57" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-01-01 UTC, processor X</title>
+<circle cx="1102.18" cy="349.27" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-01-31 UTC, processor X</title>
+<circle cx="1066.49" cy="383.87" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-02-29 UTC, processor X</title>
+<circle cx="1098.90" cy="386.75" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-03-30 UTC, processor X</title>
+<circle cx="1128.25" cy="349.14" r="4.8" fill="#68e6d3"/>
+</g>
+<g><title>1976-04-29 UTC, processor Y</title>
+<circle cx="819.51" cy="403.29" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-05-28 UTC, processor Y</title>
+<circle cx="961.48" cy="332.59" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-06-26 UTC, processor Y</title>
+<circle cx="860.03" cy="367.42" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-07-26 UTC, processor Y</title>
+<circle cx="1035.39" cy="419.27" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-08-24 UTC, processor Y</title>
+<circle cx="920.68" cy="337.47" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-09-23 UTC, processor Y</title>
+<circle cx="954.85" cy="342.31" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-10-22 UTC, processor Y</title>
+<circle cx="976.43" cy="311.79" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-11-21 UTC, processor Y</title>
+<circle cx="1003.74" cy="347.61" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1976-12-21 UTC, processor Y</title>
+<circle cx="1060.95" cy="510.38" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-01-19 UTC, processor Y</title>
+<circle cx="990.24" cy="424.96" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-02-18 UTC, processor Y</title>
+<circle cx="1015.63" cy="492.93" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-03-19 UTC, processor Y</title>
+<circle cx="883.71" cy="343.40" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-04-18 UTC, processor Y</title>
+<circle cx="940.29" cy="398.85" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-05-17 UTC, processor Y</title>
+<circle cx="1021.81" cy="365.66" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-06-16 UTC, processor Y</title>
+<circle cx="1060.23" cy="403.18" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-07-15 UTC, processor Y</title>
+<circle cx="1105.94" cy="454.42" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-08-14 UTC, processor Y</title>
+<circle cx="1206.77" cy="409.22" r="4.8" fill="#ffcb6b"/>
+</g>
+<g><title>1977-09-12 UTC, processor Y</title>
+<circle cx="1280.54" cy="331.50" r="4.8" fill="#ffcb6b"/>
+</g>
+<text x="1046.00" y="666.00" fill="#fcf7e9" font-size="20" font-weight="700" text-anchor="middle">Frame interval  /  parts per million</text>
+<path d="M51.00 696.00 L1309.00 696.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="63.00" cy="737.00" r="6" fill="#68e6d3"/>
+<text x="80.00" y="744.00" fill="#b9cad7" font-size="20" font-weight="400" text-anchor="start">Processor X</text>
+<circle cx="255.00" cy="737.00" r="6" fill="#ffcb6b"/>
+<text x="272.00" y="744.00" fill="#b9cad7" font-size="20" font-weight="400" text-anchor="start">Processor Y</text>
+<text x="472.00" y="744.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Both axes remove processor offsets, the annual cycle and linear drift.</text>
+</svg>

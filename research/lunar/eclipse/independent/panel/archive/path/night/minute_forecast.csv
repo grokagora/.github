@@ -1,0 +1,4 @@
+offset,midnight_train,train,test,mean_log_rmse,annual_log_rmse,lunar12_log_rmse
+-4,42,40,31,0.08151562,0.08090169,0.07473203
+4,42,41,34,0.07319359,0.06542514,0.07494853
+pooled,42,81,65,0.07727443,0.07321547,0.07484535

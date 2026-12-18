@@ -115,6 +115,92 @@ def check_annual_controls():
     assert len(rows("night/power_dates.csv")) == 3 * 76
 
 
+def check_night_timing():
+    medians = [r for r in rows("night/clock_merge.csv") if r["metric"] == "p50" and r["kind"] == "all"]
+    assert [(int(r["n"]), int(r["strictly_descending"])) for r in medians] == [
+        (74, 74),
+        (74, 74),
+        (71, 63),
+    ]
+    assert float(medians[0]["min_early"]) > 0.60 > float(medians[0]["max_late"])
+    data = rows("night/dial.csv")
+    assert len(data) == 12 * 76 * 3
+    for r in data:
+        assert bool(r["score"]) == (int(r["blocks"]) >= (180 if r["method"] == "hour" else 30))
+        if r["score"]:
+            assert (float(r["score"]) > 0.60) == (r["label"] == "early")
+            assert (r["label"] == "early") == ((float(r["offset"]) < 0) == bool(int(r["correct"])))
+    test = [r for r in data if abs(float(r["offset"])) == 3.5 and r["score"]]
+    hour, middle, spread = [
+        {r["center"]: int(r["correct"]) for r in test if r["method"] == method}
+        for method in ("hour", "middle", "spread")
+    ]
+    assert len(hour) == 144 and sum(hour.values()) == 142
+    common = middle.keys() & spread.keys()
+    assert len(common) == 143 and all(spread[k] >= middle[k] for k in common)
+    assert [sum(scores[k] for k in common) for scores in (middle, spread)] == [130, 140]
+    minutes = rows("night/minute.csv")
+    assert len(minutes) == 152 * 7
+    primary = [r for r in minutes if r["method"] == "spread" and r["score"]]
+    assert len(primary) == 96 and all(r["correct"] == "1" for r in primary)
+    assert len({r["midnight"] for r in primary}) == 68
+    scores = {
+        (r["group"], r["method"]): (int(r["n"]), int(r["right"]))
+        for r in rows("night/minute_scores.csv")
+        if r["offset"] == "pooled"
+    }
+    assert scores["matched", "continuous"] == (96, 86)
+    assert scores["both60", "spread"] == (0, 0)
+    assert scores["both60", "spread38"] == (120, 119)
+    assert scores["both60", "continuous38"] == (120, 97)
+    early, late, pooled = rows("night/minute_forecast.csv")
+    assert all(float(r["annual_log_rmse"]) < float(r["mean_log_rmse"]) for r in [early, late, pooled])
+    assert float(early["lunar12_log_rmse"]) < float(early["annual_log_rmse"])
+    assert int(pooled["test"]) == 65
+    clock = rows("night/clock_residual.csv")[0]
+    assert round(float(clock["at30_r"]), 3) == -0.970 and round(float(clock["clean_r"]), 3) == 0.028
+    shape = rows("night/season_shape_fit.csv")[1]
+    assert shape["period"] == "later" and shape["positive"] == "9"
+    assert rows("night/rounds_ratio.csv")[1]["n"] == "49"
+    assert rows("night/cooling_share.csv")[0]["tc_ahead"] == "32"
+    assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
+
+
+def check_leveling():
+    hours = sorted(rows("night/excursions.csv"), key=lambda r: float(r["r189"]))
+    assert len(hours) == 882 and hours[-1]["center"] == "1971-09-22T11:00:00"
+    assert float(hours[-2]["r189"]) < 0.35 and float(hours[-1]["r189"]) > 0.994
+    receipts = [r for r in rows("night/leveling.csv") if r["octal"] == "072"]
+    assert [round(float(r["rms"]), 2) for r in receipts[:4]] == [18.83, 0.69, 0.79, 19.15]
+    assert [r["side"] for r in receipts[:4]] == ["before", "after"] * 2
+    t = [datetime.fromisoformat(r["receipt_utc"]) for r in receipts[::2]]
+    assert (t[1] - t[0]).total_seconds() == 179.924
+    for channel in ("mh1", "mh2", "mhz"):
+        a, b, c, d = (float(r[channel]) for r in receipts[:4])
+        assert a > b and c < d
+    sites = rows("night/leveling_sites.csv")
+    assert [r["station"] for r in sites] == ["S12", "S14", "S15"]
+    assert sites[0]["present"] == "0" and float(sites[1]["r189"]) < .02
+    assert float(sites[2]["r189"]) > .994
+    controls = [r for r in receipts if r["receipt_utc"] >= "1971-09-22T16:00"]
+    assert len(controls) == 24 and max(float(r["rms"]) for r in controls) < 0.74
+    trace = rows("night/leveling_trace.csv")
+    assert [float(r["seconds"]) for r in trace if r["octal"] == "072"] == [0, 179.924]
+    periods = [
+        r
+        for r in rows("night/leveling_series.csv")
+        if r["start"] >= "1971-09-22T04:00" and r["end"] < "1971-09-22T13:53:18"
+    ]
+    assert len(periods) == 648 and min(float(r["r189"]) for r in periods) > 0.977
+    scans = rows("night/leveling_scan.csv")
+    assert len(scans) == 18 and all(abs(int(r["peak_minus_actual_frames"])) <= 8 for r in scans)
+    assert min(float(r["observed"]) for r in scans) > 21.6
+    assert max(float(r["nonoverlap_peak"]) for r in scans) < 4.91
+    base = next(r for r in scans if r["width"] == "50" and r["guard"] == "4")
+    assert base["positions"] == "127782" and base["at_least_as_high"] == "1"
+    assert base["peak_utc"] == receipts[0]["receipt_utc"]
+
+
 def check_nights():
     data = rows("night/midnights.csv")
     assert len(data) == 76 and [r["utc"] for r in data] == [r["utc"] for r in rows("night/dates.csv")]
@@ -786,6 +872,8 @@ if __name__ == "__main__":
     check_controls()
     check_sunshield()
     check_nights()
+    check_night_timing()
+    check_leveling()
     check_forecast()
     check_annual_controls()
     check_stations()

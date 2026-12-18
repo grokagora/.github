@@ -9,14 +9,13 @@ from pathlib import Path
 from struct import iter_unpack
 
 import numpy as np
+from gain import HERE, save, state
 from obspy import UTCDateTime, read
 from obspy.io.alsep.pse.parser import parse_pse_frame_to_alsep_words
 from obspy.io.alsep.wt.parser import parse_wtn_frame_to_alsep_words
 
-from gain import HERE, save, state
 
-
-def frames(path, start, end):
+def frames(path, start, end, *, include_axes=False):
     wtn = path.name.startswith("wtn.")
     width = 96 if wtn else 72
     raw = path.read_bytes()
@@ -38,6 +37,8 @@ def frames(path, start, end):
                 else parse_pse_frame_to_alsep_words(packet, True)
             )
             samples = [w[k] if k not in (2, 24, 46, 56) else -1 for k in range(2, 65, 2)]
+            if include_axes:
+                samples.extend(w[k] for k in (9, 25, 41, 57, 11, 27, 43, 59, 13, 29, 45, 61))
             yield epoch + timedelta(milliseconds=m), samples, w[46]
 
 

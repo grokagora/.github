@@ -2,6 +2,10 @@
 
 **For six years after Apollo 15, the short-period seismometer at Hadley tended to record larger fluctuations around February.** This pattern shows up even in the middle of the long lunar night. We can reproduce it from the original digital counts without adjusting the station clock. We do not know how much came from the ground, the sensor or the electronics.
 
+[Can the instrument tell which side of midnight it is?](dial.md) One cutoff classified 142 of 144 usable hours taken 3½ Earth days before or after midnight. An error in the wider search exposed [a repeating signal that paused for three minutes between two motor commands](leveling.md).
+
+[How the timing test started](early.md) · [Station clock and processor temperature](clock.md) · [Which frequencies changed](season_shape.md)
+
 [A yearly curve fitted to the first 42 lunar midnights](forecast.md) reduced prediction error by 25% on the next 34 compared with using the earlier average. [Sunlight during the preceding lunar day](illumination.md) peaks in the same season. The [frequency comparison](power_ratio.md) and [matched instrument readings](offset_pairs.md) narrow the possible explanations.
 
 [An eight-minute cycle appears to come from a heater in the ion detector](side.md). That explains a feature of station power. The yearly pattern remains open.
