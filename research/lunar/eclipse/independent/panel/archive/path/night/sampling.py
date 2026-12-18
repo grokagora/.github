@@ -1,4 +1,4 @@
-"""Estimate six-hour Apollo 15 statistics with 60 contiguous or distributed blocks."""
+"""Estimate six-hour Apollo statistics with 60 contiguous or distributed blocks."""
 
 import argparse
 import hashlib
@@ -15,13 +15,13 @@ OFFSETS = (-2, -1, 0, 1, 2)
 QUANTILES = (0.1, 0.5)
 
 
-def samples(center, path):
+def samples(center, path, station="S15"):
     values = np.full(2160, np.nan)
     start = UTCDateTime(center) - 10800
     if not path.stat().st_size:
         return values
     for trace in read(str(path), format="MSEED"):
-        if (trace.stats.station, trace.stats.channel, trace.stats.sampling_rate) != ("S15", "SHZ", 53):
+        if (trace.stats.station, trace.stats.channel, trace.stats.sampling_rate) != (station, "SHZ", 53):
             raise ValueError(f"Unexpected data {trace.id}")
         n = len(trace) // 530
         blocks = trace.data[: n * 530].reshape(n, 530)
@@ -45,11 +45,11 @@ def estimates(matrix):
     return est
 
 
-def windows(day, offset):
+def windows(day, offset, station="S15"):
     center = datetime.fromisoformat(day) + timedelta(days=offset)
-    path = fetch(center)
+    path = fetch(center, station)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    a = samples(center, path)
+    a = samples(center, path, station)
     count = int(np.isfinite(a).sum())
     scores = np.full((2, 2, 36), np.nan)
     numbers = [day, offset, count]
@@ -67,11 +67,11 @@ def windows(day, offset):
         numbers.extend(np.round([target, *error], 9))
     scores[:, :, ~paired] = np.nan
     x = np.cos((center - EPOCH).total_seconds() * 2 * np.pi / (86400 * YEAR))
-    return numbers + [digest], scores, x
+    return numbers + [digest], scores, x, a
 
 
 def compare(offset, rows):
-    numbers, values, cosine = zip(*rows)
+    numbers, values, cosine, _ = zip(*rows)
     n = np.array([r[2] for r in numbers])
     coverage = np.array([r[3:6] for r in numbers])
     usable = coverage[:, 2] > 0

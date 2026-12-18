@@ -2,6 +2,8 @@
 
 **The pilot announced his approach to the magnetometer, asked about a bubble level and later reported checking the station again. The minutes containing those three calls rank second, first and third in recorded seismic change during the second moonwalk.** Only the first station check also has [two nearly dark solar readings](../README.md).
 
+On the next moonwalk the crew [counted to pull a stuck core](pulls.md). The seismic record rose with the effort even while all three solar channels stayed bright. [Hear the seismometer at 32× speed](core.wav).
+
 ![Three-axis seismic change across 321 UTC minutes, with a larger view of the three calls](motion.svg)
 
 [Listen to the approach](https://apollojournals.org/alsj/a15/a15v.1473326.mpg) · [Hear the question](https://apollojournals.org/alsj/a15/a15v.1473615.mpg) · [Watch the return](https://apollojournals.org/alsj/a15/a15v.1475315.mpg) · [Read the method and all ranks](motion.md)

@@ -1,6 +1,6 @@
 # Four minutes off camera on Apollo 15
 
-**The pilot described where he was going. A magnetometer reacted. Seventy-two seconds after its highest recorded value, two solar cells on a different instrument went nearly dark just as he asked about its station’s bubble level.** The timing supports a passing shadow from the pilot or his gear. The instruments cannot identify the object that blocked the light.
+**The pilot described where he was going. A magnetometer reacted. Seventy-two seconds after its highest recorded value that day, two solar cells on a different instrument went nearly dark just as he asked about its station’s bubble level.** The timing supports a passing shadow from the pilot or his gear. The instruments cannot identify the object that blocked the light.
 
 ![A magnetic surge, then a pair of low solar samples around the pilot’s level question](route.svg)
 
@@ -12,9 +12,13 @@
 
 [The 32-second break](continuity.md) was the day's longest gap between valid magnetic readings. A separate tape contains all 53 expected station frames, including two ordinary solar readings. The other nine gaps longer than three seconds each preserved at most one good frame. The recorded field changed most strongly in the same reconstructed direction on both sides, with opposite signs. This helps rule out a general radio outage. The true field inside the gap remains unknown.
 
+[Four weeks of data](month.md) give 232 gaps longer than three seconds. The approach ranks first by the weaker of the two bordering field strengths. [Flight commands and the timer](flip_clock.md) argue against routine calibration. Other gaps also show intact transmissions and a reversal of the dominant component.
+
 ## A third instrument picked up both visits
 
 [The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The [powered drill test](nearby/drill.md) failed to distinguish drilling reliably. TV shows the commander standing back at the strongest ten-second peak. He was at the drill again when the cells darkened.
+
+On the next moonwalk the crew [counted together to free a stuck core](nearby/pulls.md). All twelve counting calls scored above the median of the other crew calls for short-period seismic motion. The solar cells stayed bright. This gives us a separate check on the seismometer during crew activity away from the station.
 
 ## Two instruments about 14 metres apart
 

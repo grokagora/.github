@@ -18,17 +18,17 @@ def median(blocks, ix):
     return result
 
 
-def trials(rows, offset):
+def trials(rows, offset, station="S15"):
     rng = np.random.default_rng(20261218)
     grid = np.arange(2160)
     for r in rows:
         if int(r["offset_d"]) != offset or not r["p50"]:
             continue
         center = datetime.fromisoformat(r["utc"]) + timedelta(days=offset)
-        path = fetch(center)
+        path = fetch(center, station)
         if hashlib.sha256(path.read_bytes()).hexdigest() != r["sha256"]:
             raise ValueError(f"{path.name} changed")
-        a = samples(center, path)
+        a = samples(center, path, station)
         ref = np.nanmedian(a)
         if abs(ref - float(r["p50"])) > 1e-8:
             raise ValueError("Reference changed")
@@ -47,9 +47,9 @@ def trials(rows, offset):
         yield residual
 
 
-def summary(rows):
-    for offset in (-1, 1):
-        results = list(trials(rows, offset))
+def summary(rows, station="S15", offsets=(-1, 1)):
+    for offset in offsets:
+        results = list(trials(rows, offset, station))
         for label, j in (("contiguous", 0), ("random", 2), ("jitter", 3)):
             paired = []
             for a in results:

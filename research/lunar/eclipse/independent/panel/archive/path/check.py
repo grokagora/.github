@@ -260,9 +260,108 @@ def check_sampling():
     assert len(pairs) == 24 and all(float(r["contrast_pct"]) > 0 for r in pairs)
 
 
+def check_month():
+    daily = rows("daily.csv")
+    assert len(daily) == 28 and sum(int(r["vectors"]) for r in daily) == 7861624
+    gaps = rows("month.csv")
+    assert len(gaps) == 232 and all(float(r["separation_s"]) > 3 for r in gaps)
+    for r in gaps:
+        assert float(r["weaker_nT"]) == min(float(r[k]) for k in ("before_nT", "after_nT"))
+        assert (r["preserved"] == "1") == (2 * int(r["good_frames"]) >= 0.9 * int(r["missing"]))
+    strong = [r for r in gaps if float(r["weaker_nT"]) >= 40]
+    assert len(strong) == 1 and strong[0]["next_valid"] == daily[0]["peak_utc"]
+    assert strong[0]["good_frames"] == "53" and strong[0]["commands"] == "123@17:09:33.831"
+    kept = [r for r in gaps if r["preserved"] == "1"]
+    assert len(kept) == 70 and all(r["bounded"] == "1" for r in kept)
+    assert sum(not r["boundary"] for r in kept) == 58
+    axes = [
+        (r["axis_before"], r["axis_after"]) for r in kept if r["axis_before"] and r["axis_after"]
+    ]
+    assert len(axes) == 44 and sum(a[1] == b[1] and a[0] != b[0] for a, b in axes) == 15
+
+
+def check_extraction():
+    trace = {r["utc"]: float(r["forward_10s"]) for r in rows("nearby/core.csv")}
+    assert len(trace) == 600 and max(trace, key=trace.get) == "09:47:44"
+    calls = rows("nearby/voice.csv")
+    assert all(trace[r["utc"]] == float(r["sp"]) for r in calls)
+    counts, others = [
+        [trace[r["utc"]] for r in calls if r["counting"] == flag] for flag in ("1", "0")
+    ]
+    assert (len(counts), len(others)) == (12, 71) and min(counts) > median(others)
+    wins = sum((x > y) + 0.5 * (x == y) for x in counts for y in others)
+    assert round(wins / len(counts) / len(others), 4) == 0.8339
+    full, trimmed = rows("nearby/limits.csv")
+    assert [r["above_other_median"] for r in (full, trimmed)] == ["12", "12"]
+    assert [r["rank_094744"] for r in (full, trimmed)] == ["1", "5"]
+    final = rows("nearby/release.csv")
+    medians = [
+        median(float(r["sp"]) for r in final if a <= float(r["s_after_095100"]) < a + 5)
+        for a in (49, 54)
+    ]
+    assert [round(x, 2) for x in medians] == [35.83, 106.88]
+    clean = [r for r in final if r["limit"] == "0"]
+    for a, expected in [(49, 35.83), (54, 106.12)]:
+        values = [float(r["sp"]) for r in clean if a <= float(r["s_after_095100"]) < a + 5]
+        assert round(median(values), 2) == expected
+
+
+def check_transfer():
+    trials = [
+        r
+        for r in rows("night/transfer_trials.csv")
+        if r["offset_d"] != "0" and r["station"] != "S15" and r["control"] == "contiguous"
+    ]
+    assert len(trials) == 4 and all(
+        3 * int(r["spread_window_wins"]) >= 2 * int(r["windows"]) for r in trials
+    )
+    assert [
+        sum(int(r[k]) for r in trials)
+        for k in ("windows", "spread_window_wins", "pairs", "spread_wins")
+    ] == [274, 273, 9543, 7603]
+    fits = [
+        r
+        for r in rows("night/transfer_calendar.csv")
+        if r["outcome"] == "p50" and r["span"] == "all"
+    ]
+    assert len(fits) == 15 and all(int(r["dates"]) == 54 for r in fits)
+    for r in fits:
+        if r["station"] in ("ratio", "S15", "S15/S16"):
+            assert float(r["omit_year_min_pct"]) > 0
+        if r["station"] == "S16":
+            assert float(r["omit_year_max_pct"]) < 0
+    local = [
+        r
+        for r in rows("night/local_clock_scores.csv")
+        if r["clock"] == "local"
+        and r["offset_d"] == "0"
+        and r["period"] == "all"
+        and r["coverage"] == "matched"
+        and r["station"] == "S15/S16"
+    ]
+    assert sorted((int(r["n"]), round(float(r["contrast_pct"]), 1)) for r in local) == [
+        (16, 11.1),
+        (27, 15.7),
+    ]
+    after = [
+        r
+        for r in rows("night/twilight_scores.csv")
+        if r["clock"].startswith("dusk")
+        and r["period"] == "all"
+        and r["offset"] == "0"
+        and r["hours"] == "24"
+    ]
+    assert len(after) == 3 and all(
+        r["n"] == "42" and 8.8 < float(r["contrast_pct"]) < 10.7 for r in after
+    )
+
+
 if __name__ == "__main__":
     check_visit()
     check_gap()
+    check_month()
+    check_extraction()
+    check_transfer()
     check_sampling()
     check_motion()
     check_instruments()

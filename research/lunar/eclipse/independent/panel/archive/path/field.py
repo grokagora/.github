@@ -37,9 +37,9 @@ WINDOWS = [
 ]
 
 
-def blocks(cache, source):
+def blocks(cache, source, *, filename=None):
     directory, name, digest = source
-    path = cache / (directory + ".tar")
+    path = cache / (filename or directory + ".tar")
     if not path.exists():
         cache.mkdir(exist_ok=True, parents=True)
         subprocess.run(
@@ -81,7 +81,7 @@ def component(raw):
     return ((1 << 17) - x if x >= 1 << 17 else x) / 100
 
 
-def vectors(cache):
+def vectors(cache, *, day_offset=0):
     # The first block starts inside a record. The first complete time word follows
     # 1,842 payload bytes. Two 12-byte control fields split its 500 vectors.
     chunks = []
@@ -93,7 +93,7 @@ def vectors(cache):
     previous = -1
     for start in range(1842, len(data) - 4541, 4542):
         row = data[start : start + 4542]
-        stamp = six(row[:6]) - EPOCH_MS
+        stamp = six(row[:6]) - EPOCH_MS - day_offset * 86400000
         if not -151000 < stamp < 86400000:
             continue
         if row[1536:1542] != bytes((0, 3, 63, 0, 0, 0)) or row[3078:3084] != bytes((0, 3, 49, 0, 0, 3)):
