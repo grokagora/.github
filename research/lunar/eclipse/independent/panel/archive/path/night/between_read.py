@@ -12,7 +12,8 @@ from raw import fluctuations
 from spectrum import AWAY, BAND, HZ, spectrum
 
 
-def regular_blocks(clip):
+def regular_blocks(clip, station="S15"):
+    slots = {"S14": 30, "S15": 28, "S16": 29}[station]
     for tr in clip:
         x = tr.data[: len(tr) // 530 * 530].reshape(-1, 530)
         valid = x != -1
@@ -24,29 +25,31 @@ def regular_blocks(clip):
             & (peak > 0)
             & (peak <= 8)
             & (valid[:, 32:] == valid[:, :-32]).all(1)
-            & (valid[:, :32].sum(1) == 28)
-            & (mask[:, :32].sum(1) == 24)
+            & (valid[:, :32].sum(1) == slots)
+            & (mask[:, :32].sum(1) == 2 * slots - 32)
         )
         yield steps[keep], mask[keep]
 
 
-def measure(row):
+def measure(row, station="S15", *, cold_check=False):
     center = datetime.fromisoformat(row["center"])
-    path = hour(center)
+    path = hour(center, station)
     digest = sha256(path.read_bytes()).hexdigest()
     traces = read(str(path), format="MSEED") if path.stat().st_size else Stream()
     t = UTCDateTime(center)
     clip = traces.slice(t - 1800, t + 1800, nearest_sample=False)
-    _, original, good = fluctuations(clip, "S15")
+    _, original, good = fluctuations(clip, station)
     score = np.median(good) if len(good) >= 180 else ""
-    segments = list(regular_blocks(clip))
+    segments = list(regular_blocks(clip, station))
     n = sum(len(d) for d, _ in segments)
-    power = [""] * 4
+    power = [""] * (5 if cold_check else 4)
     if n >= 180:
         d, mask = (np.vstack(v) for v in zip(*segments, strict=True))
         p = spectrum(d, mask)
         high = HZ >= 10
         power = [p[k].sum() for k in (BAND, high, BAND & AWAY, high & AWAY)]
+        if cold_check:
+            power.append(p[BAND].sum() - p[53:60].sum())
         if min(power) <= 0:
             raise ValueError(f"Nonpositive power for {center}")
     return [

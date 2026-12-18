@@ -30,6 +30,10 @@ The fitted rise changed from 22.7% in 1975 to 39.6% in 1976 and 8.5% in 1977. On
 
 [Measured hours and hashes](between_hours.csv) · [Band powers](between_power.csv) · [Nightly dots](between_ratio.csv) · [Resampling](between_range.csv) · [Quiet blocks](between_quiet.csv) · [Power by hour and cut](between_quiet_hours.csv)
 
+## What about Apollo 14 and 16?
+
+In a [follow-up using the same 140 hours at three stations](between_sites.md), Apollo 15 still showed a 21.7% increase. The other stations’ estimates were negative with wide uncertainty. We cannot establish that the effect was unique to Hadley.
+
 ## How well did the forecasts work?
 
 The targets were 18, 36 and 60 Earth hours before and after each of 34 lunar midnights in 1975–77. Of 204 requested recordings, 185 individually met the coverage rule. Three nights lacked two usable hours on each side of midnight. The resulting 31 nights supplied 175 hours.

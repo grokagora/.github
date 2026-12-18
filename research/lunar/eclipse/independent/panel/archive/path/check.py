@@ -166,6 +166,31 @@ def check_night_timing():
     assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
 
 
+def check_between_sites():
+    hours = rows("night/between_sites_hours.csv")
+    assert len(hours) == 525
+    centers = {}
+    counts = {}
+    for r in hours:
+        key = r["midnight"], int(r["hours"])
+        if int(r["regular"]) >= 180:
+            centers.setdefault(key, set()).add(r["station"])
+    for (midnight, h), sites in centers.items():
+        if sites == {"S14", "S15", "S16"}:
+            counts.setdefault(midnight, [0, 0])[h > 0] += 1
+    kept = [v for v in counts.values() if min(v) >= 2]
+    assert len(kept) == 26 and sum(map(sum, kept)) == 140
+    fits = {r["comparison"]: r for r in rows("night/between_sites.csv")
+            if r["screen"] == "all" and r["omitted_year"] == "none"}
+    first, center, last = (1 + float(fits[k]["ratio_pct"]) / 100 for k in ("S14", "S15", "S16"))
+    assert first < 1 and last < 1 and center > 1
+    ratio = 100 * (center / (first * last) ** .5 - 1)
+    assert isclose(ratio, float(fits["vs_mean"]["ratio_pct"]), abs_tol=1e-7)
+    assert float(fits["vs_mean"]["low"]) < 0 < float(fits["S15"]["low"])
+    omitted = rows("night/between_sites_drop.csv")
+    assert len(omitted) == 26 and all(19 < float(r["S15"]) < 25 for r in omitted)
+
+
 def check_between():
     predictions = rows("night/between_predictions.csv")
     hours = rows("night/between_hours.csv")
@@ -959,6 +984,7 @@ if __name__ == "__main__":
     check_sunshield()
     check_nights()
     check_night_timing()
+    check_between_sites()
     check_between()
     check_servo()
     check_leveling()

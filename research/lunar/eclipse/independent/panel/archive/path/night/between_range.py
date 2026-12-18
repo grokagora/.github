@@ -8,7 +8,9 @@ from crossover import YEAR, block_indices
 
 def contrasts(x, y, weights):
     # Partial out one baseline per offset separately inside each resample.
-    mean = np.sum(weights * x, axis=-2, keepdims=True) / weights.sum(axis=-2, keepdims=True)
+    total = weights.sum(axis=-2, keepdims=True)
+    # A resample can omit an offset entirely. Its weight is then zero throughout.
+    mean = np.sum(weights * x, axis=-2, keepdims=True) / np.where(total > 0, total, 1)
     centered = x - mean
     beta = (weights * centered * y).sum(axis=(-2, -1)) / (weights * centered**2).sum(axis=(-2, -1))
     return 100 * np.expm1(2 * beta)
