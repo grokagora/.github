@@ -47,13 +47,13 @@ def check_diagrams(workflow, calibration):
     manifest = json.loads((source / "sources.json").read_text())
     layouts = ("bot-teams", "research-workflow")
     images = [stem + size + ".webp" for stem in layouts for size in ("", "-mobile")]
-    files = ["workflow.css", *(name + ".html" for name in layouts)]
+    files = ["workflow.css", "effect.js", *(name + ".html" for name in layouts)]
     for directory, names, key in [(source, files, "templates"), (ROOT / "assets", images, "exports")]:
         checksums = {name: sha256((directory / name).read_bytes()).hexdigest() for name in names}
         if checksums != manifest[key]:
             raise ValueError(f"Refresh the GitHub diagrams after changing {key}")
 
-    inputs = {"brand.css", "logo.svg", "vendor/dm-sans.woff2", "vendor/mono.woff2",
+    inputs = {"brand.css", "brand/distortion.js", "logo.svg", "vendor/dm-sans.woff2", "vendor/mono.woff2",
               "vendor/newsreader.woff2", "vendor/newsreader-italic.woff2", "assets/paper.webp",
               "assets/calibration.webp", "assets/compact/calibration.webp", "assets/cubes/diagram.webp",
               "assets/stills/lift.webp", "assets/stills/lift-wide.webp"}
@@ -65,6 +65,10 @@ def check_diagrams(workflow, calibration):
         raise ValueError("Check the planned Grok Bot roles and status")
     team, example = (ET.parse(source / f"{stem}.html").getroot() for stem in layouts)
     for template, expected in ((team, roles), (example, roles[1:])):
+        canvas, = template.findall(".//canvas")
+        if (canvas not in template.findall(".//div[@class='scene']/canvas")
+                or canvas.get("class") != "digital-effect" or canvas.get("data-intensity") != "60"):
+            raise ValueError("Keep the 60% glitch effect on the illustration only")
         names = [e.text for e in template.findall("ol/li/h2")]
         if names != expected or template.find("header/img").get("src") != "/logo.svg":
             raise ValueError("Check Grokagora branding and role order")

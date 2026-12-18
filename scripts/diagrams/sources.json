@@ -1,14 +1,15 @@
 {
   "exports": {
-    "bot-teams-mobile.webp": "d3948d755bc8f17fbf499be25756e9aa39ee716e61348a6681e177784242c03d",
-    "bot-teams.webp": "1087b4ea10e541e0f413a7db718fb3c8c47cd82620b0db2475760be479700ad4",
-    "research-workflow-mobile.webp": "7b57cb329f2b17c87eb2ae74a354f737f2d91b21ac2f5d45f2c94d4c79428b4d",
-    "research-workflow.webp": "323316b81348a26b8cc75babf1296d2dcbc4e258083eb1d8124e8b6534430525"
+    "bot-teams-mobile.webp": "aff14a2000dbc37449395c2fb899c2eb764ecf3fdbcd194e5fa9e47dadbbf648",
+    "bot-teams.webp": "d0ecf3b3b4b7547c757277802482a4b71b083430177b637128e4488c9cd23cda",
+    "research-workflow-mobile.webp": "980782c7982fae463f936b0a733a46e80fc8248534c188de9e6104bd657c8b0b",
+    "research-workflow.webp": "acaf90cc2f9a12d9be364826a9b7f4a24b8287ba8425dd0d644ae5f8705882a0"
   },
   "templates": {
-    "bot-teams.html": "0495f4a031f63eb157209929b9d2413d2a75ebe16e180760c547b1cbda56cae8",
-    "research-workflow.html": "984b2bd0cb0520581248821ea2db28313aa792e2cda7a6fb3b29f729ec4d18f7",
-    "workflow.css": "fc1133c6821458ecaf434a416cd5487a2b6e87e6b0be58e9778b6a41a2676b50"
+    "bot-teams.html": "9447c846d8dad074e1f6c0d1c4a1ad8c2fa123ede37dcdb50f38efb29b716f77",
+    "effect.js": "d8366bc1514bcc51a7abbd589af41dcf1348a76b56ebd6c3dfb5cd951d05740f",
+    "research-workflow.html": "aaaf7e7d8d02fb00a4e06dddda64dcb3487c6788cad50083e2f9b3c799e28c9a",
+    "workflow.css": "e495f8718fe5c72a340de5ff58d94347d9796bea7483f213dc5ee8489a7b9414"
   },
   "website": {
     "assets/calibration.webp": "e32f4836993373cd0a2130466af73cc60aed8c0a71092f257441dda56a5815bd",
@@ -18,6 +19,7 @@
     "assets/stills/lift-wide.webp": "06584974d7d79a4efa5f873c987496048effe7bb4bb0803b62a952da3248f3c3",
     "assets/stills/lift.webp": "a8a0a855430115f600a7025ce95a0a723d7a02f90ebd26959301beefb42c0ca1",
     "brand.css": "ddaa596e59e5dce9d9255d738df05fa72fea32fb6241825ef0a7541128152127",
+    "brand/distortion.js": "c4e3f921189d1e94e2039bd48fcff45d0142d97f58178b3761a6b7b39194b8ad",
     "logo.svg": "995fca075d1c6be42504c4c5150bb57b51ef9c8b1fd3577ce9596dcfc5a0be99",
     "vendor/dm-sans.woff2": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
     "vendor/mono.woff2": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
