@@ -1,12 +1,14 @@
 """Validate references and replay the research tables offline."""
 
 import csv
+import json
 import math
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -40,25 +42,90 @@ def check_links():
                 raise ValueError(f"{page.relative_to(ROOT)} links to invalid target {link}")
 
 
-def check_diagrams():
-    for path in (ROOT / "assets").glob("*.svg"):
-        svg = ET.parse(path).getroot()
-        for tag in ("title", "desc"):
-            if not svg.findtext(f"{{*}}{tag}", "").strip():
-                raise ValueError(f"{path.name} needs a {tag}")
-        for element in svg.iter():
-            if element.tag.split("}")[-1] in {"script", "foreignObject"}:
-                raise ValueError(f"Unexpected active content in {path.name}")
-            for name, value in element.attrib.items():
-                attr = name.split("}")[-1].lower()
-                if attr.startswith("on") or (attr == "href" and not value.startswith("#")):
-                    raise ValueError(f"Unexpected {attr} in {path.name}")
+def check_diagrams(workflow, calibration):
+    source = ROOT / "scripts/diagrams"
+    manifest = json.loads((source / "sources.json").read_text())
+    layouts = ("bot-teams", "research-workflow")
+    images = [stem + size + ".webp" for stem in layouts for size in ("", "-mobile")]
+    files = ["workflow.css", *(name + ".html" for name in layouts)]
+    for directory, names, key in [(source, files, "templates"), (ROOT / "assets", images, "exports")]:
+        checksums = {name: sha256((directory / name).read_bytes()).hexdigest() for name in names}
+        if checksums != manifest[key]:
+            raise ValueError(f"Refresh the GitHub diagrams after changing {key}")
+
+    inputs = {"brand.css", "logo.svg", "vendor/dm-sans.woff2", "vendor/mono.woff2",
+              "vendor/newsreader.woff2", "vendor/newsreader-italic.woff2", "assets/paper.webp",
+              "assets/calibration.webp", "assets/compact/calibration.webp", "assets/cubes/diagram.webp",
+              "assets/stills/lift.webp", "assets/stills/lift-wide.webp"}
+    if set(manifest["website"]) != inputs:
+        raise ValueError("Check the brand assets and fonts in the diagram export")
+
+    roles = ["Operations", "Scout", "Researcher", "Tester", "Reviewer", "Writer"]
+    if workflow["roles"] != roles or workflow["status"] != "Planned workflow":
+        raise ValueError("Check the planned Grok Bot roles and status")
+    team, example = (ET.parse(source / f"{stem}.html").getroot() for stem in layouts)
+    for template, expected in ((team, roles), (example, roles[1:])):
+        names = [e.text for e in template.findall("ol/li/h2")]
+        if names != expected or template.find("header/img").get("src") != "/logo.svg":
+            raise ValueError("Check Grokagora branding and role order")
+    if team.findtext("header/span") != workflow["status"] or "Codex" not in "".join(team.itertext()):
+        raise ValueError("The workflow must show its planned status and supervisor")
+    if [label.text for label in team.findall("footer/span")] != ["Private report", "Owner approval", "Public release"]:
+        raise ValueError("Check the release decision")
+    if "".join(example.find(".//h1").itertext()) != workflow["question"]:
+        raise ValueError("The calibration heading differs from the study")
+    for group, scores in zip(("raw-trials", "calibrated-trials"), zip(*calibration), strict=True):
+        cells = [cell.text for cell in example.findall(f".//tr[@id='{group}']/td")]
+        marks = ["✓" if clean else "×" for clean in scores]
+        if cells != marks + [f"{sum(scores)}/{len(scores)}"]:
+            raise ValueError(f"The {group} diagram disagrees with the trial records")
+
+    for name in ("README.md", "profile/README.md"):
+        content = (ROOT / name).read_text()
+        prefix = RAW if name.startswith("profile/") else ""
+        for stem in layouts:
+            image = re.escape(f"{prefix}assets/{stem}")
+            pattern = (rf'<picture>\s*<source media="\(max-width: 640px\)" srcset="{image}-mobile\.webp">'
+                       rf'\s*<img src="{image}\.webp" alt="[^"]+">\s*</picture>')
+            if not re.search(pattern, content):
+                raise ValueError(f"Check the responsive {stem} artwork and alt text in {name}")
+
+
+def check_workflow(calibration, contacts):
+    workflow = json.loads((ROOT / "research/workflow.json").read_text(encoding="utf-8"))
+    check_diagrams(workflow, calibration)
+    if workflow["study"] != "twinwm" or workflow["source"] != "https://arxiv.org/abs/2612.08422":
+        raise ValueError("Check the original calibration source")
+    revision = workflow["evidenceRevision"]
+    base = f"{REPO}/blob/{revision}/research"
+    if (not re.fullmatch("[0-9a-f]{40}", revision)
+            or workflow["trials"] != f"{base}/trials.csv"
+            or workflow["report"] != f"{base}/README.md#clean-placements"):
+        raise ValueError("Pin the study and trial links to the same evidence revision")
+
+    total = len(calibration)
+    if workflow["pairs"] != total:
+        raise ValueError("Calibration pair count differs from the trials")
+    for side, scores, count in zip(("raw", "calibrated"), zip(*calibration), contacts, strict=True):
+        if workflow[side] != {"clean": sum(scores), "contacts": count}:
+            raise ValueError(f"Check the {side} calibration measurements")
+
+    for name in ("README.md", "profile/README.md"):
+        content = (ROOT / name).read_text(encoding="utf-8")
+        page = content.partition("## How Grok Bot teams will work")[2].partition("\n## ")[0]
+        if re.findall(r"\d+/\d+", page) != [f"{sum(scores)}/{total}" for scores in zip(*calibration)]:
+            raise ValueError(f"{name} differs from the original calibration scores")
+        for key in ("status", "question", "source", "trials", "report"):
+            if workflow[key] not in page:
+                raise ValueError(f"{name} omits the workflow {key}")
+    print("Verified the planned team diagrams and calibration evidence links")
 
 
 def check_trials():
     pairs = defaultdict(list)
     seeds = set()
     hits = contacts = 0
+    calibration_contacts = [0, 0]
     with (ROOT / "research/trials.csv").open(newline="", encoding="utf-8") as source:
         for i, row in enumerate(csv.DictReader(source), start=2):
             name = row["comparison"]
@@ -67,7 +134,7 @@ def check_trials():
                 raise ValueError(f"Invalid trial or duplicate seed on row {i}")
             seeds.add(seed)
             scores = []
-            for side in ("baseline", "candidate"):
+            for index, side in enumerate(("baseline", "candidate")):
                 error = float(row[f"{side}_final_error_cm"])
                 contact = int(row[f"{side}_contact_sample"])
                 if not math.isfinite(error) or error < 0 or contact not in (0, 1):
@@ -77,6 +144,8 @@ def check_trials():
                     raise ValueError(f"Incorrect {side} score on row {i}")
                 hits += error < 5
                 contacts += contact
+                if name == "Reference calibration":
+                    calibration_contacts[index] += contact
                 scores.append(clean)
             pairs[name].append(scores)
 
@@ -91,16 +160,7 @@ def check_trials():
         raise ValueError("Placement table differs from the trial data\n" + "\n".join(expected))
 
     calibration = pairs["Reference calibration"]
-    for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
-        diagram = ET.parse(ROOT / "assets" / layout)
-        for group, label, scores in zip(("raw-trials", "calibrated-trials"),
-                                        ("baseline", "candidate"), zip(*calibration)):
-            marks = diagram.findall(f".//*[@id='{group}']/{{*}}use")
-            total = diagram.findtext(f".//*[@id='{label}']")
-            expected_marks = ["#clean" if clean else "#contact" for clean in scores]
-            if [m.get("href") for m in marks] != expected_marks or total != f"{sum(scores)}/{len(scores)}":
-                raise ValueError(f"{layout} differs from the {label} calibration trials")
-
+    check_workflow(calibration, calibration_contacts)
     runs = 2 * len(seeds)
     profile = (ROOT / "profile/README.md").read_text(encoding="utf-8")
     if f"**{hits} of {runs} runs**" not in profile or f"**{contacts} runs**" not in profile:
@@ -199,7 +259,6 @@ def check_studies():
 
 if __name__ == "__main__":
     check_links()
-    check_diagrams()
     check_trials()
     check_orbit_tests()
     check_studies()

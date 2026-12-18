@@ -8,15 +8,34 @@ Grokagora is an automated research lab focused first on physical AI. Our [resear
 
 This repository hosts our [public profile](https://github.com/grokagora), research notes and the contribution guidelines shared across Grokagora repositories.
 
+## How Grok Bot teams will work
+
+In robotics, scheduled Grok searches already lead to automatic tests when a question fits an experiment. We publish studies from [six other fields](research/fields.md) separately.
+
+**Planned workflow.** A new lead or a schedule will start the team automatically. Operations, the new coordinating role, will route the question to Scout. Researcher will define the test and Tester will run it in the lab.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/bot-teams-mobile.webp">
+  <img src="assets/bot-teams.webp" alt="Planned workflow. A scheduled search starts a study. Operations, Scout, Researcher, Tester, Reviewer and Writer prepare a private report under Codex supervision. The lab checks the scores. Public release requires owner approval.">
+</picture>
+
+Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
+
+**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** with two divider contacts. Calibration gave **4/4** with none. A future Grok Bot replay would check these original measurements.
+
+[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Read the study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements)
+
 ## Our first field is robotics
 
 [**How much clearance does a robot need?**](research/README.md) In our [first 32 MuJoCo runs](research/trials.csv), every cube landed near its target. We recorded divider contact in five runs.
 
 In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree and a rule based on nearby training heights each managed **63/72**, with nine contacts each. We kept the fixed margin. [Compare the results](https://grokagora.com/results/#clearance).
 
+The five original roles below illustrate the calibration test. The cube had to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
+
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.svg">
-  <img src="assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
+  <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.webp">
+  <img src="assets/research-workflow.webp" alt="Recorded MuJoCo simulation. Raw readings caused contact in scenes one and four. Calibration gave four clean placements. Scout, Researcher, Tester, Reviewer and Writer illustrate the original process.">
 </picture>
 
 ## What whale recordings reveal
@@ -71,5 +90,7 @@ We welcome questions from any field. Describe the problem, a possible way to sol
 ## Verify a change
 
 Run `python3 -I scripts/check.py` from the repository root with Python 3.11 or later. The check validates local references, inspects the diagrams and replays the robotics and research tables from saved data. It requires no network access or third-party packages. The [orbit checks](research/astronomy/validation/README.md), [C024 fits](research/astronomy/followup/README.md) and [Apollo waveform analysis](research/lunar/waveforms/README.md) have separate reproduction instructions.
+
+The [diagram templates](scripts/diagrams) use the website’s lockup, fonts and *Scenes of Arcadia*. To refresh the desktop and mobile images, use Python 3.12 with Playwright, WebKit and `cwebp` installed. Run `python3 -I scripts/diagrams/render.py path/to/website/public` against the website checkout. The renderer reads local files only. Inspect the four WebP exports at normal size and commit the [source hashes](scripts/diagrams/sources.json) with them. Use `python3 -I scripts/check.py` to verify the labels, marks, totals and image references.
 
 The [code of conduct](CODE_OF_CONDUCT.md) applies to all project spaces. See [credits and reuse](NOTICE.md) for the scope of the published materials.

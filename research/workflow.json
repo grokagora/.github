@@ -1,0 +1,13 @@
+{
+  "status": "Planned workflow",
+  "roles": ["Operations", "Scout", "Researcher", "Tester", "Reviewer", "Writer"],
+  "study": "twinwm",
+  "question": "Can calibration correct a biased height reading?",
+  "evidenceRevision": "a822edd435f9f75f6736c3b5d3a4510cfd36911b",
+  "source": "https://arxiv.org/abs/2612.08422",
+  "trials": "https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv",
+  "report": "https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements",
+  "pairs": 4,
+  "raw": {"clean": 2, "contacts": 2},
+  "calibrated": {"clean": 4, "contacts": 0}
+}
