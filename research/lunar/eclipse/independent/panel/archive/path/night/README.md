@@ -2,6 +2,8 @@
 
 **For six years after Apollo 15, the short-period seismometer at Hadley tended to record larger fluctuations around February.** This pattern shows up even in the middle of the long lunar night. We can reproduce it from the original digital counts without adjusting the station clock. We do not know how much came from the ground, the sensor or the electronics.
 
+[An eight-minute cycle appears to come from a heater in the ion detector](side.md). That explains a feature of station power. The yearly pattern remains open.
+
 ![Six consecutive August–October to January–March comparisons of short-period variations in native digital counts](season.svg)
 
 [Inspect all 76 native measurements](midnights.csv) · [See the prediction written before retrieving the earlier nights](https://github.com/grokagora/.github/blob/ed3c446/research/lunar/eclipse/independent/panel/archive/path/night/test.md) · [Read the missing-data amendment](test.md) · [Return to the astronaut study](../README.md)

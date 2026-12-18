@@ -2,6 +2,8 @@
 
 **An Apollo 15 power monitor showed a regular cycle at all 69 sampled lunar midnights through February 1977. It faded by at least 96% on the final seven nights.** On the earlier nights the seismometer's February increase appears at both high and low shunt current.
 
+[A test on six more recordings](side.md) connects this cycle to a thermometer inside the ion detector. The power change fits its four-watt heater.
+
 The cycle lasted about 465–494 seconds. The shunt monitor records how much current the station diverts as its power demand changes. It continued through the [1974 seismometer heater failure](heater.md). On March 12, 1977, operators [shut down the ion detector and cold cathode gauge](https://www.lpi.usra.edu/lunar/ALSEP/pdf/ALSEP_Performance_Summary_Reports_1977.pdf#page=67) because reserve power was running low. We checked the detector's own frame counter in a separate telemetry word. It advanced by one in 196,009 of 200,711 eligible pairs across 12 available nights before the March shutdown and just 5 of 106,299 pairs afterward.
 
 | Lunar midnight | Cycle amplitude in shunt counts | Detector counter steps / pairs |

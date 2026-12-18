@@ -1,0 +1,10 @@
+group,metric,n,median,rho12
+count,sp_lp,12,7.09975,0.07692
+count,z_h,12,0.54888,0.44755
+count,y_x,12,1.67841,0.02098
+speech,sp_lp,45,5.42221,
+speech,z_h,45,0.62977,
+speech,y_x,45,1.62245,
+after,sp_lp,111,4.5763,
+after,z_h,111,0.54398,
+after,y_x,111,1.81494,

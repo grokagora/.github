@@ -3,6 +3,7 @@
 import csv
 import gzip
 from datetime import datetime
+from itertools import pairwise
 from math import cos, hypot, isclose, log, pi
 from pathlib import Path
 from statistics import correlation, median
@@ -613,7 +614,107 @@ def check_shunt():
     assert [round(fit["all", k], 2) for k in ("raw", "plate_adjusted")] == [10.26, 10.27]
 
 
+def check_bracing():
+    def nominal(name):
+        return {
+            r["scene"]: float(r["sp"])
+            for r in rows(name)
+            if r["width"] == "10" and r["shift"] == "0" and r["sp"]
+        }
+
+    brace = nominal("nearby/brace.csv")
+    crouch = nominal("nearby/crouch.csv")
+    assert [round(brace[k], 1) for k in ("toes", "pivot", "pull_1", "pull_2")] == [
+        37.1,
+        38.1,
+        77.5,
+        85.2,
+    ]
+    assert round(crouch["pickup"], 1) == 38.3
+    assert all(crouch[k] == brace[k] for k in ("pull_1", "pull_2"))
+    soil = rows("nearby/pressure.csv")
+    assert [int(r["drum_index"]) for r in soil] == list(range(2, 8))
+    assert all(110 <= float(r["load_n"]) <= 111.8 and brace[r["scene"]] == float(r["sp"]) for r in soil)
+    assert brace["pull_1"] < max(float(r["peak_sp"]) for r in soil) < brace["pull_2"]
+
+
+def check_exceedances():
+    full = {
+        int(r["shift"]): r
+        for r in rows("nearby/edges.csv")
+        if (r["job"], r["trim"], r["width"]) == ("full", "0", "10")
+    }
+    assert [int(full[i]["above"]) for i in range(-3, 4)] == [5, 6, 6, 6, 4, 4, 4]
+    main = full[0]
+    assert main["windows"] == "3694" and main["earliest_max"] == "09:57:15.108"
+    assert (main["matched"], main["above_matched_median"], main["above_matched_max"]) == (
+        "12",
+        "12",
+        "8",
+    )
+    limit = float(main["max_sp"])
+    assert round(limit, 2) == 91.62
+    calls = [r for r in rows("nearby/threshold.csv") if r["trim"] == "0" and r["width"] == "10"]
+    assert len(calls) == 83
+    for role, size, above in [("count", 12, 6), ("overlap", 26, 9), ("clear", 45, 0)]:
+        group = [r for r in calls if r["role"] == role]
+        assert len(group) == size and sum(float(r["score"]) > limit for r in group) == above
+    hits = [r["utc"] for r in calls if r["role"] == "count" and float(r["score"]) > limit]
+    assert hits == ["09:43:36", "09:43:38", "09:47:44", "09:49:49", "09:49:59", "09:51:52"]
+    other = {
+        r["begin_utc"]: float(r["max_clear"])
+        for r in rows("nearby/between.csv")
+        if r["trim"] == "0" and r["width"] == "10"
+    }
+    assert other["09:43:36"] < limit < other["09:41:07"]
+    choices = [r for r in rows("nearby/disjoint.csv") if r["width"] == "10"]
+    assert len(choices) == 56 and {int(r["above"]) for r in choices} == {2, 3, 4}
+    nominal = [r for r in choices if r["trim"] == "0" and r["shift"] == "0"]
+    assert sorted(int(r["above"]) for r in nominal) == [3, 3, 4, 4]
+    for r in nominal:
+        selected = r["call_utc"].split()
+        assert len(selected) == 9 and sum(t in hits for t in selected) == int(r["above"])
+        times = [datetime.strptime(t, "%H:%M:%S") for t in [*selected, "09:51:57"]]
+        assert all((b - a).total_seconds() >= 10 for a, b in pairwise(times))
+
+
+def check_pitch():
+    peaks = [r for r in rows("nearby/flex_trend.csv") if r["metric"] == "peak"]
+    assert len(peaks) == 28 and all(max(float(r["rho12"]), float(r["rho7"])) > -0.7 for r in peaks)
+    observed = next(r for r in peaks if (r["trim"], r["width"], r["shift"]) == ("1", "10", "0"))
+    assert [float(observed[k]) for k in ("first5", "final7", "rho12", "rho7")] == [
+        5,
+        5.4,
+        -0.00353,
+        -0.09009,
+    ]
+
+
+def check_antenna_motion():
+    visit = rows("helix_native.csv")[:3]
+    assert [r["window"] for r in visit] == ["before", "shift", "after"]
+    assert [float(r["upper"]) for r in visit] == [202, 207, 203]
+    assert all(float(r["roof"]) == 250 and float(r["mast"]) == 215 for r in visit)
+
+
+def check_side():
+    fresh = [r for r in rows("night/side.csv") if r["window"] == "previous_day"]
+    assert len(fresh) == 6
+    for r in fresh:
+        assert 11.25 <= float(r["temp4_lag_s"]) <= 20.34
+        assert float(r["temp4"]) > 0.58 and all(float(r[f"temp{i}"]) < 0.057 for i in (1, 2, 3, 5, 6))
+    off = next(r for r in rows("night/side_cutoff.csv") if r["mode"] == "off")
+    assert off["side_n"] == "1490" and off["nonzero"] == "0"
+    scales = [float(r["per_4w"]) for r in rows("night/side_power.csv") if r["per_4w"]]
+    assert len(scales) == 3 and min(scales) == 15.058 and max(scales) == 15.831
+
+
 if __name__ == "__main__":
+    check_bracing()
+    check_exceedances()
+    check_pitch()
+    check_antenna_motion()
+    check_side()
     check_borehole()
     check_shape()
     check_matches()

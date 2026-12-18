@@ -21,12 +21,17 @@ def sample(starts, stop):
     return scores(starts, *series(source, stop))
 
 
-def scores(starts, t, sp, lp):
-    x = np.column_stack([sp, lp.reshape(len(t), -1)])
+def changes(sp, lp):
+    x = np.column_stack([sp, lp.reshape(len(lp), -1)])
     rail = ((x == 0) | (x == 1023)).any(axis=1)
     ds = np.diff(sp.astype(float), axis=1)[:, np.diff(SP_WORDS) == 2]
     dl = np.diff(lp.astype(float), axis=1)
     values = np.sqrt(np.column_stack([(ds**2).mean(axis=1), (dl**2).mean(axis=1)]))
+    return values, rail
+
+
+def scores(starts, t, sp, lp):
+    values, rail = changes(sp, lp)
     values[rail] = np.nan
     return np.array([scan(t, channel, starts, 10, 0.8)[0] for channel in values.T]).T
 

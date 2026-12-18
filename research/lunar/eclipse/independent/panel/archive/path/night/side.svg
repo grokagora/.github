@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="850" viewBox="0 0 1360 850" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">An eight-minute cycle at Apollo 15</title>
+<desc id="description">A station power channel alternates between two levels. One of the ion detector thermometers follows the same rhythm on six lunar nights. Five other temperature channels show much smaller changes.</desc>
+<rect width="100%" height="100%" fill="#101d29"/>
+<text x="51.00" y="48.00" fill="#68e6d3" font-size="20" font-weight="700" text-anchor="start">APOLLO 15     /     HADLEY     /     1976–1977</text>
+<text x="1309.00" y="48.00" fill="#b9cad7" font-size="18" font-weight="700" text-anchor="end">GROKAGORA     /     LUNAR ARCHIVE</text>
+<text x="49.00" y="109.00" fill="#fcf7e9" font-size="48" font-weight="700" text-anchor="start">An eight-minute cycle at Apollo 15</text>
+<text x="51.00" y="150.00" fill="#b9cad7" font-size="24" font-weight="400" text-anchor="start">One thermometer inside the ion detector followed a rhythm in the station’s power supply.</text>
+<path d="M51.00 176.00 L1309.00 176.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="51.00" y="216.00" fill="#68e6d3" font-size="23" font-weight="700" text-anchor="start">Station power monitor</text>
+<text x="1309.00" y="216.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="end">Mean deviation in digital counts</text>
+<text x="51.00" y="472.00" fill="#ffcb6b" font-size="23" font-weight="700" text-anchor="start">Ion detector thermometer 4</text>
+<text x="1309.00" y="472.00" fill="#b9cad7" font-size="19" font-weight="400" text-anchor="end">Other five thermometers in gray</text>
+<text x="96.00" y="417.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">-8</text>
+<path d="M117.00 410.00 L1306.00 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="96.00" y="334.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">0</text>
+<path d="M117.00 327.00 L1306.00 327.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="96.00" y="251.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">8</text>
+<path d="M117.00 244.00 L1306.00 244.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M117.00 244.00 L117.00 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M414.25 244.00 L414.25 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711.50 244.00 L711.50 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M1008.75 244.00 L1008.75 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M1306.00 244.00 L1306.00 410.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="96.00" y="673.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">-0.7</text>
+<path d="M117.00 666.00 L1306.00 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="96.00" y="590.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">0</text>
+<path d="M117.00 583.00 L1306.00 583.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="96.00" y="507.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="end">0.7</text>
+<path d="M117.00 500.00 L1306.00 500.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M117.00 500.00 L117.00 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M414.25 500.00 L414.25 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711.50 500.00 L711.50 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M1008.75 500.00 L1008.75 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<path d="M1306.00 500.00 L1306.00 666.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="117.00" y="705.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">0%</text>
+<text x="414.25" y="705.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">25%</text>
+<text x="711.50" y="705.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">50%</text>
+<text x="1008.75" y="705.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">75%</text>
+<text x="1306.00" y="705.00" fill="#b9cad7" font-size="18" font-weight="400" text-anchor="middle">100%</text>
+<text x="712.00" y="743.00" fill="#fcf7e9" font-size="21" font-weight="700" text-anchor="middle">Position in one power cycle  /  465–470 seconds</text>
+<path d="M51.00 772.00 L1309.00 772.00" stroke="#324452" stroke-width="1" stroke-dasharray="none"/>
+<text x="51.00" y="817.00" fill="#b9cad7" font-size="21" font-weight="400" text-anchor="start">Averages across six lunar nights, aligned using the power monitor alone. Each trace uses its own mean.</text>
+<polyline points="141.77,403.06 191.31,402.67 240.85,403.06 290.40,401.69 339.94,402.11 389.48,385.84 439.02,261.42 488.56,250.87 538.10,251.36 587.65,251.50 637.19,250.82 686.73,251.53 736.27,252.17 785.81,252.24 835.35,251.39 884.90,251.23 934.44,251.00 983.98,265.99 1033.52,382.91 1083.06,404.74 1132.60,403.21 1182.15,402.93 1231.69,402.47 1281.23,402.20" fill="none" stroke="#68e6d3" stroke-width="4" opacity="1"/>
+<circle cx="141.77" cy="403.06" r="5" fill="#68e6d3"/>
+<circle cx="191.31" cy="402.67" r="5" fill="#68e6d3"/>
+<circle cx="240.85" cy="403.06" r="5" fill="#68e6d3"/>
+<circle cx="290.40" cy="401.69" r="5" fill="#68e6d3"/>
+<circle cx="339.94" cy="402.11" r="5" fill="#68e6d3"/>
+<circle cx="389.48" cy="385.84" r="5" fill="#68e6d3"/>
+<circle cx="439.02" cy="261.42" r="5" fill="#68e6d3"/>
+<circle cx="488.56" cy="250.87" r="5" fill="#68e6d3"/>
+<circle cx="538.10" cy="251.36" r="5" fill="#68e6d3"/>
+<circle cx="587.65" cy="251.50" r="5" fill="#68e6d3"/>
+<circle cx="637.19" cy="250.82" r="5" fill="#68e6d3"/>
+<circle cx="686.73" cy="251.53" r="5" fill="#68e6d3"/>
+<circle cx="736.27" cy="252.17" r="5" fill="#68e6d3"/>
+<circle cx="785.81" cy="252.24" r="5" fill="#68e6d3"/>
+<circle cx="835.35" cy="251.39" r="5" fill="#68e6d3"/>
+<circle cx="884.90" cy="251.23" r="5" fill="#68e6d3"/>
+<circle cx="934.44" cy="251.00" r="5" fill="#68e6d3"/>
+<circle cx="983.98" cy="265.99" r="5" fill="#68e6d3"/>
+<circle cx="1033.52" cy="382.91" r="5" fill="#68e6d3"/>
+<circle cx="1083.06" cy="404.74" r="5" fill="#68e6d3"/>
+<circle cx="1132.60" cy="403.21" r="5" fill="#68e6d3"/>
+<circle cx="1182.15" cy="402.93" r="5" fill="#68e6d3"/>
+<circle cx="1231.69" cy="402.47" r="5" fill="#68e6d3"/>
+<circle cx="1281.23" cy="402.20" r="5" fill="#68e6d3"/>
+<polyline points="141.77,586.50 191.31,582.02 240.85,581.31 290.40,578.03 339.94,581.70 389.48,579.99 439.02,588.60 488.56,577.53 538.10,581.92 587.65,585.09 637.19,583.54 686.73,581.88 736.27,584.04 785.81,584.33 835.35,586.79 884.90,587.87 934.44,586.04 983.98,578.42 1033.52,580.63 1083.06,578.39 1132.60,584.11 1182.15,586.37 1231.69,591.01 1281.23,578.39" fill="none" stroke="#b9cad7" stroke-width="2" opacity="0.55"/>
+<polyline points="141.77,582.70 191.31,582.70 240.85,582.70 290.40,583.30 339.94,582.70 389.48,582.70 439.02,583.34 488.56,582.70 538.10,582.70 587.65,583.36 637.19,583.36 686.73,582.70 736.27,583.38 785.81,582.70 835.35,583.36 884.90,583.34 934.44,582.70 983.98,584.17 1033.52,582.70 1083.06,582.70 1132.60,584.02 1182.15,582.70 1231.69,582.70 1281.23,582.70" fill="none" stroke="#b9cad7" stroke-width="2" opacity="0.55"/>
+<polyline points="141.77,592.08 191.31,579.53 240.85,587.37 290.40,584.28 339.94,576.71 389.48,588.16 439.02,583.27 488.56,591.25 538.10,575.40 587.65,586.68 637.19,583.87 686.73,581.26 736.27,586.62 785.81,575.45 835.35,581.50 884.90,585.04 934.44,586.52 983.98,583.89 1033.52,571.72 1083.06,582.27 1132.60,578.41 1182.15,590.84 1231.69,586.82 1281.23,576.75" fill="none" stroke="#b9cad7" stroke-width="2" opacity="0.55"/>
+<polyline points="141.77,584.82 191.31,582.89 240.85,583.95 290.40,585.39 339.94,578.91 389.48,581.71 439.02,587.48 488.56,581.71 538.10,583.87 587.65,585.83 637.19,573.48 686.73,579.57 736.27,584.18 785.81,580.83 835.35,584.82 884.90,586.34 934.44,588.18 983.98,583.87 1033.52,584.82 1083.06,584.82 1132.60,578.91 1182.15,581.00 1231.69,585.28 1281.23,578.36" fill="none" stroke="#b9cad7" stroke-width="2" opacity="0.55"/>
+<polyline points="141.77,582.63 191.31,585.42 240.85,580.86 290.40,585.42 339.94,580.91 389.48,585.54 439.02,583.08 488.56,590.41 538.10,586.29 587.65,596.88 637.19,587.30 686.73,585.09 736.27,572.52 785.81,585.21 835.35,575.03 884.90,582.60 934.44,575.47 983.98,587.41 1033.52,584.68 1083.06,592.12 1132.60,577.68 1182.15,580.33 1231.69,577.15 1281.23,581.38" fill="none" stroke="#b9cad7" stroke-width="2" opacity="0.55"/>
+<polyline points="141.77,654.20 191.31,660.79 240.85,656.94 290.40,652.00 339.94,632.43 389.48,596.11 439.02,565.40 488.56,548.25 538.10,542.21 587.65,535.90 637.19,534.67 686.73,522.97 736.27,518.94 785.81,521.35 835.35,529.63 884.90,540.02 934.44,538.37 983.98,548.25 1033.52,553.19 1083.06,570.18 1132.60,606.90 1182.15,651.30 1231.69,652.00 1281.23,656.94" fill="none" stroke="#ffcb6b" stroke-width="4" opacity="1"/>
+<circle cx="141.77" cy="654.20" r="5" fill="#ffcb6b"/>
+<circle cx="191.31" cy="660.79" r="5" fill="#ffcb6b"/>
+<circle cx="240.85" cy="656.94" r="5" fill="#ffcb6b"/>
+<circle cx="290.40" cy="652.00" r="5" fill="#ffcb6b"/>
+<circle cx="339.94" cy="632.43" r="5" fill="#ffcb6b"/>
+<circle cx="389.48" cy="596.11" r="5" fill="#ffcb6b"/>
+<circle cx="439.02" cy="565.40" r="5" fill="#ffcb6b"/>
+<circle cx="488.56" cy="548.25" r="5" fill="#ffcb6b"/>
+<circle cx="538.10" cy="542.21" r="5" fill="#ffcb6b"/>
+<circle cx="587.65" cy="535.90" r="5" fill="#ffcb6b"/>
+<circle cx="637.19" cy="534.67" r="5" fill="#ffcb6b"/>
+<circle cx="686.73" cy="522.97" r="5" fill="#ffcb6b"/>
+<circle cx="736.27" cy="518.94" r="5" fill="#ffcb6b"/>
+<circle cx="785.81" cy="521.35" r="5" fill="#ffcb6b"/>
+<circle cx="835.35" cy="529.63" r="5" fill="#ffcb6b"/>
+<circle cx="884.90" cy="540.02" r="5" fill="#ffcb6b"/>
+<circle cx="934.44" cy="538.37" r="5" fill="#ffcb6b"/>
+<circle cx="983.98" cy="548.25" r="5" fill="#ffcb6b"/>
+<circle cx="1033.52" cy="553.19" r="5" fill="#ffcb6b"/>
+<circle cx="1083.06" cy="570.18" r="5" fill="#ffcb6b"/>
+<circle cx="1132.60" cy="606.90" r="5" fill="#ffcb6b"/>
+<circle cx="1182.15" cy="651.30" r="5" fill="#ffcb6b"/>
+<circle cx="1231.69" cy="652.00" r="5" fill="#ffcb6b"/>
+<circle cx="1281.23" cy="656.94" r="5" fill="#ffcb6b"/>
+</svg>

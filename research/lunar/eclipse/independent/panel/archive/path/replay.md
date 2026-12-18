@@ -2,6 +2,8 @@
 
 Use Python 3.12 from this directory. The downloads use curl. Larger sources remain in ignored .raw directories. The [parent replay](../replay.md) describes the tape format, the radio clock and the original visit, shift and eclipse checks. A clean checkout lets you compare the generated results with git diff.
 
+For the new comparisons, see [crew and stem motion](nearby/free.md), [posture and soil tests](nearby/brace.md), [frequency](nearby/flex.md), [the antenna in rover TV](helix.md) and [the ion detector heater](night/side.md).
+
 ## Recorded samples and geometry
 
 ```sh
