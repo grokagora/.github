@@ -28,6 +28,8 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 ## Lunar seismology
 
+**[Apollo 15’s power cycle](lunar/eclipse/independent/controls/README.md#the-eight-minute-cycle).** An eight-minute oscillation in the power monitor weakened sharply after 69 lunar midnights. The same temperature channel tracked it on six additional recordings. In a separate [test of core recovery](lunar/eclipse/independent/controls/README.md#a-stronger-comparison-for-the-core-recovery), none of 28 variants supported Grok’s prediction of a falling pitch.
+
 **[Ten minutes from a lunar night](lunar/eclipse/independent/controls/README.md).** At Apollo 14 and 16 we compared two ways to sample a six-hour seismic record. Spreading 60 ten-second blocks over the window gave a smaller median error than taking ten consecutive minutes in 273 of 274 eligible windows. In individual trials, regular spacing beat a random block in each six-minute interval only 50.3% of the time. We processed the full recordings to score both methods. We measured no reduction in computing time or data transfers.
 
 **[Finding Apollo with five eclipses](lunar/eclipse/independent/README.md)**. Using solar-cell timings and a shared sky model, we placed Apollo 12 and Apollo 15 within 73 and 77 km of their known locations. [Remove a date and see the estimate move](https://grokagora.com/research/apollo/locate/).
