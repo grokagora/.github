@@ -1,0 +1,9 @@
+# Do the quiet intervals follow the annual curve?
+
+The median short-period change near lunar midnight tended to be larger near February. We have already used the 76 central windows and broader half-hour summaries across the night. We have not made this comparison across quantiles at offsets of two Earth days.
+
+Use the same [native ten-second statistic and jump screen](raw.py). Fix the 10th, 50th and 90th percentiles within each six-hour window. Reject blocks with any jump over eight counts for the main test. Keep nights with at least 1,080 surviving blocks. Also report the version before the jump screen and the 90th-to-10th percentile ratio. If the annual pattern comes mainly from a few unusually loud events, the quiet end should change little and the upper-to-lower ratio should rise toward February.
+
+Use the original February cosine at the time of each window, log outcomes, and the same three date splits by central midnight. For each of the 76 nights request the same six hours two days earlier and two days later. Report the comparison across the intersection of eligible dates, as well as each offset separately. Count a persistent quiet-end pattern only if the fitted quiet contrast is positive at all three offsets on that intersection, including separately in 1975–77. These points overlap the original seasonal search, so there is no blind date holdout.
+
+For a separate test of how much recording time this takes, keep only the middle ten minutes of each of the three six-hour windows by nominal archive time. Use 30 qualifying blocks as the minimum. Report both the usual median and the quiet result. Shortening a processed window does not reduce the cost of the downloads used here. A positive result could still be steady ground motion, frequent events, instrument noise or changes in digitization.
