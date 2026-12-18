@@ -1,0 +1,15 @@
+# Can the February effect be explained by changing the effective time of night?
+
+We have already seen the 76 Apollo 15 nights and the yearly comparison on the same 1,020 qualifying hourly scores. We have also seen the [earlier sunset analysis](twilight.md), where elapsed darkness at local midnight differed by 1.34 hours between February and August. This follow-up was specified locally before fitting the profile models. No new waveforms or illumination records will enter these fits.
+
+Use log clean hourly scores from the same 14 signed offsets and 180-block minimum as [the crossover analysis](crossover.md). Train on dates of local midnight before 1975. Test on 1975–77. Give each night equal weight, half per side, then equal weight to eligible hours on that side. Use one annual sine and cosine at the date of local midnight for an effect shared through that night.
+
+Estimate a reference log profile P by unweighted cubic regression through the 14 training means, one per offset, using the night weights for each mean. Use an arbitrary baseline per offset in every model. Fit the baselines and seasonal terms by weighted least squares on training data only. Compare the following additions to the log baseline.
+
+* No change.
+* A common vertical annual variation in log score, equivalent to a common percentage change.
+* A common horizontal change of the cubic profile. At offset x in days, add P(x − d) − P(x), where d is a fitted annual sine and cosine in days. Fit the finite displacement from zero without restricting its phase or amplitude. Positive d delays the decline. This model estimates the required shift. The thermal lag remains unknown.
+* A fixed illustrative sunset shift with d equal to 0.67 hours times the annual cosine peaking February 1, giving a 1.34-hour contrast. No fit of phase or amplitude. Use the same previously published timing scale for every night.
+* A common annual addition in raw score, implemented as the log ratio of exp(P(x)) plus the annual addition to exp(P(x)). Bound each annual coefficient by a quarter of the lowest fitted reference level to preserve positivity.
+
+The primary discriminator is root mean squared log error for the nightly shape, obtained by subtracting each night's weighted mean residual before scoring. A vertical log variation makes no shape prediction beyond the baseline. Report overall log RMSE and error of the nightly mean as well. A timing explanation should predict the shape better than vertical scaling, and not lose overall. Compare per-night loss differences, with central 95% resampling ranges using 10,000 circular three-night blocks with fixed fits and seed 1504. Check quadratic and linear profiles, scoring the inner ±1 to ±4 day subset under the cubic fits to limit extrapolation, refitting after omitting each individual year, and refitting on complete nights only. A linear log profile is a mathematical tie between shifts and proportional changes. Report the fitted shift in hours and implied February 1 versus half a year later contrast. Report failures and limits, including extrapolation beyond the outermost offsets.

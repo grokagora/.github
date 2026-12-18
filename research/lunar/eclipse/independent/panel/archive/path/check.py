@@ -166,6 +166,46 @@ def check_night_timing():
     assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
 
 
+def check_between():
+    predictions = rows("night/between_predictions.csv")
+    hours = rows("night/between_hours.csv")
+    assert len(hours) == len(predictions) == 204
+    checks = {}
+    for p, h in zip(predictions, hours, strict=True):
+        assert p["midnight"] == h["midnight"] and p["center"] == h["center"]
+        assert bool(h["score"]) == (int(h["clean"]) >= 180)
+        if h["score"]:
+            side = int(h["hours"]) > 0
+            branch = checks.setdefault(h["midnight"], [[], []])[side]
+            branch.append([log(float(h["score"]) / float(p[m])) ** 2 for m in ("annual", "flat")])
+    assert sum(bool(h["score"]) for h in hours) == 185
+    nights = [s for s in checks.values() if min(map(len, s)) >= 2]
+    assert len(nights) == 31 and sum(len(side) for night in nights for side in night) == 175
+    losses = []
+    for night in nights:
+        losses.append([sum(sum(r[i] for r in side) / len(side) for side in night) / 2 for i in range(2)])
+    assert sum(a < b for a, b in losses) == 21
+    errors = [(sum(col) / len(col)) ** 0.5 for col in zip(*losses, strict=True)]
+    assert [round(v, 6) for v in errors] == [.068681, .075411]
+    samples = {r["sample"]: r for r in rows("night/between_selection.csv")}
+    assert [samples[k]["wins"] for k in ("24h", "restored", "other")] == ["12", "12", "9"]
+    assert all(float(samples[str(y)]["ratio_pct"]) > 0 for y in range(1975, 1978))
+    ratio = [float(r["feb_pct"]) for r in rows("night/between_quiet.csv")
+             if r["metric"] == "ratio" and r["screen"] == "all"]
+    assert [round(r, 1) for r in ratio] == [24.0, 23.7, 28.6, 28.2]
+
+    scores = {r["metric"]: float(r["feb_vs_aug_pct"]) for r in rows("night/bit_scores.csv")
+              if r["sample"] == "all"}
+    assert 8 < scores["parity"] < scores["mod4"] < scores["ordinary"] < 13
+    assert sum(int(r["valid_pairs"]) for r in rows("night/bit_control.csv")) == 61_592_997
+    model = rows("night/resistor.csv")[-1]
+    assert 80 < float(model["observed_counts2"]) / float(model["resistor_320k_counts2"]) < 81
+    shift, = [r for r in rows("night/profile_shift.csv") if r["sample"] == "main" and r["model"] == "shift"]
+    assert round(float(shift["feb_minus_aug_h"]), 1) == 32.5
+    paired = [r for r in rows("night/coherence_fits.csv") if r["channel"] == "MHZ" and r["band"] == "low"]
+    assert sum(int(r["above"]) for r in paired) == 70
+
+
 def check_servo():
     def selected(name, **values):
         return [
@@ -919,6 +959,7 @@ if __name__ == "__main__":
     check_sunshield()
     check_nights()
     check_night_timing()
+    check_between()
     check_servo()
     check_leveling()
     check_forecast()

@@ -1,0 +1,13 @@
+model,metric,nights,wins,mse_minus_vertical_log,block_lo,block_hi
+flat,shape,34,16,2.09e-06,-6.02e-06,1.109e-05
+flat,overall,34,11,0.00068285,-0.00065005,0.00198998
+flat,level,34,11,0.00068076,-0.00064971,0.00198228
+shift,shape,34,20,-2.325e-05,-7.245e-05,2.822e-05
+shift,overall,34,20,-2.477e-05,-9.762e-05,6.059e-05
+shift,level,34,18,-1.53e-06,-4.883e-05,4.464e-05
+sunset,shape,34,19,5.7e-07,-7.55e-06,9.54e-06
+sunset,overall,34,12,0.00062412,-0.00065504,0.00187386
+sunset,level,34,11,0.00062355,-0.00065174,0.00186539
+vertical_raw,shape,34,14,9.734e-05,-9.35e-06,0.00019988
+vertical_raw,overall,34,12,0.00010412,-3.58e-05,0.00023243
+vertical_raw,level,34,15,6.78e-06,-4.028e-05,5.741e-05
