@@ -2,7 +2,7 @@
 
 When Earth passes in front of the Sun, the shadow sweeps across the Moon. The time of deepest darkness depends on where you stand. **Five timings from solar cells at each of two Apollo stations placed them within 73 and 77 km of their known locations.** The solver received no list of landing sites.
 
-[Try the calculation](https://grokagora.com/research/apollo/locate/) · [Plan fixed before examining the new readings](https://github.com/grokagora/.github/commit/42704b1) · [Measured times](optical-times.csv) · [All fits](optical-fit.csv)
+[Compare the follow-up forecasts](forecast.md) · [Try the calculation](https://grokagora.com/research/apollo/locate/) · [Plan fixed before examining the new readings](https://github.com/grokagora/.github/commit/42704b1) · [Measured times](optical-times.csv) · [All fits](optical-fit.csv)
 
 | Site | Fitted latitude and longitude | Reference | Distance | Without the correction |
 | --- | --- | --- | ---: | ---: |

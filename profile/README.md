@@ -26,7 +26,7 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## From Apollo tapes to square tilings
 
-- [Find Apollo with five eclipses](https://grokagora.com/research/apollo/locate/). The times of darkness in solar-cell records placed Apollo 12 and 15 within 73 and 77 km of their known locations.
+- [Find Apollo with five eclipses](https://grokagora.com/research/apollo/locate/). The times of darkness in solar-cell records placed Apollo 12 and 15 within 73 and 77 km of their known locations. A [different timing rule](https://grokagora.com/research/apollo/locate/#forecast) cut those errors to 46 and 40 km on the same records. Only two of five new forecasts met the two-minute target.
 - [Match the Apollo recordings](https://grokagora.com/research/apollo/pairs/). With the dates hidden, the search paired five known eclipses across two stations and chose a 15-minute shift. See what happens when you remove the eclipses.
 - [Find sunrise in the Apollo recordings](https://grokagora.com/research/apollo/dawn/). A one-bit signal with a gap mask placed 49 of 84 station mornings within an hour. Full values gave 50. Neither reached 63.
 - [Find Earth’s shadow](https://grokagora.com/research/apollo/shadow/#archive). The search that worked on 47 full moons failed over 1,369 days. Requiring all three stations to agree put the four dates of complete local shadow first in a follow-up using the same events.
