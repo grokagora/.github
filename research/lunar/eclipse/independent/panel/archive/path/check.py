@@ -192,6 +192,13 @@ def check_leveling():
         if r["start"] >= "1971-09-22T04:00" and r["end"] < "1971-09-22T13:53:18"
     ]
     assert len(periods) == 648 and min(float(r["r189"]) for r in periods) > 0.977
+    events = rows("night/leveling_controls.csv")
+    assert len(events) == 69 and len({r["start_x"] for r in events}) == 21
+    usable = [r for r in events if r["before_rms"] and r["after_rms"]]
+    assert len(usable) == 65
+    peaks = sorted((float(r[key]), r["z"]) for r in usable for key in ("before_r189", "after_r189"))
+    assert [t for _, t in peaks[-2:]] == [receipts[2]["receipt_utc"], receipts[0]["receipt_utc"]]
+    assert peaks[-3][0] < .663
     scans = rows("night/leveling_scan.csv")
     assert len(scans) == 18 and all(abs(int(r["peak_minus_actual_frames"])) <= 8 for r in scans)
     assert min(float(r["observed"]) for r in scans) > 21.6

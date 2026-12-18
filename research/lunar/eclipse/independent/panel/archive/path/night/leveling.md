@@ -39,6 +39,21 @@ We kept the separation at 298 frames and moved the pair through uninterrupted se
 * [All 18 choices of window and gap](leveling_scan.csv) placed the strongest match within five seconds of the command. These placements overlap. We chose the event, separation and comparison after seeing the recording. The ranking is descriptive and cannot supply a chance probability.
 * From 16:00 to 18:00 on September 22, after X was off, the station recorded another 12 Z commands. None of the 24 surrounding readings exceeded 0.74 counts. Z commands alone do not generally cause a large response. The later instrument settings also differed.
 
+## Did it happen on other dates?
+
+We looked for other Z power commands in gaps of one to 48 hours between X commands, separately in each of the two published command files. Those limits include the 22¾ hours around the known incident. We chose them after finding the event. We sorted the clean receipts by time and removed duplicates. A gap does not establish whether X was on.
+
+The [comparison](leveling_controls.csv) found 69 Z receipts in 21 gaps. For 65, both half-minute windows had sufficient data. Of the 130 windows, the two strongest correlations at 189 slots were just before the first September 22 switch and just after the second. The next highest was .662. Other commands produced even larger changes in amplitude. It is the regular shape that makes the September pair stand out.
+
+When we allowed the repeat time to vary, two other episodes stood out. These are exploratory leads.
+
+| Z commands in UTC | What happened |
+|---|---|
+| August 1, 1971 at 02:47:08 and 02:48:32 | **A rhythm appeared between commands** instead of disappearing. The first and last 30-second samples inside the pair had correlations of .991 at 217 and 218 slots, about 4.1 seconds. There were other switches nearby. |
+| May 17, 1973 at 13:04:49 and 13:05:44 | The reading rose from 2.33 to 29.91 counts after the first command and fell from 28.09 to .95 at the second. A repeat near 3.26 seconds was strong initially, then weaker. The two inner samples overlap. |
+
+A regular signal can appear in more than one operating episode, with different periods and directions. These shorter examples do not reproduce the hours of regularity on September 22. We cannot use the period alone to identify the moving part.
+
 ## What can explain it?
 
 The strongest inference is an equipment-related disturbance. A [1971 engineering investigation](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000670487.pdf#page=25) describes a shared current limiter for all three motors and the sensor heater. Under full heating demand a motor could receive power yet be unable to turn. Engineers [already used short-period recordings to look for drive pulses](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000670487.pdf#page=11) and [discussed using the Z circuit for warmth](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000670487.pdf#page=28). They distinguished motor power from physical steps.
@@ -53,7 +68,10 @@ Run from this directory after [retrieving the timing clips](dial.md#replay) and 
 
 For the table take 50 intact frames per side. Omit the command frame and the nearest four frames on each side. Each side gives 1,200 valid adjacent pairs. For the other three components use the same frames, exclude pairs touching a digital limit of 0 or 1023 and require at least 100 valid pairs. For autocorrelation require both end samples present and compute Pearson correlation. For the scan start September 21 at 16:30 and stop September 22 at 16:00. Vary width over 25, 40, 50, 60, 75 and 90 frames, and the omitted margin over 2, 4 and 8 frames. For the additional two hours check all Z commands separately.
 
+The [wider comparison](leveling_controls.py) also needs cvtfw_15.csv from the same supplement. It uses XA recordings at nominal UTC rather than exact tape frames. Take seconds −33 to −3 and +3 to +33 around each clean Z receipt. Require a single trace with at least 1,589 slots, some variation and 1,000 adjacent valid pairs per window. Report the correlation at 189 slots and the largest correlation among lags of 133 to 265 slots (about 2½ to 5 seconds). Neighboring commands can share data. The wider search favors high correlations and is useful for finding examples only.
+
 ```sh
 uv run --python 3.12 --with obspy==1.5.2 --with numpy==2.5.5 python -B leveling.py --check
 python3.12 -IBS leveling_plot.py --check
+uv run --python 3.12 --with obspy==1.5.2 --with numpy==2.5.5 python -B leveling_controls.py --check
 ```
