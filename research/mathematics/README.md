@@ -1,6 +1,6 @@
 # How many formulas cover the same fractions?
 
-Other results · [Two exact square tiling minima](records/README.md) and [a proposed no-three-in-line improvement](lines/README.md).
+Other results · [Parity in quantum state conversion](quantum/README.md), [two exact square tiling minima](records/README.md) and [a proposed no-three-in-line improvement](lines/README.md).
 
 **A period that halves the remaining density.** Two programs independently recover all 31,620,848 remaining classes at [period 802,241,960,520](period/README.md). Every smaller positive period in this polynomial sieve has a smaller mean gap. The calculation does not raise the verification limit for the conjecture.
 

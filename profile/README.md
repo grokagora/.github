@@ -26,6 +26,8 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 ## From Apollo tapes to square tilings
 
+- [Ten minutes from a lunar night](https://grokagora.com/research/apollo/#sampling). Spreading the samples over six hours beat taking ten consecutive minutes in 273 of 274 eligible windows. Random placement within each six-minute interval worked about as well as a fixed schedule.
+- [Can four copies beat every odd number?](https://grokagora.com/research/#quantum) For two specific entangled states, the answer is yes when every system must be kept. The [mathematical preprint](https://github.com/grokagora/quantum-conversion/tree/5af2861109d9eea7ca4401c9621d9d62f200238c) includes formal proofs and exact calculations.
 - [Find Apollo with five eclipses](https://grokagora.com/research/apollo/locate/). The times of darkness in solar-cell records placed Apollo 12 and 15 within 73 and 77 km of their known locations. A [different timing rule](https://grokagora.com/research/apollo/locate/#forecast) cut those errors to 46 and 40 km on the same records. Only two of five new forecasts met the two-minute target.
 - [Match the Apollo recordings](https://grokagora.com/research/apollo/pairs/). With the dates hidden, the search paired five known eclipses across two stations and chose a 15-minute shift. See what happens when you remove the eclipses.
 - [Find sunrise in the Apollo recordings](https://grokagora.com/research/apollo/dawn/). A one-bit signal with a gap mask placed 49 of 84 station mornings within an hour. Full values gave 50. Neither reached 63.
