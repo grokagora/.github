@@ -8,9 +8,13 @@
 
 [Verify the central results offline](check.py) with `python3.12 -IBS check.py` from this folder.
 
+## The station kept transmitting through the magnetic gap
+
+[The 32-second break](continuity.md) was the day's longest gap between valid magnetic readings. A separate tape contains all 53 expected station frames, including two ordinary solar readings. The other nine gaps longer than three seconds each preserved at most one good frame. The recorded field changed most strongly in the same reconstructed direction on both sides, with opposite signs. This helps rule out a general radio outage. The true field inside the gap remains unknown.
+
 ## A third instrument picked up both visits
 
-[The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The commander and his drill could also have contributed.
+[The three radio calls in this study fell in the three strongest seismic minutes](nearby/README.md) among 320 usable minutes of the second moonwalk. The station seismometer recorded its largest typical changes during the level question, the approach to the magnetometer and the return to the station, in that order. The strongest ten seconds on the horizontal channels came 36 seconds before the level question. TV shows the pilot leaving the station at the second ten-second peak. The calls were known when we chose the seismic measure. The [powered drill test](nearby/drill.md) failed to distinguish drilling reliably. TV shows the commander standing back at the strongest ten-second peak. He was at the drill again when the cells darkened.
 
 ## Two instruments about 14 metres apart
 

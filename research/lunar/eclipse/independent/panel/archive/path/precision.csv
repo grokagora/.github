@@ -1,0 +1,7 @@
+sample,method,multiplier,n,within_limit,median_nt,p95_nt,maximum_nt
+afternoon,learned,1,29362,29153,0.0067377,0.0111356,0.1620341
+afternoon,cartesian,1,29362,35,0.102665,0.1425126,0.1666656
+morning,learned,2,51369,50629,0.0076764,0.0115626,0.275737
+morning,cartesian,2,51369,1,0.2023016,0.2813172,0.3237536
+approach,learned,1,99,99,0.0070663,0.0100717,0.0144335
+approach,cartesian,1,99,0,0.0983193,0.152257,0.1637657

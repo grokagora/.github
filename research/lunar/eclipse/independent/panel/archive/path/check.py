@@ -202,8 +202,68 @@ def check_instruments():
         assert correlation(seasonal, [log(float(r["shz"])) for r in group]) > 0.61
 
 
+def check_gap():
+    blanks = [r for r in rows("magnetic.csv") if not r["x_nt"]]
+    missing = [r for r in blanks if r["utc"] < "1971-08-01T17:10"]
+    assert [r["utc"] for r in blanks[len(missing) :]] == ["1971-08-01T17:28:46.676"]
+    frames = rows("continued.csv")
+    assert len(missing) == 106 and [int(r["slot"]) for r in frames] == list(range(33, 86))
+    assert {r["receiver"] for r in frames} == {"3"}
+    assert (
+        max(abs((utc(r) - utc(m)).total_seconds()) for r, m in zip(frames, missing[::2], strict=True))
+        <= 0.002
+    )
+    gaps = sorted(rows("interruptions.csv"), key=lambda r: -float(r["separation_s"]))
+    assert len(gaps) == 24 and int(gaps[0]["missing"]) == 106
+    long = [int(r["good_frames"]) for r in gaps if float(r["separation_s"]) > 3]
+    assert len(long) == 10 and long[0] == 53 and sum(long[1:]) == 1
+    vectors = {r["utc"]: r for r in rows("magnetic.csv")}
+    for edge in rows("edges.csv"):
+        before, after = vectors[edge["start_utc"]], vectors[edge["end_utc"]]
+        steps = [s for s in rows("edge_steps.csv") if s["edge"] == edge["edge"]]
+        assert len(steps) == 7
+        for axis in "abc":
+            assert sum(int(s[axis]) for s in steps) == int(edge["sum_" + axis])
+        for axis in "xyz":
+            delta = float(after[axis + "_nt"]) - float(before[axis + "_nt"])
+            assert isclose(delta, float(edge["d" + axis]), abs_tol=0.001)
+    assert [r["sum_a"] for r in rows("edges.csv")] == ["-111", "37"]
+    for row in rows("precision.csv"):
+        if row["method"] == "learned":
+            assert int(row["within_limit"]) > 0.95 * int(row["n"])
+
+
+def check_sampling():
+    trials = rows("night/sampling.csv")
+    assert len(trials) == 380
+    tests = [r for r in trials if abs(int(r["offset_d"])) == 1 and r["p50"]]
+    assert len(tests) == 147 and min(int(r["paired"]) for r in tests) >= 23
+    for q in ["10", "50"]:
+        assert all(float(r["spread" + q]) < float(r["contiguous" + q]) for r in tests)
+    direct = [r for r in rows("night/singles.csv") if r["control"] == "contiguous"]
+    assert [sum(int(r[key]) for r in direct) for key in ("pairs", "spread_wins", "ties")] == [
+        5173,
+        4533,
+        1,
+    ]
+    quiet = [
+        r
+        for r in rows("night/quiet_scores.csv")
+        if r["sample"] == "shared"
+        and r["screen"] == "clean"
+        and r["minutes"] == "360"
+        and r["period"] in ("all", "later")
+    ]
+    assert len(quiet) == 6 and all(float(r["p10_pct"]) > 0 for r in quiet)
+    assert [int(r["n"]) for r in quiet] == [70] * 3 + [30] * 3
+    pairs = [r for r in rows("night/mux_scores.csv") if r["subset"][0].isdigit()]
+    assert len(pairs) == 24 and all(float(r["contrast_pct"]) > 0 for r in pairs)
+
+
 if __name__ == "__main__":
     check_visit()
+    check_gap()
+    check_sampling()
     check_motion()
     check_instruments()
     check_controls()

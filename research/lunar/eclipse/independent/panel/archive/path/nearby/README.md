@@ -42,6 +42,8 @@ For the first clip, align [four speech turns](https://apollojournals.org/alsj/a1
 
 As a check on the visible movement, sample at four frames per second over ten seconds and record the median horizontal position of pixels brighter than 120 in the top 80 rows of each 352 × 240 grayscale image. That position spans five pixels in the first shot and 59 in the second. Varying the brightness threshold between 100, 120 and 150 and shifting each interval by up to two seconds gives [4–6 and 43–67 pixels](television.csv). Camera motion, perspective, bright hardware and body rotation all affect this measure. It cannot give a distance or exclude movement by the other astronaut.
 
+[The drill test](drill.md) compared known activities with the signals at the three peaks. Neither the rotation rate nor the possible percussion signal could separate probable drilling from pauses. The TV sequence rules out continuous powered drilling throughout all three peaks. The [magnetic gap](../continuity.md) is also visible while the station continues to send seismic frames.
+
 ## A missing gas record
 
 The [gas test](test.md) could not be run. [Frame 002](https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15ccig_atmos_density_plots/document_density_plots/a15a_ccig_71_m04674/a15a_ccig_71_m04674_002.tif) covers 15 hours starting at 11:27 UTC on paper. Its lower trace ends around noon, long before either visit. The blank plot supplies no evidence for or against a gas release.

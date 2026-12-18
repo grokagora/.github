@@ -4,6 +4,8 @@ On August 1, 1971, the lunar module pilot [reported approaching the magnetometer
 
 The magnetometer's largest valid field magnitude that day was **50.53 nT at about 17:09:28**, during the approach. Across 285,823 valid vectors, the daily median was 8.83 nT. The next 60-second comparison centered on the [central station level report](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1473643) at 17:10:43 had a maximum of 11.48 nT. The corresponding interval centered on the second check at 17:28:30 reached 11.67 nT. The strong magnetic episode preceded the central station observation.
 
+[Checking the other station channels](continuity.md) shows that the station was transmitting throughout the gap. A separate check on the magnetic steps supports a change of measurement scale after the gap.
+
 ## What the archive can establish
 
 The [correction tape](https://spdf.gsfc.nasa.gov/pub/data/apollo/apollo15_alsep/lunar_surface_magnetometer_lsm/0.3-sec_magnetic_vectors/PSFP-00162_DD015780_31-JUL-71.tar) reports Y falling to −39.12 nT by 17:08:56.1. The next 106 vectors are explicitly marked missing. The first valid measurement after the gap has Y = −49.06 nT at 17:09:28.4, with field magnitude 50.53 nT. The cause of the gap and the true maximum remain unknown.

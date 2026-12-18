@@ -18,9 +18,15 @@ The [telemetry scan](https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000675122.pdf
 
 * **A simple carryover from the dark cell looks unlikely.** AT1 still read 169 after the cell returned to 33. At the later check it fell to 169 after another normal 33. AT2 stayed at 166, even immediately after cell 3 read zero. Between AT1 and AX2 the two intervening values were 100 and 115 on both visits.
 * **A whole-roof cooling model fails.** Five days later the station passed through an eclipse. Scaling [its cooling rate](shield.md) to the earlier light gives only about 0.2 count for ten seconds of full shade. AT1 also recovered far faster than the eclipse model predicts. Local cooling of a small patch and an electronic effect remain possibilities.
-* **The second visit has weaker data.** At 17:28:46.374 UTC slot 24 returned 262, outside the eight-bit range. The next frame had a bit-error flag. The following readings passed the individual checks. Even discarding that entire scan, AX2 rose from 244 at 17:27:55.660 to 246 at 17:29:44.333 and stayed at 246 for one more reading. No such two-count rise occurred across [18,802 comparable intervals](thermal.csv) on twelve later mornings. The [TV record](../sightline.md) leaves room for a brief earlier shadow between samples. We cannot time one from these readings.
+* **The second visit has weaker data.** At 17:28:46.374 UTC slot 24 returned 262, outside the eight-bit range. The next frame had a bit-error flag. The [magnetic tape](../continuity.md#a-different-problem-on-the-return) has a missing vector right between those two frame times. The following readings passed the individual checks. Even discarding that entire scan, AX2 rose from 244 at 17:27:55.660 to 246 at 17:29:44.333 and stayed at 246 for one more reading. No such two-count rise occurred across [18,802 comparable intervals](thermal.csv) on twelve later mornings. The [TV record](../sightline.md) leaves room for a brief earlier shadow between samples. We cannot time one from these readings.
 
 The [request to leave the station alone](https://apollojournals.org/alsj/a15/a15.heatflow2.html#1475436) belongs to the later visit. It cannot establish that the pilot avoided touching the station at the first one. The [crew debrief, page 10-55](https://www.ibiblio.org/apollo/Documents/Apollo15TechnicalCrewDebriefing.pdf#page=159) describes how easily the station could move.
+
+## Could the recorder or another piece of hardware do this?
+
+A [common change in converter gain and offset](converter.md) cannot fit the four successive readings at either visit if the sensor inputs stayed fixed. Two channels stayed at 100 and 115 while the roof and plate diverged. The test allows a full count of uncertainty per reading. Faster or channel-specific errors remain possible.
+
+Equipment shadows have historical precedent. An [Apollo 11 study](https://www.lpi.usra.edu/lunar/ALSEP/pdf/ALSEP%20%2385-LunarSurfaceTemp_Apollo%2011%20Data.pdf#page=8) used measured illumination in its thermal model and [marked a hardware shadow](https://www.lpi.usra.edu/lunar/ALSEP/pdf/ALSEP%20%2385-LunarSurfaceTemp_Apollo%2011%20Data.pdf#page=21) on a nickel thermometer trace. The equipment and timescale differ. The [Apollo 15 antenna](../antenna.md) is poorly placed to cause this particular dip.
 
 ## A test at the other landing site failed
 
