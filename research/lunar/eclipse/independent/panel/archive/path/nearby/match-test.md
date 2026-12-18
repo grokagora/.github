@@ -1,0 +1,8 @@
+# Does excess short-period motion survive a match on three other channels?
+
+We have seen amplitude comparisons by task, the [TV scenes](boots.md) and a failed cross-day [waveform test](shape-test.md). This checks a narrower explanation. Perhaps any movement that shakes the three long-period channels by a similar amount also shakes the short-period channel as much as a counted pull.
+
+* At each [technical transcript](voice.csv) start use ten seconds forward. Keep frames with no digital limit on any channel. Require 80% of nominal frames. Use the median frame RMS of adjacent changes on each long-period axis separately. Take the short-period median as before.
+* Match to complete ten-second blocks every ten seconds starting at 09:52:07 UTC, ten seconds after the [published recovery boundary](stages.md), ending by 10:10:42. Separately match to ordinary speech starts during recovery whose windows share no time with any counted window. No matching on short-period values.
+* Take every match with a ratio between 1/1.25 and 1.25 on **each** axis. Compare each count with the median short-period score of its matches. Require at least eight of twelve counts with matches in each pool, more than two thirds of matched counts higher and a median ratio over 1.2 in both pools to carry an excess forward. Include unmatched counts in the tables. Repeat at factors 1.15 and 1.50. Report how many distinct controls contribute. Windows overlap and controls may repeat.
+* Matching cannot measure forces at boots or the shaft. If the short-period difference survives, differences in posture, speed, distance, ground coupling or instrument response could still account for it. If part of the extraction itself appears on the long-period record, matching can remove it.
