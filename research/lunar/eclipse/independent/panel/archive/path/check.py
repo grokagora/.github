@@ -1,6 +1,7 @@
 """Check the principal comparisons from the archived excerpts without network access."""
 
 import csv
+import gzip
 from datetime import datetime
 from math import cos, hypot, isclose, log, pi
 from pathlib import Path
@@ -411,6 +412,98 @@ def check_lags():
     assert len(fits) == 54 and (round(min(fits), 1), round(max(fits), 1)) == (10.3, 12.4)
 
 
+def check_history():
+    search = rows("nearby/search.csv")
+    assert len(search) == 12 and sum(int(r["hits"]) for r in search) == 249
+    assert len({work for r in search for work in r["work_ids"].split()}) == 158
+    lunar = HERE.parents[4]
+    with (lunar / "events.csv").open() as fp:
+        starts = [
+            r["event"] for r in csv.DictReader(fp) if r["event"].startswith(("1971-213-", "1971-214-"))
+        ]
+    assert sorted(starts) == [
+        "1971-213-2044",
+        "1971-214-1202",
+        "1971-214-1244",
+        "1971-214-1352",
+        "1971-214-2125",
+    ]
+    with gzip.open(lunar / "replication/five/calendar/sp15.csv.gz", "rt") as fp:
+        catalog = [r for r in csv.DictReader(fp) if r["ID"] in {"32", "33", "54", "55"}]
+    assert [r["DOY"] for r in catalog] == ["213", "213", "214", "214"]
+    assert [r[k] for r, k in zip(catalog, ["End", "Start", "End", "Start"], strict=True)] == [
+        "01/08/1971 13:18",
+        "01/08/1971 18:33",
+        "02/08/1971 09:00",
+        "02/08/1971 13:21",
+    ]
+    work = rows("nearby/stages.csv")
+    assert all(r["total"] == r["kept"] for r in work)
+    for channel in ("SP", "LP"):
+        for trim in ("0", "1"):
+            levels = {
+                r["task"]: float(r["median"])
+                for r in work
+                if r["metric"] == channel and r["trim"] == trim
+            }
+            assert levels["recovery"] > levels["disassembly"] > levels["both"]
+    primary = {
+        r["stage"]: float(r["fraction"])
+        for r in rows("nearby/stages_pairs.csv")
+        if (r["metric"], r["trim"], r["seconds"], r["inside"]) == ("SP", "0", "10", "0")
+        and r["pairs"] != "0"
+    }
+    assert primary["all"] == 0.86364 and primary["omit_elbows"] == 0.70492
+    assert primary["grip"] < 0.5
+    still = [r for r in rows("nearby/pan.csv") if r["state"] == "still" and r["width"] == "10"]
+    counts = [r for r in still if r["counting"] == "1"]
+    assert len(still) == 16 and [r["utc"] for r in counts] == ["09:43:51", "09:51:52"]
+    assert min(float(r["sp"]) for r in counts) > max(
+        float(r["sp"]) for r in still if r["counting"] == "0"
+    )
+
+
+def check_tracking():
+    solar = rows("simultaneous.csv")
+    level = [r for r in solar if r["event"] == "level"]
+    assert len(level) == 100 and {r["receiver"] for r in level} == {"3"}
+    triplet = [
+        (r["site"], r["channel"], int(r["count"]))
+        for r in level
+        if "17:10:40" <= r["utc"][11:] < "17:10:50"
+    ]
+    assert triplet == [("15", "AX5", 1), ("14", "AX6", 26), ("15", "AX6", 0)]
+    dark = [int(r["count"]) for r in solar if r["event"] == "totality"]
+    assert len(dark) == 99 and max(dark) == 3
+    for site, channel, value in [("14", "AX6", 0), ("15", "AX5", 1), ("15", "AX6", 0)]:
+        assert [
+            int(r["count"])
+            for r in solar
+            if (r["event"], r["site"], r["channel"]) == ("totality", site, channel)
+        ] == [value] * 11
+
+
+def check_heaters():
+    commands = [r for r in rows("night/cold_commands.csv") if r["octal"] == "076"]
+    assert len(commands) == 4 and len(rows("night/heater15_commands.csv")) == 8
+    groups = [[] for _ in range(5)]
+    for r in rows("night/cold_short.csv"):
+        k = sum(utc(c) < utc(r) for c in commands)
+        assert k == int(r["commands"])
+        if 0 < int(r["jump"]) <= 8:
+            groups[k].append(float(r["frac"]))
+    assert [len(g) for g in groups] == [60, 11, 12, 14, 62]
+    assert [round(100 * median(g), 1) for g in groups] == [54.3, 5.3, 28.1, 17.0, 32.5]
+    (night,) = [r for r in rows("night/cold_band.csv") if r["utc"].startswith("1977-09-12")]
+    assert round(100 * (1 - float(night["bins53_59"]) / float(night["full"]))) == 86
+    effects = {
+        r["removed"]: float(r["change"])
+        for r in rows("night/cold_hadley_fit.csv")
+        if r["period"] == "all"
+    }
+    assert round(100 * effects["bins53_59"] / effects["full"]) == 69
+
+
 if __name__ == "__main__":
     check_visit()
     check_gap()
@@ -419,6 +512,9 @@ if __name__ == "__main__":
     check_lifts()
     check_shade()
     check_lags()
+    check_history()
+    check_tracking()
+    check_heaters()
     check_transfer()
     check_sampling()
     check_motion()

@@ -55,7 +55,7 @@ def calls(cache):
     return np.array(sorted(seen)), np.array([seen[i] for i in sorted(seen)])
 
 
-def series(source):
+def series(source, stop=LATER + 20):
     from commands import pse
 
     records = np.fromfile(pse.fetch(source), ">u4").reshape(-1, 4864)
@@ -65,7 +65,7 @@ def series(source):
     raw = records[:, 4:].reshape(-1, 18)
     hi, lo, sync = raw[:, :3].T
     t = ((hi.astype(np.int64) << 4) + (lo >> 28) - 214 * 86400000) / 1000
-    use = (t >= BEGIN) & (t < LATER + 20)
+    use = (t >= BEGIN) & (t < stop)
     errors = ((head[:, 7, None] >> np.arange(3)) & 1).reshape(-1).repeat(90)
     t = t[use]
     if np.any(np.diff(t) <= 0):
@@ -83,8 +83,8 @@ def series(source):
     return t[ok], sp[ok], lp[ok]
 
 
-def seismic(source):
-    t, sp, lp = series(source)
+def seismic(source, stop=LATER + 20):
+    t, sp, lp = series(source, stop)
     ds = np.diff(sp, axis=1)[:, np.diff(SP_WORDS) == 2]
     dl = np.diff(lp, axis=1)
     return t, {
@@ -155,9 +155,8 @@ def motion(cache, source, check):
 
 
 def solar(source, cache, check):
-    from commands import HADLEY, frames, pse
-
     import field
+    from commands import HADLEY, frames, pse
 
     rows = []
     for src, center in [

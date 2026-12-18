@@ -4,6 +4,8 @@
 
 On the next moonwalk the crew [counted to pull a stuck core](pulls.md). The seismic record rose with the effort even while all three solar channels stayed bright. [Hear the seismometer at 32× speed](core.wav).
 
+The [1971 operators](prior.md) reported signals during drilling. We checked the counted pulls against a [1972 task timeline](stages.md) and [camera movement](pan.md). The strongest seismic interval overlaps a pan.
+
 ![Three-axis seismic change across 321 UTC minutes, with a larger view of the three calls](motion.svg)
 
 [Listen to the approach](https://apollojournals.org/alsj/a15/a15v.1473326.mpg) · [Hear the question](https://apollojournals.org/alsj/a15/a15v.1473615.mpg) · [Watch the return](https://apollojournals.org/alsj/a15/a15v.1475315.mpg) · [Read the method and all ranks](motion.md)

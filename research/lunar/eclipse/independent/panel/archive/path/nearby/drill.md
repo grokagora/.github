@@ -10,6 +10,8 @@
 
 The first center uses the lower coverage threshold in [the horizontal analysis](horizontal.csv). These are selected intervals, distinct from the radio times and from the three full minutes.
 
+The [August 2 operations report](prior.md) places much of the signal observed during drill work above the instrument’s frequency range. That matters for the motor test. Lifting the stuck stem by hand is a separate action.
+
 ## Calibration failed
 
 We [chose the intervals and two frequency bands](drill-test.md) before examining spectra. [NASA lists](https://ntrs.nasa.gov/api/citations/20120016363/downloads/20120016363.pdf#page=7) 280 revolutions and 2,270 impacts per minute. Rotation gives 4.67 Hz. Impacts at 37.83 Hz could appear at 15.17 Hz on a 53 Hz grid if the instrument passed that signal. Actual speeds can vary with load.

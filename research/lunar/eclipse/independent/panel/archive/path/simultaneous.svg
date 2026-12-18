@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="670" viewBox="0 0 1320 670" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Daylight between two low readings</title>
+<desc id="description">A normal Apollo 14 reading between two near-dark Apollo 15 readings. During an eclipse all three channels went nearly dark.</desc>
+<rect width="1320" height="670" fill="#101d29"/>
+<text x="48" y="47" text-anchor="start" fill="#68e6d3" font-size="20" font-weight="700">LUNAR ARCHIVE    /    1 AUGUST 1971    /    RECEIVED AT CARNARVON</text>
+<text x="48" y="110" text-anchor="start" fill="#fcf7e9" font-size="51" font-weight="700">Daylight between two low readings</text>
+<text x="48" y="155" text-anchor="start" fill="#b9cad7" font-size="26" font-weight="400">Two Apollo stations sent these solar readings to Earth in just over nine seconds.</text>
+<path d="M48 190H1272" stroke="#394e5e" stroke-width="1.5"/>
+<path d="M48 369H1272" stroke="#394e5e" stroke-width="1.5"/>
+<path d="M48 439H1272" stroke="#394e5e" stroke-width="1.5"/>
+<path d="M48 506H1272" stroke="#394e5e" stroke-width="1.5"/>
+<path d="M48 573H1272" stroke="#394e5e" stroke-width="1.5"/>
+<text x="48" y="236" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="700">1 AUG  /  UTC</text>
+<text x="48" y="280" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="400">Station and cell</text>
+<text x="48" y="339" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="400">Recorded count</text>
+<text x="48" y="414" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="400">Ten-minute median</text>
+<text x="48" y="481" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="400">6 Aug  /  Eclipse</text>
+<text x="48" y="548" text-anchor="start" fill="#b9cad7" font-size="24" font-weight="400">6 Aug  /  Sunlight</text>
+<text x="442" y="236" text-anchor="middle" fill="#ffb56a" font-size="27" font-weight="700">17:10:40.846</text>
+<text x="442" y="280" text-anchor="middle" fill="#fcf7e9" font-size="25" font-weight="400">Apollo 15   /   AX5</text>
+<text x="442" y="343" text-anchor="middle" fill="#ffb56a" font-size="54" font-weight="700">1</text>
+<text x="442" y="414" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">33</text>
+<text x="442" y="481" text-anchor="middle" fill="#ffb56a" font-size="30" font-weight="700">1</text>
+<text x="442" y="548" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">61–62</text>
+<text x="775" y="236" text-anchor="middle" fill="#68e6d3" font-size="27" font-weight="700">17:10:44.041</text>
+<text x="775" y="280" text-anchor="middle" fill="#fcf7e9" font-size="25" font-weight="400">Apollo 14   /   AX6</text>
+<text x="775" y="343" text-anchor="middle" fill="#68e6d3" font-size="54" font-weight="700">26</text>
+<text x="775" y="414" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">26</text>
+<text x="775" y="481" text-anchor="middle" fill="#ffb56a" font-size="30" font-weight="700">0</text>
+<text x="775" y="548" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">95–97</text>
+<text x="1104" y="236" text-anchor="middle" fill="#ffb56a" font-size="27" font-weight="700">17:10:49.903</text>
+<text x="1104" y="280" text-anchor="middle" fill="#fcf7e9" font-size="25" font-weight="400">Apollo 15   /   AX6</text>
+<text x="1104" y="343" text-anchor="middle" fill="#ffb56a" font-size="54" font-weight="700">0</text>
+<text x="1104" y="414" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">44</text>
+<text x="1104" y="481" text-anchor="middle" fill="#ffb56a" font-size="30" font-weight="700">0</text>
+<text x="1104" y="548" text-anchor="middle" fill="#fcf7e9" font-size="30" font-weight="700">82–83</text>
+<text x="48" y="614" text-anchor="start" fill="#fcf7e9" font-size="24" font-weight="700">Five days later all three channels went nearly dark as Earth blocked the Sun.</text>
+<text x="48" y="648" text-anchor="start" fill="#b9cad7" font-size="21" font-weight="400">The last two rows show ranges over 11 readings per cell, from 19:40 and 22:15 UTC. Counts are specific to each cell.</text>
+</svg>

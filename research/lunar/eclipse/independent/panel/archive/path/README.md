@@ -8,6 +8,10 @@
 
 [Verify the central results offline](check.py) with `python3.12 -IBS check.py` from this folder.
 
+## What did another landing site see?
+
+[Apollo 14 sent a normal sunlight reading between the two low Apollo 15 samples](simultaneous.md). The same tracking station in Australia received all three. Five days later, during a known eclipse, those same channels all went nearly dark. The evidence supports a local cause at Apollo 15.
+
 ## What happens when engineers switch off the cells?
 
 [Switching off the amplifiers](shade.md) made all three outputs zero. The plate temperature channel stayed flat across 44 readings. During an eclipse the temperature channel moved ten counts toward cold from the same starting value. During the first station visit it also moved ten counts toward cold, from a different starting value. The thermal channel strengthens the case for physical shading. The later check still has no direct light loss.

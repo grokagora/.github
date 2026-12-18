@@ -2,6 +2,8 @@
 
 On August 2, 1971, the Apollo 15 astronauts counted to three as they pulled together. **All 12 counting calls in the mission transcript had more seismic motion in the next ten seconds than the median of the other 71 crew calls.** The solar cells at the central station stayed bright throughout the extraction.
 
+The [1971 operations team already recorded signals during drill work](prior.md). We found no earlier account matching individual counted pulls to the tape. A [1972 task timeline](stages.md) lets us compare recovery with taking the core apart. A [camera check](pan.md) finds two high-scoring counts without a visible pan. The strongest count overlaps a pan.
+
 ![Ten minutes of seismic change with counting calls and other crew speech marked at their original timestamps](core.svg)
 
 [Play ten minutes of the seismometer in 18.75 seconds](core.wav) · [See the technical transcript times](voice.csv) · [Check the radio and TV evidence](voice.md)

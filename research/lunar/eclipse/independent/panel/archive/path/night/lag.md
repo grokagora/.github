@@ -18,6 +18,8 @@ The final column is an extra check chosen after seeing an unusually large Apollo
 
 This finding concerns the timing score. For the [original amplitude measure](influence.csv), omitting the same date leaves Apollo 15 at +11.8% and Apollo 16 at −5.3%. Across all 54 single-date omissions, the fitted Apollo 15 increase ranges from 10.3% to 12.4%. A [separate comparison at each site's own midnight](local_clock.md) also cautions against extending the seasonal interpretation across the Moon.
 
+The last date fell during a [documented cold test at Apollo 16](cold.md). We recovered the heater commands, checked the corresponding status changes and repeated the seasonal fit at Apollo 15 after removing the frequencies most affected at Apollo 16.
+
 ## Why this matters
 
 At Apollo 15, the ratio of the timing score to power also increased in February. Simply multiplying the entire digitized signal by a constant within each recording would leave this ratio alone. Changes in sensor response with frequency, noise inside the instrument, signal-dependent rounding and actual lunar motion could all affect it. The [second vertical channel](axes.md) still does not consistently reproduce the seasonal result. The source remains open.
