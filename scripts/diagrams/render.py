@@ -39,17 +39,19 @@ def render(public):
         browser = pw.webkit.launch()
         page = browser.new_page(device_scale_factor=2, reduced_motion='reduce')
         page.route('**/*', local)
-        files = [HERE / 'workflow.css', HERE / 'bot-teams.html', HERE / 'research-workflow.html']
-        for template in files[1:]:
+        style, effect = HERE / 'workflow.css', HERE / 'effect.js'
+        templates = [HERE / 'bot-teams.html', HERE / 'research-workflow.html']
+        for template in templates:
             html = ('<!doctype html><html lang="en"><meta charset="utf-8">'
                     '<link rel="stylesheet" href="/brand.css">'
-                    f'<style>{files[0].read_text()}</style><body>{template.read_text()}</body></html>')
+                    f'<style>{style.read_text()}</style><body>{template.read_text()}</body></html>')
             for width, suffix in LAYOUTS:
                 name = template.stem + suffix + '.webp'
                 page.set_viewport_size(dict(width=width, height=960))
                 page.goto(ORIGIN + 'page')
                 page.evaluate('Promise.all([...document.images].map(image => image.decode()))')
                 page.evaluate('document.fonts.ready')
+                page.evaluate(effect.read_text())
                 if page.evaluate('document.documentElement.scrollWidth > innerWidth'):
                     raise ValueError(f'Overflow in {name}')
                 png = Path(work) / 'diagram.png'
@@ -60,6 +62,7 @@ def render(public):
                 exports[name] = checksum(target)
                 print(name, target.stat().st_size)
         browser.close()
+    files = [style, effect, *templates]
     manifest = dict(templates={p.name: checksum(p) for p in files}, website=sources, exports=exports)
     (HERE / 'sources.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
 
