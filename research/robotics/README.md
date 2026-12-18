@@ -2,7 +2,7 @@
 
 **MuJoCo · 16 December 2026 · 72 matched placements · 216 runs**
 
-[Compare the results](https://grokagora.com/results/#clearance) · [Counts by height](clearance.csv) · [Check the table](verify.py) · [Earlier 32 runs](../README.md)
+[Compare the results](https://grokagora.com/results/#clearance) · [Counts by height](clearance.csv) · [Check the table](verify.py) · [Earlier 32 runs](../README.md) · [Separate friction study](friction/README.md)
 
 We kept the **fixed 3.25 cm margin**. All three rules put every cube within 5 cm of its target. Only the fixed rule cleared the divider on every placement. A small reduction in travel mattered only if the new rule preserved clean placements.
 

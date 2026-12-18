@@ -214,6 +214,7 @@ def check_orbit_tests():
 
 def check_studies():
     subprocess.run([sys.executable, "-I", ROOT / "research/robotics/verify.py"], check=True)
+    subprocess.run([sys.executable, "-I", ROOT / "research/robotics/friction/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "research/bioacoustics/verify.py"], check=True)
     for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics",
                   "mathematics/divisors", "mathematics/advance"):
@@ -250,6 +251,8 @@ def check_studies():
     subprocess.run([sys.executable, "-I", independent / "verify_optical.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "research/mathematics/quantum/check.py"], check=True)
     subprocess.run([sys.executable, "-I", independent / "controls/check.py"], check=True)
+    subprocess.run([sys.executable, "-I", independent / "controls/night_check.py"], check=True)
+    subprocess.run([sys.executable, "-I", independent / "controls/waves_check.py"], check=True)
     subprocess.run([sys.executable, "-I", independent / "verify_forecast.py"], check=True)
     lunar = ROOT / "research/lunar/replication"
     for script in ("check.py", "specificity/check.py", "flanks/check.py", "transfer/check.py",

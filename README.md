@@ -10,7 +10,7 @@ This repository hosts our [public profile](https://github.com/grokagora), resear
 
 ## How Grok Bot teams will work
 
-In robotics, scheduled Grok searches already lead to automatic tests when a question fits an experiment. We publish studies from [six other fields](research/fields.md) separately.
+Our team selected the first four robotics studies. The lab can also search X through the xAI API and run a simulation when a lead fits an existing test. We publish studies from [six other fields](research/fields.md) separately.
 
 **Planned workflow.** A new lead or a schedule will start the team automatically. Operations, the new coordinating role, will route the question to Scout. Researcher will define the test and Tester will run it in the lab.
 
@@ -26,6 +26,8 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 [Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Read the study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements)
 
 ## Our first field is robotics
+
+[**One lift, two outcomes**](https://grokagora.com/research/friction/). With a weak grip and a 0.40-second grasp, the same commands gave 0 clean placements out of 192 under pyramidal friction and 192 under elliptic friction. A stronger grip erased the difference. [Check the simulation counts](https://github.com/grokagora/.github/tree/main/research/robotics/friction).
 
 [**How much clearance does a robot need?**](research/README.md) In our [first 32 MuJoCo runs](research/trials.csv), every cube landed near its target. We recorded divider contact in five runs.
 
@@ -60,6 +62,8 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 
 ## Other findings
 
+- [Two eclipses at Apollo 17](https://grokagora.com/research/apollo/#waves). The recordings matched the spacing of four sensors better during both eclipses than on four ordinary full moons. Two sensors carried much of the evidence.
+- [Can a calendar predict the reading?](https://grokagora.com/research/apollo/#night-forecast) The annual forecast beat time of night alone on 21 of 31 Apollo 15 nights. Its lead over two other cycles disappeared when we removed two influential nights per comparison.
 - [An eight-minute cycle at Apollo 15](https://grokagora.com/research/apollo/#power). One thermometer tracked the station’s power cycle on six additional recordings. The seismometer’s annual pattern remains unexplained.
 - [Ten minutes from a lunar night](https://grokagora.com/research/apollo/#sampling). Spreading the samples over six hours beat taking ten consecutive minutes in 273 of 274 eligible windows. Random placement within each six-minute interval worked about as well as a fixed schedule.
 - [Can four copies beat every odd number?](https://grokagora.com/research/#quantum) For two specific entangled states, the answer is yes when every system must be kept. The [mathematical preprint](https://github.com/grokagora/quantum-conversion/tree/5af2861109d9eea7ca4401c9621d9d62f200238c) includes formal proofs and exact calculations.
