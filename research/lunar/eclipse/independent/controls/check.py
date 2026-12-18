@@ -2,9 +2,12 @@
 
 import csv
 from collections import Counter
-from datetime import datetime
+from cmath import phase, rect
+from datetime import datetime, timedelta
+from itertools import product
+from math import expm1, log, tau
 from pathlib import Path
-from statistics import median
+from statistics import linear_regression, median
 
 
 def rows(name):
@@ -103,8 +106,106 @@ def recovery():
     print("Core recovery: 12 counts above the other 71 turns’ median. Two passed the no-pan screen.")
 
 
+def drill_position():
+    readings = rows("borehole.csv")
+    assert len(readings) == 6
+    solar = {(r["utc"], r["channel"], r["count"]) for r in rows("simultaneous.csv")
+             if r["event"] == "level" and r["site"] == "15" and int(r["count"]) <= 1}
+    assert {(r["utc"], r["cell"], r["count"]) for r in readings} == solar
+    assert Counter(r["layout"] for r in readings) == {"report": 2, "map": 2, "adverse": 2}
+    for r in readings:
+        assert 22 + 5 <= float(r["clip_s"]) <= 43 - 5
+        assert 90 < float(r["min_az_deg"]) < float(r["az_deg"]) < 180
+        assert float(r["north_m"]) - 1 > 2.94
+    print("Both low readings fall inside the drill shot even with a five-second shift.")
+
+
+def power_cycle():
+    nights = rows("shunt.csv")
+    assert len({r["utc"] for r in nights}) == len(nights) == 76
+    early = [r for r in nights if r["utc"] < "1977-03-12"]
+    late = [r for r in nights if r["utc"] >= "1977-03-12"]
+    assert (len(early), len(late)) == (69, 7)
+    assert all(464.5 <= float(r["peak_s"]) <= 494 for r in early)
+    for group, limits in ((early, (7.46, 9.75)), (late, (0.10, 0.23))):
+        amplitudes = [float(r["amplitude"]) for r in group]
+        assert (round(min(amplitudes), 2), round(max(amplitudes), 2)) == limits
+
+    for state, expected in (("high", 9.2), ("low", 9.7), ("tight_high", 8.9), ("tight_low", 9.8)):
+        prefix = "tight_" if state.startswith("tight_") else ""
+        matched = [r for r in nights if min(int(r[prefix + "high_n"]), int(r[prefix + "low_n"])) >= 20]
+        assert matched == early
+        x = [float(r["feb_cos"]) for r in matched]
+        y = [log(float(r[state])) for r in matched]
+        contrast = 100 * expm1(2 * linear_regression(x, y).slope)
+        assert round(contrast, 1) == expected
+        print(f"February relative to August, {state}: {contrast:+.1f}% on {len(matched)} nights")
+
+    readings = rows("side.csv")
+    assert len(readings) == 18
+    first = [datetime.fromisoformat(r["utc"]) for r in readings if r["window"] == "midnight"]
+    extra = [r for r in readings if r["window"] == "previous_day"]
+    assert len(first) == 12 and len(extra) == 6
+    assert [datetime.fromisoformat(r["utc"]) + timedelta(days=1) for r in extra] == first[::2]
+    for r in readings:
+        other = max(float(r[f"temp{i}"]) for i in (1, 2, 3, 5, 6))
+        assert float(r["temp4"]) > other
+        if r["window"] == "previous_day":
+            assert other < 0.057 and 0.589 <= float(r["temp4"]) < 0.654
+            assert float(r["ae5_iqr"]) in (14, 15)
+    delays = [float(r["temp4_lag_s"]) for r in extra]
+    assert (min(delays), max(delays)) == (11.25, 20.34)
+
+    cycle = rows("side_cycle.csv")
+    assert len(cycle) == 24
+    # Compare first harmonics of the averaged channels, separate from the per-tape fits.
+    weights = [rect(1, tau * float(r["phase"])) for r in cycle]
+    shunt, temperature = (sum(w * float(r[key]) for w, r in zip(weights, cycle))
+                          for key in ("ae5", "temp4"))
+    period = median(float(r["period_s"]) for r in extra)
+    delay = phase(temperature / shunt) * period / tau
+    assert round(delay, 1) == 15.7
+    print(f"Channel 4 has the largest amplitude on all six additional recordings. Mean curve delay ≈ {delay:.1f} s.")
+
+    tests = rows("side_power.csv")
+    changes = []
+    for r in tests:
+        level = median([float(r["ae5_a"]), float(r["ae5_b"])])
+        watts = float(r["reserve_drop_w"])
+        if not watts:
+            assert level - float(r["baseline"]) == 1.5
+            continue
+        for key in ("baseline", "local_baseline"):
+            changes.append(4 * (level - float(r[key])) / watts)
+    assert len(changes) == 6 and (round(min(changes), 1), round(max(changes), 1)) == (14.3, 15.8)
+    operating, standby, off = rows("side_cutoff.csv")
+    assert float(operating["p95"]) - float(operating["p05"]) == 3
+    assert standby["first_counter"] == off["nonzero"] == "0" and int(off["side_n"]) == 1490
+
+
+def extraction_tests():
+    later, = [r for r in rows("edges.csv") if (r["job"], r["width"], r["trim"], r["shift"])
+              == ("full", "10", "0", "0")]
+    assert (int(later["windows"]), int(later["above"])) == (3694, 6)
+    earlier, = [r for r in rows("between.csv") if (r["width"], r["trim"], r["begin_utc"])
+                == ("10", "0", "09:41:07")]
+    assert round(float(earlier["max_clear"]), 2) == 94.89
+    assert round(float(later["max_sp"]), 2) == 91.62
+    peaks = [r for r in rows("flex_trend.csv") if r["metric"] == "peak"]
+    variants = {(int(r["trim"]), int(r["width"]), int(r["shift"])) for r in peaks}
+    assert len(peaks) == 28 and variants == set(product((0, 1), (5, 10), range(-3, 4)))
+    main, = [r for r in peaks if (r["trim"], r["width"], r["shift"]) == ("1", "10", "0")]
+    assert (float(main["first5"]), float(main["final7"])) == (5.0, 5.4)
+    assert not any(float(r["final7"]) < float(r["first5"]) and
+                   max(float(r["rho12"]), float(r["rho7"])) <= -0.7 for r in peaks)
+    print("Six counting windows above the later maximum. No variant met the falling-pitch rule.")
+
+
 if __name__ == "__main__":
     sampling()
     daylight()
     continuity()
     recovery()
+    drill_position()
+    power_cycle()
+    extraction_tests()
