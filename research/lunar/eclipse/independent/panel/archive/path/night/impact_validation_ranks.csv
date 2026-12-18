@@ -1,0 +1,7 @@
+order,selected,hits,rate,distinct_catalog_entries,nights
+aligned,10,4,0.4,5,10
+aligned,20,6,0.3,7,18
+aligned,347,40,0.11527378,35,31
+shifted,10,0,0.0,0,10
+shifted,20,2,0.1,2,14
+shifted,347,40,0.11527378,35,31

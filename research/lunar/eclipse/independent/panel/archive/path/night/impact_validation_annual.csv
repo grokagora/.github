@@ -1,0 +1,4 @@
+measure,nights,feb_r,difference,power_pct,power_r,residual_r
+similarity,31,0.06162642,0.01735838,,0.16462293,0.16020326
+projection,31,0.04974213,0.00359482,,0.05603517,0.03263292
+log_power,31,0.60460737,0.25030761,28.44204572,,

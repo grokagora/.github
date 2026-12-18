@@ -166,6 +166,60 @@ def check_night_timing():
     assert sum(float(r["feb_pct"]) > 0 for r in rows("night/dial_clean.csv")) == 12
 
 
+def check_ground():
+    def records(key, **match):
+        return [r for r in rows(f"night/{key}.csv") if all(r[k] == v for k, v in match.items())]
+
+    pairs = records("coil_steps", status="ok")
+    assert len(pairs) == 315 and len(records("coil_candidates")) == 327
+    assert all(float(r["peak1"]) * float(r["peak2"]) < 0 for r in pairs)
+    (coil,) = records("coil_scores", sample="main")
+    assert int(coil["nights"]) == 75 and float(coil["coil_hi"]) < float(coil["ambient_lo"])
+    neighbors = records("coil_neighbors")
+    assert [r["first"] for r in neighbors] == [r["first"] for r in pairs]
+    assert sum(min(int(r["n_pre"]), int(r["n_post"])) >= 30 for r in neighbors) == 312
+    fits = {r["outcome"]: r for r in records("coil_neighbor_fits", sample="main")}
+    rel = (1 + float(fits["mid"]["feb_pct"]) / 100) / (1 + float(fits["step"]["feb_pct"]) / 100)
+    assert isclose(100 * (rel - 1), float(fits["relative"]["feb_pct"]), abs_tol=1e-6)
+    assert float(fits["relative"]["low"]) < 0 < float(fits["relative"]["high"])
+    (cleaned,) = records("event_mask", padding_min="30", period="all", mode="masked")
+    assert int(cleaned["blocks"]) == 112470 and 27 < float(cleaned["ratio_pct"]) < 28
+    (joint,) = records("ground_joint", sample="all")
+    assert int(joint["nights"]) == 67 and 33 < float(joint["ambient_pct"]) < 34
+    (probe,) = records("thermal_band", sensor="TG11A", sample="main", predictor="prior_drop")
+    assert int(probe["hours"]) == 526 and abs(float(probe["reduction_pct"])) < 0.08
+
+    for source, expected in (("impact_intervals", (868, 18, 3)), ("impact_validation", (347, 6, 2))):
+        intervals = [r for r in records(source) if int(r["blocks"]) >= 60]
+        counts = [len(intervals)]
+        for field in ("similarity", "shift_similarity"):
+            best = sorted(intervals, key=lambda r: (-float(r[field]), r["begin"]))[:20]
+            counts.append(sum(bool(r["nearby_A_C"]) for r in best))
+        assert tuple(counts) == expected
+
+    assert len(records("ground_archive")) == 164
+    hours = records("ground_hours")
+    assert len(hours) == 41 and sum(int(r["segments"]) >= 89 for r in hours) == 40
+    lags = records("ground_lags")
+    region = [r for r in lags if 1.15 <= abs(float(r["seconds"])) <= 1.65]
+    for series in ("all", "first", "second"):
+        best = max(region, key=lambda r: abs(float(r[series])))
+        assert best["seconds"] == "1.3855"
+    real = sum(float(r["all"]) ** 2 for r in region)
+    shifted = sum(float(r["all_shift"]) ** 2 for r in region)
+    assert 4.5 < (real / shifted) ** 0.5 < 4.6
+    nights = records("ground_nights")
+    assert len(nights) == 8 and sum(int(r["hours"]) for r in nights) == 40
+    (summary,) = records("ground_compare", comparison="nights")
+    for field in ("ratio", "arrival"):
+        r = correlation([float(v["hadley"]) for v in nights], [float(v[field]) for v in nights])
+        assert isclose(r, float(summary[field]), abs_tol=1e-6)
+    (other,) = records("ground_sites", sample="no_cold", model="annual", scale="hour", band="mid")
+    assert (
+        int(other["hours"]) == 136 and 0 < float(other["s15_s14"]) < 0.03 and float(other["s15_s16"]) < 0
+    )
+
+
 def check_between_sites():
     hours = rows("night/between_sites_hours.csv")
     assert len(hours) == 525
@@ -984,6 +1038,7 @@ if __name__ == "__main__":
     check_sunshield()
     check_nights()
     check_night_timing()
+    check_ground()
     check_between_sites()
     check_between()
     check_servo()

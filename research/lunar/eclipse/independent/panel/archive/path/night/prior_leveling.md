@@ -14,7 +14,7 @@
 
 The [NASA PDS catalog](https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/data/levent.1008weber.csv) has a “15 BAD” comment for day 265, 06:48–07:40, line 1812. The [earlier version](https://zenodo.org/records/7787610) has the same note on line 1811. Neither gives a mechanism. They belong to one catalog lineage.
 
-The [short-period catalog](https://zenodo.org/records/8373651) includes the pause in a much wider Type 1 interval (S15 ID 308, September 22, 13:41–14:26). The separate day field says 264, inconsistent with the timestamp. The [paper, figure 8 and table 2](https://doi.org/10.1029/2023JE008153) discusses a possible thermal source associated with the lander. One window can contain multiple signals. Timing alone gives no basis to reclassify that entry.
+The [short-period catalog](https://zenodo.org/records/8373651) includes the pause in a much wider Type 1 interval (S15 ID 308, September 22, 13:41–14:26). The first release lists day 264 alongside that timestamp. The [corrected catalog](https://doi.org/10.5281/zenodo.25310670) fixes the day to 265 and retains the same times. The [paper, figure 8 and table 2](https://doi.org/10.1029/2023JE008153) discusses a possible thermal source associated with the lander. One window can contain multiple signals. Timing alone gives no basis to reclassify that entry.
 
 ## Search limits
 

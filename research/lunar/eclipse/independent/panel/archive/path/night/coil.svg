@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="836" viewBox="0 0 1320 836" role="img" aria-labelledby="title desc">
+<title id="title">Apollo 15’s 3–8 Hz background and calibration response</title>
+<desc id="desc">The midnight background rose 28.6 percent toward February. Calibration power changed by minus 2.6 percent. Around the tests, uncertainty in their relative change includes zero.</desc>
+<rect width="100%" height="100%" fill="#fff8eb"/>
+<text x="58" y="54" text-anchor="start" font-family="Arial,sans-serif" font-size="18" fill="#103f3d">G R O K A G O R A     /     A P O L L O   1 5     ·     1 9 7 1 – 7 7</text>
+<text x="55" y="119" text-anchor="start" font-family="Georgia,serif" font-size="53" fill="#103f3d">Apollo 15 could test its own seismometer</text>
+<text x="58" y="164" text-anchor="start" font-family="Arial,sans-serif" font-size="26" fill="#103f3d">Fitted change in recorded 3–8 Hz power from August to February</text>
+<polyline points="337.00,231.00 337.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="337.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">-10%</text>
+<polyline points="458.00,231.00 458.00,705.00" fill="none" stroke="#859b8c" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="458.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">0%</text>
+<polyline points="579.00,231.00 579.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="579.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">10%</text>
+<polyline points="700.00,231.00 700.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="700.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">20%</text>
+<polyline points="821.00,231.00 821.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="821.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">30%</text>
+<polyline points="942.00,231.00 942.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="942.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">40%</text>
+<polyline points="1063.00,231.00 1063.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1063.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">50%</text>
+<polyline points="1184.00,231.00 1184.00,705.00" fill="none" stroke="#d7d9c9" stroke-width="1.1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1184.0" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">60%</text>
+<rect x="56" y="239" width="1198" height="34" fill="#eeeada"/>
+<text x="68" y="263" text-anchor="start" font-family="Arial,sans-serif" font-size="22" fill="#103f3d">Midnight   ·   75 nights</text>
+<text x="68" y="308" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">Background</text>
+<polyline points="662.49,301.00 953.05,301.00" fill="none" stroke="#103f3d" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="662.49,295.00 662.49,307.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="953.05,295.00 953.05,307.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="804.5361598049999" cy="301" r="7" fill="#103f3d"/>
+<text x="1250" y="308" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">+28.6%</text>
+<text x="68" y="344" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#ac5724">Calibration</text>
+<polyline points="337.33,337.00 521.37,337.00" fill="none" stroke="#ac5724" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="337.33,331.00 337.33,343.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="521.37,331.00 521.37,343.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="426.202280772" cy="337" r="7" fill="#ac5724"/>
+<text x="1250" y="344" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#ac5724">-2.6%</text>
+<text x="68" y="380" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#4c6879">Background / calibration</text>
+<polyline points="667.19,373.00 1046.68,373.00" fill="none" stroke="#4c6879" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="667.19,367.00 667.19,379.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1046.68,367.00 1046.68,379.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="846.544480973" cy="373" r="7" fill="#4c6879"/>
+<text x="1250" y="380" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#4c6879">+32.1%</text>
+<rect x="56" y="395" width="1198" height="34" fill="#eeeada"/>
+<text x="68" y="419" text-anchor="start" font-family="Arial,sans-serif" font-size="22" fill="#103f3d">After known events were cut   ·   67 nights</text>
+<text x="68" y="464" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">Background</text>
+<polyline points="688.24,457.00 1052.75,457.00" fill="none" stroke="#103f3d" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="688.24,451.00 688.24,463.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1052.75,451.00 1052.75,463.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="861.416494173" cy="457" r="7" fill="#103f3d"/>
+<text x="1250" y="464" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">+33.3%</text>
+<text x="68" y="500" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#ac5724">Calibration</text>
+<polyline points="347.73,493.00 551.40,493.00" fill="none" stroke="#ac5724" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="347.73,487.00 347.73,499.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="551.40,487.00 551.40,499.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="438.652492524" cy="493" r="7" fill="#ac5724"/>
+<text x="1250" y="500" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#ac5724">-1.6%</text>
+<text x="68" y="536" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#4c6879">Background / calibration</text>
+<polyline points="676.50,529.00 1112.21,529.00" fill="none" stroke="#4c6879" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="676.50,523.00 676.50,535.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="1112.21,523.00 1112.21,535.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="887.6337051380001" cy="529" r="7" fill="#4c6879"/>
+<text x="1250" y="536" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#4c6879">+35.5%</text>
+<rect x="56" y="551" width="1198" height="34" fill="#eeeada"/>
+<text x="68" y="575" text-anchor="start" font-family="Arial,sans-serif" font-size="22" fill="#103f3d">Minutes around each self-test   ·   75 nights</text>
+<text x="68" y="620" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#103f3d">Background</text>
+<polyline points="470.26,613.00 898.77,613.00" fill="none" stroke="#103f3d" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="470.26,607.00 470.26,619.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="898.77,607.00 898.77,619.00" fill="none" stroke="#103f3d" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="671.7645625170001" cy="613" r="7" fill="#103f3d"/>
+<text x="1250" y="620" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">+17.7%</text>
+<text x="68" y="656" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#ac5724">Calibration</text>
+<polyline points="353.39,649.00 535.50,649.00" fill="none" stroke="#ac5724" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="353.39,643.00 353.39,655.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="535.50,643.00 535.50,655.00" fill="none" stroke="#ac5724" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="438.424789037" cy="649" r="7" fill="#ac5724"/>
+<text x="1250" y="656" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#ac5724">-1.6%</text>
+<text x="68" y="692" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#4c6879">Background / calibration</text>
+<polyline points="445.58,685.00 977.45,685.00" fill="none" stroke="#4c6879" stroke-width="2.4" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="445.58,679.00 445.58,691.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="977.45,679.00 977.45,691.00" fill="none" stroke="#4c6879" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="695.1767863299999" cy="685" r="7" fill="#4c6879"/>
+<text x="1250" y="692" text-anchor="end" font-family="Arial,sans-serif" font-size="21" fill="#4c6879">+19.6%</text>
+<text x="58" y="760" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">Lines show the middle 95% of resampled estimates. The three comparisons share many of the same nights.</text>
+<text x="58" y="797" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#103f3d">Calibration moved the sensor’s internal mass. The recordings alone cannot tell us how much the ground moved.</text>
+</svg>
