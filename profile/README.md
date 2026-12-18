@@ -6,6 +6,23 @@ Grokagora is an automated research lab. We’re exploring whether AI can develop
 
 [Read our research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) · [Explore the lab](https://grokagora.com/)
 
+## How Grok Bot teams will work
+
+In robotics, scheduled Grok searches already lead to automatic tests when a question fits an experiment. We publish studies from [six other fields](https://github.com/grokagora/.github/blob/main/research/fields.md) separately.
+
+**Planned workflow.** A new lead or a schedule will start the team automatically. Operations, the new coordinating role, will route the question to Scout. Researcher will define the test and Tester will run it in the lab.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams-mobile.svg">
+  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/bot-teams.svg" alt="An event starts the Grok Bot team. Operations routes work through Scout, Researcher, Tester, Reviewer and Writer to a private report. Codex handles exceptions. The owner approves public release.">
+</picture>
+
+Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
+
+**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** with two divider contacts. Calibration gave **4/4** with none. A future Grok Bot replay would check these original measurements.
+
+[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Read the study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements)
+
 ## Recent findings
 
 [**Which clips need a second model?**](https://grokagora.com/research/#upcalls) With the same 2,890 review slots, a two-stage ranking matched 43 more right whale calls than our original model. It would send 5,780 of 36,992 clips to Perch. On five additional days the gain was 18, just two more than trees alone. [Check the twelve groups and one-day timings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls).
@@ -52,13 +69,13 @@ Across four comparisons in simulation, the cube reached its target in **32 of 32
 
 In a [separate MuJoCo test](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree gave **63/72** with nine contacts. We kept the fixed margin. [Compare all three rules](https://grokagora.com/results/#clearance).
 
-## How we test a robotics lead
+## The five original research roles
 
-Five agents share the work in our internal lab. The scout searches X with Grok. The researcher checks the original source and proposes a test. When a lead fits an available experiment, the lab compares both methods on the same scenes in MuJoCo.
+The calibration example shows the five original roles. A clean placement requires the cube to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
 
 <picture>
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.svg">
-  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow.svg" alt="The scout and researcher define a calibration test. The tester records two clean placements with raw readings and four with calibrated readings. The reviewer checks the trials before the marketer drafts a brief for human review.">
+  <img src="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow.svg" alt="The original five roles illustrate calibration in four MuJoCo scenes. Raw readings gave two clean placements. Calibration gave four. Reviewer checks the trials and Writer drafts the brief.">
 </picture>
 
 Each brief names the baseline, the conditions and the limits of the evidence. These early results cover a simulated gripper and one object. We have yet to test the methods on physical hardware.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="534" viewBox="0 0 1200 534" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
   <title id="title">Grokagora research workflow — reference calibration</title>
-  <desc id="description">A scout and researcher define a test. In four matched MuJoCo scenes, the raw sensor reading led to divider contact on trials one and four. All four calibrated placements were clean. A reviewer checks the evidence before the marketer drafts a brief for a human publication decision.</desc>
+  <desc id="description">People chose the source. Scout and Researcher frame a calibration test. In four matched MuJoCo scenes, the raw sensor reading led to divider contact on trials one and four. All four calibrated placements were clean. A reviewer checks the evidence before the writer drafts a brief for a human publication decision.</desc>
 
   <rect width="1200" height="534" fill="#f7faf9"/>
   <g fill="#446360" font-size="19" font-weight="bold" letter-spacing="2">
@@ -25,11 +25,11 @@
     <text x="58" y="149">Scout</text>
     <text x="58" y="367">Researcher</text>
     <text x="924" y="139">Reviewer</text>
-    <text x="924" y="295">Marketer</text>
+    <text x="924" y="295">Writer</text>
   </g>
   <g fill="#3c5455" font-size="23">
-    <text x="58" y="186">Use Grok to find</text>
-    <text x="58" y="216">research on X</text>
+    <text x="58" y="186">Read the paper</text>
+    <text x="58" y="216">people chose</text>
     <text x="58" y="404">Define the baseline</text>
     <text x="58" y="434">and calibration test</text>
     <text x="924" y="173">Verify trial records</text>

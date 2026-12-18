@@ -1,6 +1,7 @@
 """Validate references and replay the research tables offline."""
 
 import csv
+import json
 import math
 import re
 import subprocess
@@ -40,25 +41,104 @@ def check_links():
                 raise ValueError(f"{page.relative_to(ROOT)} links to invalid target {link}")
 
 
-def check_diagrams():
-    for path in (ROOT / "assets").glob("*.svg"):
-        svg = ET.parse(path).getroot()
-        for tag in ("title", "desc"):
-            if not svg.findtext(f"{{*}}{tag}", "").strip():
-                raise ValueError(f"{path.name} needs a {tag}")
-        for element in svg.iter():
-            if element.tag.split("}")[-1] in {"script", "foreignObject"}:
-                raise ValueError(f"Unexpected active content in {path.name}")
-            for name, value in element.attrib.items():
-                attr = name.split("}")[-1].lower()
-                if attr.startswith("on") or (attr == "href" and not value.startswith("#")):
-                    raise ValueError(f"Unexpected {attr} in {path.name}")
+def read_diagram(path):
+    source = path.read_text(encoding="utf-8")
+    if "<!" in source or "<?" in source:
+        raise ValueError(f"{path.name} must be a standalone SVG")
+    svg = ET.fromstring(source)
+    if svg.get("role") != "img" or svg.get("aria-labelledby") != "title description":
+        raise ValueError(f"{path.name} needs an accessible name and description")
+    for tag, key in (("title", "title"), ("desc", "description")):
+        if not svg.findtext(f"{{*}}{tag}[@id='{key}']", "").strip():
+            raise ValueError(f"{path.name} needs a {tag}")
+
+    ids = [e.get("id") for e in svg.iter() if "id" in e.attrib]
+    references = {f"#{key}" for key in ids}
+    if len(references) != len(ids):
+        raise ValueError(f"Duplicate ID in {path.name}")
+    for element in svg.iter():
+        tag = element.tag.removeprefix("{http://www.w3.org/2000/svg}")
+        if tag not in {"svg", "title", "desc", "defs", "g", "path", "circle", "rect", "use", "text", "tspan"}:
+            raise ValueError(f"Unexpected {tag} in {path.name}")
+        if tag == "use" and element.get("href") not in references:
+            raise ValueError(f"Unknown reference in {path.name}")
+        for name, value in element.attrib.items():
+            if name == "href" and tag == "use":
+                continue
+            if (name.lower().startswith(("{", "on")) or name in {"href", "style"}
+                    or re.search(r"url\s*\(", value, re.I)):
+                raise ValueError(f"Unexpected {name} in {path.name}")
+    return svg
+
+
+def check_diagrams(workflow):
+    diagrams = {path.name: read_diagram(path) for path in (ROOT / "assets").glob("*.svg")}
+    roles = ["Operations", "Scout", "Researcher", "Tester", "Reviewer", "Writer"]
+    if workflow["roles"] != roles or workflow["status"] != "Planned workflow":
+        raise ValueError("Check the planned Grok Bot roles and status")
+    labels = {
+        "status": workflow["status"],
+        "private": "Private report",
+        "approval": "Owner approval",
+        "public": "Public release",
+    }
+    for layout in ("bot-teams.svg", "bot-teams-mobile.svg"):
+        diagram = diagrams[layout]
+        names = [e.text for e in diagram.findall(".//{*}text[@class='role']")]
+        if names != roles:
+            raise ValueError(f"{layout} differs from the planned role order")
+        for key, label in labels.items():
+            if diagram.findtext(f".//{{*}}text[@id='{key}']") != label:
+                raise ValueError(f"{layout} must show {label}")
+        description = diagram.findtext("{*}desc")
+        for label in [*roles, "Codex", "private report", "owner approval"]:
+            if label not in description:
+                raise ValueError(f"{layout} description omits {label}")
+    for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
+        names = {e.text for e in diagrams[layout].findall(".//{*}text")}
+        if not set(roles[1:]) <= names or "Operations" in names:
+            raise ValueError(f"{layout} should show the five original roles")
+
+
+def check_workflow(calibration, contacts):
+    workflow = json.loads((ROOT / "research/workflow.json").read_text(encoding="utf-8"))
+    check_diagrams(workflow)
+    if workflow["study"] != "twinwm" or workflow["source"] != "https://arxiv.org/abs/2612.08422":
+        raise ValueError("Check the original calibration source")
+    revision = workflow["evidenceRevision"]
+    base = f"{REPO}/blob/{revision}/research"
+    if (not re.fullmatch("[0-9a-f]{40}", revision)
+            or workflow["trials"] != f"{base}/trials.csv"
+            or workflow["report"] != f"{base}/README.md#clean-placements"):
+        raise ValueError("Pin the study and trial links to the same evidence revision")
+
+    total = len(calibration)
+    if workflow["pairs"] != total:
+        raise ValueError("Calibration pair count differs from the trials")
+    for side, scores, count in zip(("raw", "calibrated"), zip(*calibration), contacts, strict=True):
+        if workflow[side] != {"clean": sum(scores), "contacts": count}:
+            raise ValueError(f"Check the {side} calibration measurements")
+
+    for name in ("README.md", "profile/README.md"):
+        content = (ROOT / name).read_text(encoding="utf-8")
+        page = content.partition("## How Grok Bot teams will work")[2].partition("\n## ")[0]
+        if re.findall(r"\d+/\d+", page) != [f"{sum(scores)}/{total}" for scores in zip(*calibration)]:
+            raise ValueError(f"{name} differs from the original calibration scores")
+        prefix = RAW if name.startswith("profile/") else ""
+        for key in ("status", "question", "source", "trials", "report"):
+            if workflow[key] not in page:
+                raise ValueError(f"{name} omits the workflow {key}")
+        if (f'media="(max-width: 640px)" srcset="{prefix}assets/bot-teams-mobile.svg"' not in page
+                or not re.search(rf'<img src="{re.escape(prefix)}assets/bot-teams\.svg" alt="[^"]+"', page)):
+            raise ValueError(f"Check the responsive Grok Bot diagram and alt text in {name}")
+    print("Verified the planned team diagrams and calibration evidence links")
 
 
 def check_trials():
     pairs = defaultdict(list)
     seeds = set()
     hits = contacts = 0
+    calibration_contacts = [0, 0]
     with (ROOT / "research/trials.csv").open(newline="", encoding="utf-8") as source:
         for i, row in enumerate(csv.DictReader(source), start=2):
             name = row["comparison"]
@@ -67,7 +147,7 @@ def check_trials():
                 raise ValueError(f"Invalid trial or duplicate seed on row {i}")
             seeds.add(seed)
             scores = []
-            for side in ("baseline", "candidate"):
+            for index, side in enumerate(("baseline", "candidate")):
                 error = float(row[f"{side}_final_error_cm"])
                 contact = int(row[f"{side}_contact_sample"])
                 if not math.isfinite(error) or error < 0 or contact not in (0, 1):
@@ -77,6 +157,8 @@ def check_trials():
                     raise ValueError(f"Incorrect {side} score on row {i}")
                 hits += error < 5
                 contacts += contact
+                if name == "Reference calibration":
+                    calibration_contacts[index] += contact
                 scores.append(clean)
             pairs[name].append(scores)
 
@@ -91,6 +173,7 @@ def check_trials():
         raise ValueError("Placement table differs from the trial data\n" + "\n".join(expected))
 
     calibration = pairs["Reference calibration"]
+    check_workflow(calibration, calibration_contacts)
     for layout in ("research-workflow.svg", "research-workflow-mobile.svg"):
         diagram = ET.parse(ROOT / "assets" / layout)
         for group, label, scores in zip(("raw-trials", "calibrated-trials"),
@@ -199,7 +282,6 @@ def check_studies():
 
 if __name__ == "__main__":
     check_links()
-    check_diagrams()
     check_trials()
     check_orbit_tests()
     check_studies()

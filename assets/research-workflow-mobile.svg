@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="552" height="938" viewBox="0 0 552 938" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
   <title id="title">Grokagora research workflow — reference calibration</title>
-  <desc id="description">A scout and researcher define a test. In four matched MuJoCo scenes, the raw sensor reading led to divider contact on trials one and four. All four calibrated placements were clean. A reviewer checks the evidence before the marketer drafts a brief for a human publication decision.</desc>
+  <desc id="description">People chose the source. Scout and Researcher frame a calibration test. In four matched MuJoCo scenes, the raw sensor reading led to divider contact on trials one and four. All four calibrated placements were clean. A reviewer checks the evidence before the writer drafts a brief for a human publication decision.</desc>
 
   <rect width="552" height="938" fill="#f7faf9"/>
   <g fill="#fff" stroke="#9eb4b1" stroke-width="1.6">
@@ -15,10 +15,10 @@
     <text x="38" y="67">Scout</text>
     <text x="320" y="67">Researcher</text>
     <text x="38" y="723">Reviewer</text>
-    <text x="320" y="723">Marketer</text>
+    <text x="320" y="723">Writer</text>
   </g>
   <g fill="#3c5455" font-size="23">
-    <text x="38" y="103">Find leads on X</text>
+    <text x="38" y="103">Read the paper</text>
     <text x="320" y="103">Define the test</text>
     <text x="38" y="759">Verify the trials</text>
     <text x="320" y="759">Draft the brief</text>
