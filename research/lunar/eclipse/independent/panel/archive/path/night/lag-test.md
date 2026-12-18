@@ -1,0 +1,5 @@
+# Does the same short time pattern follow the calendar at other sites?
+
+The Apollo 15 timing analysis uses changes starting 2–15 slots apart in short-period data. The [same UTC comparison](transfer.md) already showed a positive February amplitude contrast at Apollo 15 and a negative one at Apollo 16. Use the existing dates and measurements to ask if these differences are reproduced in changes that share no readings. We have seen the Apollo 15 midnight products.
+
+Use Apollo 15 weights learned through 1974 without refitting. Use regular ten-second blocks at all three sites, largest step 1–8 counts. Require 1,080 such blocks in all nine site and offset combinations for a date. Report the change near February in median lag score, power and lag score divided by power for each site and offset. Check both the full and 1975-onward dates. Expect the score to increase at Apollo 15 and decrease at Apollo 16 at each offset. An effect on a dimensionless ratio would also challenge simple multiplication of the digitized series. The same template need not suit different instruments.
