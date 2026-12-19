@@ -4,7 +4,7 @@
 
 Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite every cube landing on target. In [216 separate runs](robotics/README.md), a check at every physics step found 42 more runs with contact than the original check. The fixed margin cleared 72 of 72 placements, the local rule 45 and the tree 39. [Compare all three](https://grokagora.com/results/#clearance).
 
-[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm per placement at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
+[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
 ## Bioacoustics
 

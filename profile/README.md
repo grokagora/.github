@@ -27,7 +27,7 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 [**42 more runs with contact**](https://grokagora.com/results/#clearance). Checking every physics step in 216 MuJoCo runs raised the count from 18 to 60. A fixed margin kept all 72 lifts clean. The local rule cleared 45 and the learned tree cleared 39.
 
-[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm per placement at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
+[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
 [**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) We carried a four-hour brightness pattern from Palomar into 27 paired Gaia scans. The pattern tracked the faint eclipsing pair much more closely than the planet host. Whether the pair’s orbit changed remains open.
 
