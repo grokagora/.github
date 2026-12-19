@@ -2,7 +2,7 @@
 
 We tested four ways to carry a 5 cm cube over a divider in MuJoCo. All 32 runs landed the cube within 5 cm of the target. We detected divider contact in 5 runs. Checking the final position alone would have missed every difference in the placement scores.
 
-In a [separate MuJoCo follow-up](robotics/README.md), we tested three rules on the same 72 new placements. A fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree and the local rule each gave **63/72**, with nine contacts apiece. We kept the fixed margin. [Compare the three rules](https://grokagora.com/results/#clearance).
+In a [separate 216-run test](robotics/README.md), every cube again landed on target. Our original check at 25 Hz caught 18 runs with contact. At 500 Hz we found 60. The fixed 3.25 cm margin cleared all 72 placements, the local rule cleared 45 and the learned tree cleared 39. [Compare the two sampling rates](https://grokagora.com/results/#clearance).
 
 The [right whale ranking study](bioacoustics/upcalls/README.md) compares four ways to allocate the same listening budget. The [six-receiver test](bioacoustics/clock/limits/README.md) and [bird and whale comparisons](bioacoustics/clock/receivers/README.md) measure how often an archive search answers incorrectly or declines.
 

@@ -1,9 +1,9 @@
-"""Recalculate the Apollo 15 forecast scores and the calibration contrast offline."""
+"""Recalculate the Apollo 15 forecast, calibration and simulated soil comparisons offline."""
 
 import csv
 from collections import defaultdict
 from datetime import datetime, timedelta
-from math import expm1, log, sqrt
+from math import cos, expm1, fsum, log, sin, sqrt, tau
 from pathlib import Path
 from statistics import mean
 
@@ -82,6 +82,47 @@ def calibration():
     print("Verified the background and coil fits for 630 steps across 75 nights.")
 
 
+def soil():
+    records = rows("soil_midnights.csv")
+    dates = [datetime.fromisoformat(r["midnight"]) for r in records]
+    assert len(set(dates)) == len(dates) == 76 and dates == sorted(dates)
+    split = sum(d.year < 1975 for d in dates)
+    assert split == 42 and dates[-1].year == 1977
+    years = [(d - dates[0]).total_seconds() / (86400 * 365.2422) for d in dates]
+
+    # Fit each projection on the early nights only. Apply it unchanged to all dates.
+    def dot(a, b):
+        return fsum(x * y for x, y in zip(a[:split], b[:split]))
+
+    def residual(values, basis):
+        for term in basis:
+            weight = dot(term, values) / dot(term, term)
+            values = [y - weight * x for x, y in zip(term, values)]
+        return values
+
+    calendar = [[1] * len(dates), years, [sin(tau * t) for t in years], [cos(tau * t) for t in years]]
+    basis = []
+    for column in calendar:
+        basis.append(residual(column, basis))
+    baseline = residual([log(float(r["power_ratio"])) for r in records], basis)
+    rmse = sqrt(mean(y * y for y in baseline[split:]))
+    assert round(rmse, 5) == 0.18916
+    for field, expected, reverse, increase, wins in (
+        ("gradient_k_m", 0.25626, 0.19211, 35.5, 9),
+        ("cooling_k", 0.21593, 0.19644, 14.2, 13),
+    ):
+        for key, target in ((field, expected), ("reverse_" + field, reverse)):
+            term = residual([float(r[key]) for r in records], basis)
+            errors = residual(baseline, [term])[split:]
+            score = sqrt(mean(y * y for y in errors))
+            assert round(score, 5) == target
+            if key == field:
+                assert round(100 * (score / rmse - 1), 1) == increase
+                assert sum(abs(a) < abs(b) for a, b in zip(errors, baseline[split:])) == wins
+    print("Verified the calendar and four soil fits on 42 early and 34 later midnights.")
+
+
 if __name__ == "__main__":
     forecast()
     calibration()
+    soil()

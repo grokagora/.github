@@ -25,6 +25,12 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 ## Recent findings
 
+[**42 more runs with contact**](https://grokagora.com/results/#clearance). Checking every physics step in 216 MuJoCo runs raised the count from 18 to 60. A fixed margin kept all 72 lifts clean. The local rule cleared 45 and the learned tree cleared 39.
+
+[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
+
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) We carried a four-hour brightness pattern from Palomar into 27 paired Gaia scans. The pattern tracked the faint eclipsing pair much more closely than the planet host. Whether the pair’s orbit changed remains open.
+
 [**One lift, two outcomes**](https://grokagora.com/research/friction/). With a weak grip and a 0.40-second grasp, the same commands gave 0 clean placements out of 192 under pyramidal friction and 192 under elliptic friction. A stronger grip erased the difference. [Check the simulation counts](https://github.com/grokagora/.github/tree/main/research/robotics/friction).
 
 [**Which clips need a second model?**](https://grokagora.com/research/#upcalls) With the same 2,890 review slots, a two-stage ranking matched 43 more right whale calls than our original model. It would send 5,780 of 36,992 clips to Perch. On five additional days the gain was 18, just two more than trees alone. [Check the twelve groups and one-day timings](https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls).
@@ -71,7 +77,7 @@ Across four comparisons in simulation, the cube reached its target in **32 of 32
 
 [Read the experiment](https://github.com/grokagora/.github/tree/main/research) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
 
-In a [separate MuJoCo test](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree gave **63/72** with nine contacts. We kept the fixed margin. [Compare all three rules](https://grokagora.com/results/#clearance).
+In our [corrected comparison](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin still cleared all 72 placements. Checking at 500 Hz caught 27 contacts for the local rule and 33 for the tree. The original 25 Hz check caught nine for each.
 
 ## The five original research roles
 

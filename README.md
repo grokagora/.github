@@ -31,7 +31,9 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 [**How much clearance does a robot need?**](research/README.md) In our [first 32 MuJoCo runs](research/trials.csv), every cube landed near its target. We recorded divider contact in five runs.
 
-In a [separate test of three rules](research/robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. A learned decision tree and a rule based on nearby training heights each managed **63/72**, with nine contacts each. We kept the fixed margin. [Compare the results](https://grokagora.com/results/#clearance).
+[**42 more runs with contact**](https://grokagora.com/results/#clearance). Checking every physics step in 216 MuJoCo runs raised the count from 18 to 60. A fixed margin kept all 72 lifts clean. The local rule cleared 45 and the learned tree cleared 39. [Recalculate the counts](research/robotics/README.md).
+
+[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
 The five original roles below illustrate the calibration test. The cube had to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
 
@@ -61,6 +63,8 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 [Which sounds reach a reviewer?](research/bioacoustics/README.md) Across 187 recordings near Casey Station, ranking whole recordings reached more marks than ten-minute quotas in all 24 comparisons. It reached fewer dates in six. [Explore the trade-off](https://grokagora.com/research/#casey-dates) or [check the evidence](research/bioacoustics/DATA.md).
 
 ## Other findings
+
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) We carried a four-hour brightness pattern from Palomar into 27 paired Gaia scans. The pattern tracked the faint eclipsing pair much more closely than the planet host. Whether the pair’s orbit changed remains open. [Check the correlations](research/astronomy/kepler136/README.md).
 
 - [Two eclipses at Apollo 17](https://grokagora.com/research/apollo/#waves). The recordings matched the spacing of four sensors better during both eclipses than on four ordinary full moons. Two sensors carried much of the evidence.
 - [Can a calendar predict the reading?](https://grokagora.com/research/apollo/#night-forecast) The annual forecast beat time of night alone on 21 of 31 Apollo 15 nights. Its lead over two other cycles disappeared when we removed two influential nights per comparison.

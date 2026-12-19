@@ -18,7 +18,9 @@ Suppose a robot needs to lift an object over a divider. An engineer might descri
 
 In our [recorded simulations](README.md), a gripper could hit the divider and still place the cube on target. The [trial records](trials.csv) show why the choice of measurement matters. These trials compared fixed methods. The question of whether an AI can discover a more efficient one remains open.
 
-In a [second simulation](robotics/README.md), we specified a fixed margin, a local rule and a decision tree. The tree learned from examples. On the same 72 new placements, the fixed margin cleared the divider every time. Each alternative made contact nine times. Slightly shorter paths on the 61 placements that all three cleared did not compensate for those failures.
+In a [second simulation](robotics/README.md), people specified a fixed margin, a local rule and the search space for a decision tree. The search chose the splits and margins. Each adaptive rule appeared to clear 63 of 72 new placements at 25 Hz. Checking all 20 physics steps per command cut those counts to 45 for the local rule and 39 for the tree. The fixed margin still cleared all 72. Changing the measurement exposed failures that the original score missed.
+
+A [different waypoint](robotics/README.md#starting-forward-during-the-lift) shortened the gripper’s path by 7.55–7.67 cm on average at equal command limits and duration. People defined the possible waypoints and the score. The search selected how far to advance. Both motions cleared the same 192 simulated cases, but just 12 of 54 settings passed a broader test. Distance is one cost. We have no evidence of lower energy use or a faster search, and no physical trial.
 
 ## What counts as a saving?
 
