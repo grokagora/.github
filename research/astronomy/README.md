@@ -1,6 +1,6 @@
 # Can we recover the motion of 2010 WD81 in archival images?
 
-Also in astronomy · [TESS measured drops at all 60 eclipse times predicted for TIC 233159149](variables/README.md).
+Also in astronomy · [Which star varies beside Kepler-136?](kepler136/README.md) · [TESS measured drops at all 60 eclipse times predicted for TIC 233159149](variables/README.md).
 
 On 3 December 2014, Pan-STARRS1 photographed the same patch of sky four times in 50 minutes. We measured **1.77 arcseconds of motion** between the first and last exposures. The [Minor Planet Center circular](https://minorplanetcenter.net/mpec/K26/K26XG2.html) gives 1.69 arcseconds for the same interval. In the three exposures listed there, the brightest local peaks fall within 0.26 arcsecond of the published positions.
 

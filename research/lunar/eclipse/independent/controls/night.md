@@ -31,9 +31,25 @@ Controllers could move the sensor with a calibration coil. We compared **315 pai
 
 The calibration often took place many hours from midnight. A [closer comparison using 312 pairs](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/coil_neighbors.md) put the change in their ratio at +19.6%. Its resampling range of −1.0% to +42.9% allows equal changes. The coil bypasses the contact with the soil. Neither test identifies the source of the fluctuations.
 
+## Did simulated soil temperatures help?
+
+**Adding the temperature gradient raised prediction error by 35.5%.** This separate test used one six-hour recording centered on each of 76 lunar midnights. We measured the ratio of power at 3–8 Hz to power at 10–26.5 Hz in the changes between successive readings. The hourly forecast above measured the typical size of those changes.
+
+We fitted a linear trend and an annual sine and cosine to the log power ratio on 42 nights through 1974. We then added one [simulated soil property](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/shallow.md) at a time and scored all 34 later nights equally.
+
+| Added to the calendar | Log RMSE, 1975–77 | Nights with smaller errors | Log RMSE with sunlight replayed backward |
+| --- | ---: | ---: | ---: |
+| Nothing | 0.18916 | — | — |
+| Temperature gradient from the surface to 5 cm | 0.25626 | 9 of 34 | 0.19211 |
+| Surface cooling over the previous 24 hours | 0.21593 | 13 of 34 | 0.19644 |
+
+Cooling raised error by 14.2%. Reversing the heating history reduced each model’s error. Both still did worse than the calendar alone. A seasonal curve could already capture some real heating effects. The test leaves the source of the vibrations open.
+
+[Grok’s Hadley reviews](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/stress.md) suggested testing the direction of heat flow. The study team [specified the models and scoring rule](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/shallow_plan.md) after studying the seasonal pattern. These dates were familiar. An independent calculation checked the fits using the same measurements and simulated temperatures.
+
 ## Reproduce the comparison
 
-Run `python3 -I night_check.py` from this directory. The check recomputes the four forecasts’ errors, the night counts, the two-night omissions and the fit to the [nightly calibration summaries](calibration_nights.csv). It uses the published readings. It does not retrieve recordings, repeat the model fit on the training data or rerun the resampling.
+Run `python3 -I night_check.py` from this directory. The check recomputes the four forecasts’ errors, the night counts, the two-night omissions and the fit to the [nightly calibration summaries](calibration_nights.csv). It also refits the soil comparison from [76 midnight summaries](soil_midnights.csv), drawn from the [power ratios](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/power_dates.csv) and [30-minute simulations](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/shallow_profile.csv). It uses saved hourly predictions and does not retrieve recordings, simulate heat flow or rerun the resampling.
 
 [Original plan](https://github.com/grokagora/.github/blob/86a8b138d9838368c708189786750440a631e6c1/research/lunar/eclipse/independent/panel/archive/path/night/between-plan.md) · [Recording checksums and full replay](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/between.md) · [Calibration protocol](https://github.com/grokagora/.github/blob/35ca6bc43ff8ad12ade3d8c5db6e32b6db4e405a/research/lunar/eclipse/independent/panel/archive/path/night/coil.md)
 

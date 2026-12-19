@@ -2,7 +2,9 @@
 
 **Pilot results and follow-up · 18 December 2026**
 
-Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite every cube landing on target. In a [separate follow-up](robotics/README.md), a fixed 3.25 cm margin gave **72/72 clean placements**. The learned decision tree had nine contacts and **63/72 clean placements**. [Compare all three rules](https://grokagora.com/results/#clearance).
+Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite every cube landing on target. In [216 separate runs](robotics/README.md), a check at every physics step found 42 more runs with contact than the original check. The fixed margin cleared 72 of 72 placements, the local rule 45 and the tree 39. [Compare all three](https://grokagora.com/results/#clearance).
+
+[**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm per placement at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
 ## Bioacoustics
 
@@ -30,7 +32,7 @@ Our [first 32 MuJoCo runs](README.md) recorded five divider contacts despite eve
 
 **[Wave timing during two Apollo 17 eclipses](lunar/eclipse/independent/controls/waves.md).** Delays matched the sensor spacing better on the eclipse dates than on the days before and after. Cooling equipment remains a possible source.
 
-**[Forecasting the Apollo 15 readings](lunar/eclipse/independent/controls/night.md).** A yearly pattern reduced error by 8.9% over time of night alone across 175 hours. Two other calendars came close.
+**[Forecasting the Apollo 15 readings](lunar/eclipse/independent/controls/night.md).** A yearly pattern reduced error by 8.9% over time of night alone across 175 hours. Two other calendars came close. In a separate [test on 34 later nights](lunar/eclipse/independent/controls/night.md#did-simulated-soil-temperatures-help), adding a simulated soil temperature gradient made a calendar forecast worse.
 
 **[Apollo 15’s power cycle](lunar/eclipse/independent/controls/README.md#the-eight-minute-cycle).** An eight-minute oscillation in the power monitor weakened sharply after 69 lunar midnights. The same temperature channel tracked it on six additional recordings. In a separate [test of core recovery](lunar/eclipse/independent/controls/README.md#a-stronger-comparison-for-the-core-recovery), none of 28 variants supported Grok’s prediction of a falling pitch.
 
@@ -71,6 +73,8 @@ Our proposed [301-stage finish](mathematics/lines/README.md) for the no-three-in
 We derived a [divisor test](mathematics/divisors/README.md) for an infinite family of unit fraction identities. It gives counterexamples to a condition printed in a 2014 paper. We also [proved the eight-prime optimum](mathematics/extension/README.md) for a polynomial sieve. The Erdős–Straus conjecture remains open.
 
 ## Astronomy
+
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) We carried a four-hour brightness pattern from Palomar into 27 paired Gaia scans. The pattern tracked the faint eclipsing pair much more closely than the planet host. Whether the pair’s orbit changed remains open. [Reproduce the two correlations and the fitted period difference](astronomy/kepler136/README.md).
 
 **[Eclipse predictions](astronomy/variables/README.md).** Using Palomar observations of TIC 233159149, we predicted when TESS would see its brightness drop. The archive showed dips at all 33 usable primary eclipses and all 27 secondary eclipses. Both surveys place the second eclipse about 24 minutes before midcycle.
 
