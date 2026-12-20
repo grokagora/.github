@@ -87,6 +87,20 @@ def moments(points, frequency):
     return fsum(v * v for v in x), fsum(v * v for v in y), fsum(a * b for a, b in zip(x, y))
 
 
+def delay():
+    expected = {"no_delay": 0.000, "circular": 0.904, "omit_2019": 0.915, "two_rates": 0.960}
+    rows = read(HERE / "delay.csv")
+    require([row["model"] for row in rows] == list(expected), "Check the delay comparisons")
+    for row in rows:
+        model = row["model"]
+        require((int(row["early_n"]), int(row["late_n"])) == (205, 205), model)
+        early, late = float(row["early_cpd"]), float(row["late_cpd"])
+        require(5.846 <= early <= 5.850 and 5.846 <= late <= 5.850, model)
+        change = 86400 / late - 86400 / early
+        require(round(change, 3) == expected[model], f"Check the simulated change for {model}")
+        print(f"{model}: {change:+.3f} s per simulated cycle")
+
+
 def timing():
     expected = {
         ("TESS_2022", "2024"): (4, 68468, 55.24, 9.56, 0, 4),
@@ -126,6 +140,7 @@ def main():
     args = parser.parse_args()
     frequency = periods()
     timing()
+    delay()
     points = pair(*args.gaia) if args.gaia else None
     rows = read(HERE / "gaia.csv")
     require([r["source"] for r in rows] == list(SOURCES), "Check the two Gaia sources")

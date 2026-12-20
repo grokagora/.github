@@ -74,7 +74,7 @@ We derived a [divisor test](mathematics/divisors/README.md) for an infinite fami
 
 ## Astronomy
 
-[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) On 27 paired Gaia visits, a four-hour brightness pattern tracked the faint eclipsing pair more closely than the planet host. [Eight TESS sectors](https://grokagora.com/research/#tess-timing) each favored the Palomar prediction from the same years. A shift in phase could explain the timing without a change in the orbit. [Check the timing errors](astronomy/kepler136/README.md).
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) On 27 paired Gaia visits, a four-hour brightness pattern tracked the faint eclipsing pair more closely than the planet host. [Eight TESS sectors](https://grokagora.com/research/#tess-timing) each favored the Palomar prediction from the same years. A [steady clock with varying light travel time](https://grokagora.com/research/#steady-clock) reproduced most of the apparent shift in simulation. The physical cause remains open. [Check the timing errors](astronomy/kepler136/README.md).
 
 **[Eclipse predictions](astronomy/variables/README.md).** Using Palomar observations of TIC 233159149, we predicted when TESS would see its brightness drop. The archive showed dips at all 33 usable primary eclipses and all 27 secondary eclipses. Both surveys place the second eclipse about 24 minutes before midcycle.
 
