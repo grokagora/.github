@@ -72,6 +72,30 @@ We checked 442 detector headers from the [Tomo-e Gozen archive at Kiso Observato
 
 We fitted the later ZTF wave with a separate offset for each night. After we saw how sensitive the fit was to individual nights, we subtracted the median response of 22 nearby comparison stars from each image. The fitted amplitude changed from −998 to +401 parts per million of the host’s light. When we tested each comparison star against the others, 10 of 22 gave a signed amplitude at least as large. They share the same images, so this count is a diagnostic. The Kiso data cannot reliably time these eclipses.
 
+## Can a steady clock explain the shift?
+
+A source can keep a steady rhythm while the interval between peaks changes here on Earth. When the source moves away, each peak has a little farther to travel. We tested this [light travel time effect](https://doi.org/10.1093/mnras/stac2533) on the faint pair beside Kepler-136.
+
+We fitted a constant brightness cycle with a sinusoidal delay to 18 Kepler quarters, five annual Gaia estimates and eight TESS sectors. We used the space telescopes to fit the delay. We already knew the ground result when we chose the test, so this is a retrospective comparison.
+
+We sampled each noise-free simulation at the times of the same 205 pairs of Palomar images. We used the same 2,001 trial frequencies, annual offsets and adjustment for image sharpness as for the observed light. The table shows how much longer one fitted brightness cycle appeared in 2021–25 than in 2018–20.
+
+| Input | Difference per cycle |
+| --- | ---: |
+| Measured ZTF red light | +0.940 s |
+| Constant clock, delay removed | 0.000 s |
+| Constant clock with a varying delay | +0.904 s |
+| Delay fitted without the two 2019 TESS sectors | +0.915 s |
+| Two rates fitted to Gaia and later TESS | +0.960 s |
+
+The two-rate alternative fits separate trends to Gaia and the six later TESS sectors. It shares the assumed cycle count between observing runs and leaves out the earlier Kepler years. Both explanations land inside the matched ZTF resampling range of +0.632 to +1.278 seconds. A change in the [shape of the brightness wave](https://arxiv.org/abs/1305.4639) could also shift the measured phase. **These results establish neither an additional companion nor a change in the orbit.**
+
+The delay model had a harder time predicting later measurements. When we fitted it using only Kepler and Gaia through 2019, the mean absolute timing error was **31.5 minutes** across six TESS sectors in 2022 and 2024. Fits within one weighted squared-error unit of the minimum gave errors from 3.6 to 52.9 minutes. This spread measures sensitivity to the fit. It is not a confidence interval.
+
+A second implementation reproduced the +0.904 s result without access to ZTF brightness measurements. It reused the same space observations, timestamps and image sharpness. This checks the calculation. An independent astronomical test still requires new observations. The team chose an established timing model. We have no evidence here of an AI efficiency gain.
+
+The [simulation table](delay.csv) records the fitted rates in cycles per day. The checker converts both rates to seconds per cycle and subtracts the earlier duration from the later one. It verifies the aggregate arithmetic without fitting the underlying images or reconstructing the delay.
+
 ## What would resolve it?
 
 A dense ZTF sequence from 15 November 2018 covered 3.29 hours. Changing the background model moved its fitted minimum by 16.36 minutes. In the 949 ZTF exposures we found from 2021–25 across all bands, no six-hour window contained more than four. A useful test would isolate the faint pair for several hours on multiple nights in both intervals, measuring both eclipse shapes and their central times.
