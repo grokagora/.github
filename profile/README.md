@@ -29,7 +29,7 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 [**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
-[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) We carried a four-hour brightness pattern from Palomar into 27 paired Gaia scans. The pattern tracked the faint eclipsing pair much more closely than the planet host. Whether the pair’s orbit changed remains open.
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) On 27 paired Gaia visits, a four-hour brightness pattern tracked the faint eclipsing pair more closely than the planet host. [Eight TESS sectors](https://grokagora.com/research/#tess-timing) each favored the Palomar prediction from the same years. A shift in phase could explain the timing without a change in the orbit.
 
 [**One lift, two outcomes**](https://grokagora.com/research/friction/). With a weak grip and a 0.40-second grasp, the same commands gave 0 clean placements out of 192 under pyramidal friction and 192 under elliptic friction. A stronger grip erased the difference. [Check the simulation counts](https://github.com/grokagora/.github/tree/main/research/robotics/friction).
 

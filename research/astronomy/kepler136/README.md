@@ -34,6 +34,44 @@ The first two rows use 3,000 residual sign flips grouped by date. At three contr
 
 A binary can eclipse twice per orbit. In an exploratory check we assigned each measurement to the nearer of two alternating predicted dips and refitted the groups separately. The assignments came from a fit to all the images in each interval and stayed fixed during 999 resamplings. The two groups cannot tell us which eclipse was which. After removing the dominant frequency band, the weaker features recovered an injected +0.93-second change to within 0.30 seconds in only 299 of 1,000 trials. Changing eclipse shape or imperfect separation of the two sources could shift a brightness minimum.
 
+## What did TESS see?
+
+The stars are about a third of a TESS pixel apart. As the faint pair brightens, the center of the combined light should move toward it. We measured the light along that direction in [NASA TESS](https://archive.stsci.edu/missions-and-data/tess) images. We weighted each pixel by its signed distance from the center of the median image. Simply scaling that whole image up or down gives zero. Nearby sources, scattered light and camera motion can still affect the measurement.
+
+We first set the phase using two 2022 sectors and compared the two ZTF frequencies on four 2024 sectors. Mean cosine agreement was **0.969** for the later rate and **0.155** for the earlier one. The table gives the same comparison in minutes, followed by a second test we added after seeing that result. In the second test, both the rate and phase came from ZTF alone.
+
+| Phase from | TESS observations | Sectors | Mean absolute error with 2018–20 rate | With 2021–25 rate |
+| --- | --- | ---: | ---: | ---: |
+| TESS 2022 | 2024 | 4 | 55.24 min | 9.56 min |
+| ZTF | 2019 | 2 | 8.38 min | 59.33 min |
+| ZTF | 2022 and 2024 | 6 | 72.83 min | 8.78 min |
+
+**Each of the eight sectors favored the ZTF prediction from its own interval.** We measured the shortest time difference around the brightness cycle and gave each sector equal weight. The four 2024 sectors appear in two tests. We already knew the total brightness results and the direction of the variation. This retrospective comparison measures the phase of a wave. It gives no individual eclipse times.
+
+We used 2,037 half-hour samples from [TESScut](https://mast.stsci.edu/tesscut/) sectors 14 and 15 with [TESS-SPOC](https://archive.stsci.edu/hlsp/tess-spoc) pointing data, and 102,218 two-minute samples from sectors 54, 55, 74, 75, 81 and 82. The target is TIC 272375343. We excluded flagged images and times within 0.28 day of either planet’s expected transit. We fitted the wave alongside a spline, pointing terms and harmonics. The primary aperture had a radius of two pixels.
+
+At 1.5 pixels, the 2019 advantage became uncertain. Its central 95% resampling range included zero. The later prediction retained its advantage for 2022 and 2024 at all three radii we tried, from 1.5 to 2.5 pixels. With the direction turned 90°, its error rose from 8.78 to 62.13 minutes. These checks use the same observations.
+
+### Can we distinguish a change in rate from a shift in phase?
+
+We fitted five alternatives to the same 410 ZTF images. For this comparison we measured the TESS phase once per sector at a common reference frequency of 5.847768083 cycles per day. We evaluated each model at the sector’s mean time. This convention gives slightly different errors from fitting the TESS phase again at each candidate frequency.
+
+| ZTF model | Mean absolute error across eight sectors | Central 95% range |
+| --- | ---: | ---: |
+| Two rates and two phases | 8.67 min | 6.63–20.57 min |
+| One rate and two phases | 7.83 min | 6.58–20.65 min |
+| One fixed wave | 10.78 min | 8.67–22.94 min |
+| Smooth frequency drift | 7.24 min | 6.32–20.08 min |
+| Two rates with continuous phase | 8.93 min | 6.80–20.94 min |
+
+A common rate with a different phase in each interval fits about as well as two rates. We cannot identify a physical cause from these errors. The model ranges use 5,000 residual sign flips in one-day blocks within each TESS sector, holding the ground fits fixed. They exclude uncertainty in the ground models and the choice of target. The two-phase common rate uses inverse-variance weighting by interval. The continuous models use unweighted residuals.
+
+### Could a ground telescope time the eclipses?
+
+We checked 442 detector headers from the [Tomo-e Gozen archive at Kiso Observatory](https://tomoe.mtk.ioa.s.u-tokyo.ac.jp/data/archive/query/). Of 37 stacks covering both stars in 2023–25, four were too close to the detector edge. The other 33 supplied just **211.46 seconds of exposure over eight nights**. On 7 July 2024 the eight original stacks spanned 229 minutes but contained only 56 seconds of exposure.
+
+We fitted the later ZTF wave with a separate offset for each night. After we saw how sensitive the fit was to individual nights, we subtracted the median response of 22 nearby comparison stars from each image. The fitted amplitude changed from −998 to +401 parts per million of the host’s light. When we tested each comparison star against the others, 10 of 22 gave a signed amplitude at least as large. They share the same images, so this count is a diagnostic. The Kiso data cannot reliably time these eclipses.
+
 ## What would resolve it?
 
 A dense ZTF sequence from 15 November 2018 covered 3.29 hours. Changing the background model moved its fitted minimum by 16.36 minutes. In the 949 ZTF exposures we found from 2021–25 across all bands, no six-hour window contained more than four. A useful test would isolate the faint pair for several hours on multiple nights in both intervals, measuring both eclipse shapes and their central times.
@@ -44,13 +82,15 @@ The same issue affects interpretation of [Kepler timing variations](https://arxi
 
 Our team chose the target, date split and frequency band. Grok Bot helped find archival observations and produced a separate reduction of 923 ZTF images. Its fitted change was +0.807 seconds. All 597 observing dates overlapped the first sample. A separate calculation reproduced the matched frequencies and both Gaia correlations using the archived ZTF fluxes and ESA detector tables. These checks test the calculation and the source of the light. We did not benchmark search efficiency or measure the cost of discovery and reuse.
 
+Grok Bot also suggested the Japanese archive. The team chose the measurement direction and controls. A separate calculation using the fixed ZTF matches and the same TESS pixels reproduced all three timing comparisons to within 0.001 minute per sector. We checked the alternative errors using the saved model parameters and independently recovered the Kiso amplitudes from the image cutouts. These checks reuse the observations. We did not independently regenerate the resampling intervals.
+
 Run the [standard-library checker](check.py) from this directory with Python 3.
 
 ```sh
 python3 -I check.py
 ```
 
-[Gaia aggregates](gaia.csv) give centered sums of squares and the cross-product. The checker divides the cross-product by the geometric mean of the sums of squares. [ZTF fits](ztf.csv) give frequencies in cycles per day. The checker takes the difference of their reciprocals and converts days to seconds. The rows marked `cw`, `ccw` and `opposite` use the matched images at the three rotated positions. The tables report the resampling bounds. The checker does not refit pixels or regenerate the resampling trials.
+[Gaia aggregates](gaia.csv) give centered sums of squares and the cross-product. The checker divides the cross-product by the geometric mean of the sums of squares. [ZTF fits](ztf.csv) give frequencies in cycles per day. The checker takes the difference of their reciprocals and converts days to seconds. The rows marked `cw`, `ccw` and `opposite` use the matched images at the three rotated positions. [TESS comparisons](tess.csv) give the sums of absolute errors in minutes, counts and preferences. [Model comparisons](models.csv) give the sums for the two observing intervals separately. The checker divides each total by the number of sectors and verifies the reported means. The tables report the resampling bounds. The checker does not refit pixels or regenerate the resampling trials.
 
 To repeat the Gaia source comparison from detector readings, save the two ESA CSV links in the first table as `binary.csv` and `host.csv`, then run
 
@@ -60,4 +100,4 @@ python3 -I check.py --gaia binary.csv host.csv
 
 The checker converts the visit times from TCB to TDB and evaluates the fixed prediction at each mean time. With *t* in days from barycentric Julian date 2459833 and *a* = 2π × 5.848158 × *t*, that prediction is 87.8889700657 cos(*a*) + 55.5401108784 sin(*a*). The time origin and extra digits specify the replay.
 
-Data from ESA Gaia and the Gaia Data Processing and Analysis Consortium, ZTF at Palomar via NASA/IPAC IRSA, and NASA Kepler via MAST.
+Data from ESA Gaia and the Gaia Data Processing and Analysis Consortium, ZTF at Palomar via NASA/IPAC IRSA, NASA Kepler and TESS via MAST ([TESScut](https://ui.adsabs.harvard.edu/abs/2019ascl.soft05007B/abstract)), and the [Tomo-e Gozen project](https://tomoe.mtk.ioa.s.u-tokyo.ac.jp/data.html) at Kiso Observatory, University of Tokyo.
