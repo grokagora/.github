@@ -4,6 +4,8 @@
 
 [Compare the results](https://grokagora.com/results/#clearance) · [Contact audit](contact-audit.csv) · [Original counts](clearance.csv) · [Check the tables](verify.py) · [Separate friction study](friction/README.md)
 
+Our [four-second follow-up](four-seconds/README.md) tests when to close the fingers and how to score a placement after the cube slips.
+
 **A check every 2 milliseconds found 42 more runs with contact.** We kept the fixed 3.25 cm margin. It cleared all 72 placements. The two adaptive rules hit the divider more often than our original measurements showed.
 
 ## Rechecking the same 216 runs

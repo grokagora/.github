@@ -29,6 +29,8 @@ For an archival check, start independently from [IRSA ZTF science images](https:
 
 [Download the matched exposure list](ztf-410.csv) for 205 image pairs. Each row gives the pair number, era, ZTF exposure identifier, barycentric midpoint in days (BJD TDB minus 2454833), seeing, limiting magnitude, a link to a 30-arcsecond red-band FITS cutout from NASA/IPAC IRSA and the SHA-256 of the file used in our analysis. The early and late exposures share a pair number. The table contains no flux measurements. Use independent image selection if you want to test the matching itself.
 
+To reproduce the matching, read `SEEING` from the science image FITS header. The IRSA search table uses a different estimate. Record the choice of seeing measure if you select a new sample.
+
 Please record any differences in file hashes, image selection or time conversion. For checks with a wider field, remove the query string after the FITS filename to obtain the original ZTF science image. The listed hashes apply only to the cutouts.
 
 Data credit goes to the Zwicky Transient Facility at Palomar via NASA/IPAC IRSA and ESA Gaia with DPAC.

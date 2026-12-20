@@ -33,6 +33,8 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 [**42 more runs with contact**](https://grokagora.com/results/#clearance). Checking every physics step in 216 MuJoCo runs raised the count from 18 to 60. A fixed margin kept all 72 lifts clean. The local rule cleared 45 and the learned tree cleared 39. [Recalculate the counts](research/robotics/README.md).
 
+[**Four seconds to place a cube**](https://grokagora.com/results/#early-grip). Closing 160 ms earlier raised clean placements from 76 to 768 out of 768 simulated cases at 1 kg. At 2 kg, two corrections tied on [controlled placements](https://grokagora.com/results/#recovery). The longer one gave the cube more room over the divider at the cost of 3.55 mm of extra wrist travel on average. [Check both comparisons](https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds).
+
 [**A shorter lift**](https://grokagora.com/results/#waypoint). Starting toward the target during the lift saved 7.55–7.67 cm on average at the same command limit. Both motions cleared all 192 cases on 96 new starts. Only 12 of 54 settings passed a later test across loads and grip conditions.
 
 The five original roles below illustrate the calibration test. The cube had to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
@@ -64,7 +66,7 @@ A [playback test](research/bioacoustics/one-bit/transfer/playback.md) picked the
 
 ## Other findings
 
-[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) On 27 paired Gaia visits, a four-hour brightness pattern tracked the faint eclipsing pair more closely than the planet host. [Eight TESS sectors](https://grokagora.com/research/#tess-timing) each favored the Palomar prediction from the same years. A shift in phase could explain the timing without a change in the orbit. [Check the timing errors](research/astronomy/kepler136/README.md).
+[**Which star varies beside Kepler-136?**](https://grokagora.com/research/#kepler136) On 27 paired Gaia visits, a four-hour brightness pattern tracked the faint eclipsing pair more closely than the planet host. [Eight TESS sectors](https://grokagora.com/research/#tess-timing) each favored the Palomar prediction from the same years. A shift in phase could explain the timing without a change in the orbit. [Check the timing errors](research/astronomy/kepler136/README.md). [Plan an independent observation](https://github.com/grokagora/.github/blob/main/research/astronomy/kepler136/observer-brief.md).
 
 - [Two eclipses at Apollo 17](https://grokagora.com/research/apollo/#waves). The recordings matched the spacing of four sensors better during both eclipses than on four ordinary full moons. Two sensors carried much of the evidence.
 - [Can a calendar predict the reading?](https://grokagora.com/research/apollo/#night-forecast) The annual forecast beat time of night alone on 21 of 31 Apollo 15 nights. Its lead over two other cycles disappeared when we removed two influential nights per comparison.

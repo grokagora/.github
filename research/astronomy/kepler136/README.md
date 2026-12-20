@@ -23,6 +23,8 @@ We fitted the two intervals separately to [Palomar ZTF images from IRSA](https:/
 
 For the matched test, we paired early and late images on separate dates by seeing, limiting magnitude, time of year and UTC time. Tolerances were 0.15 arcsecond, 0.35 magnitude, 24 days and 1.5 hours. We maximized pair count, then minimized the sum of squared differences scaled by those tolerances. The 205 pairs cover 410 dates. The fitted frequencies were 5.848158 and 5.847786 cycles per day.
 
+For an exact match, take `SEEING` from the science image FITS header. The IRSA search table reports a different estimate. Substituting that value in the fixed sample puts four of the 205 pairs beyond the 0.15 arcsecond tolerance. The header values in the [exposure list](ztf-410.csv) give a largest difference of 0.148 arcsecond.
+
 | ZTF fit | Early / late images | Later minus earlier, seconds per brightness cycle | Central 95% range, seconds |
 | --- | ---: | ---: | ---: |
 | All red images in the sample | 221 / 395 | +0.935 | +0.652 to +1.248 |
