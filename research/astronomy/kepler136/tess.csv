@@ -1,0 +1,4 @@
+phase_source,tess_years,sectors,cadences,early_abs_sum_min,late_abs_sum_min,early_closer,late_closer,ties
+TESS_2022,2024,4,68468,220.943417,38.2227111,0,4,0
+ZTF,2019,2,2037,16.7678294,118.6620302,2,0,0
+ZTF,2022+2024,6,102218,436.9976516,52.6728745,0,6,0

@@ -87,11 +87,45 @@ def moments(points, frequency):
     return fsum(v * v for v in x), fsum(v * v for v in y), fsum(a * b for a, b in zip(x, y))
 
 
+def timing():
+    expected = {
+        ("TESS_2022", "2024"): (4, 68468, 55.24, 9.56, 0, 4),
+        ("ZTF", "2019"): (2, 2037, 8.38, 59.33, 2, 0),
+        ("ZTF", "2022+2024"): (6, 102218, 72.83, 8.78, 0, 6),
+    }
+    rows = read(HERE / "tess.csv")
+    require([(r["phase_source"], r["tess_years"]) for r in rows] == list(expected), "Check TESS comparisons")
+    for row in rows:
+        key = row["phase_source"], row["tess_years"]
+        n = int(row["sectors"])
+        require(n > 0 and int(row["ties"]) == 0, f"Check sector counts for {key}")
+        early, late = (float(row[f"{rate}_abs_sum_min"]) / n for rate in ("early", "late"))
+        observed = (n, int(row["cadences"]), round(early, 2), round(late, 2),
+                    int(row["early_closer"]), int(row["late_closer"]))
+        require(observed == expected[key], f"Check TESS means and preferences for {key}")
+        print(f"TESS {key[1]} with {key[0]} phase: {early:.2f} vs {late:.2f} min")
+
+    models = {"separate": 8.67, "jump": 7.83, "constant": 10.78, "quadratic": 7.24, "continuous": 8.93}
+    rows = read(HERE / "models.csv")
+    require([r["model"] for r in rows] == list(models), "Check TESS model names")
+    for row in rows:
+        name = row["model"]
+        a, b = int(row["sectors_2019"]), int(row["sectors_2022_2024"])
+        require((a, b) == (2, 6), f"Check sector counts for {name}")
+        x, y = float(row["abs_sum_2019_min"]), float(row["abs_sum_2022_2024_min"])
+        mean = (x + y) / (a + b)
+        require(min(x, y) >= 0 and round(mean, 2) == models[name], f"Check mean for {name}")
+        lo, hi = float(row["low_min"]), float(row["high_min"])
+        require(0 <= lo < mean < hi, f"Check range for {name}")
+        print(f"{name}: {mean:.2f} min [{lo:.2f}, {hi:.2f}]")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gaia", nargs=2, type=Path, metavar=("BINARY_CSV", "HOST_CSV"))
     args = parser.parse_args()
     frequency = periods()
+    timing()
     points = pair(*args.gaia) if args.gaia else None
     rows = read(HERE / "gaia.csv")
     require([r["source"] for r in rows] == list(SOURCES), "Check the two Gaia sources")
