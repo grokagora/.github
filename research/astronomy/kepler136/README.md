@@ -74,6 +74,8 @@ We fitted the later ZTF wave with a separate offset for each night. After we saw
 
 ## Can a steady clock explain the shift?
 
+**For observers** · [Plan an independent timing test](observer-brief.md) or [get the list of 410 matched ZTF images (CSV)](ztf-410.csv). The table includes links to the original IRSA cutouts, observing conditions and file checksums.
+
 A source can keep a steady rhythm while the interval between peaks changes here on Earth. When the source moves away, each peak has a little farther to travel. We tested this [light travel time effect](https://doi.org/10.1093/mnras/stac2533) on the faint pair beside Kepler-136.
 
 We fitted a constant brightness cycle with a sinusoidal delay to 18 Kepler quarters, five annual Gaia estimates and eight TESS sectors. We used the space telescopes to fit the delay. We already knew the ground result when we chose the test, so this is a retrospective comparison.
