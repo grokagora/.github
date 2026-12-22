@@ -1,6 +1,6 @@
 # Does learning the clearance improve a lift?
 
-**MuJoCo · 16 December 2026 · Contact audit and follow-up on 18 December**
+**MuJoCo · 16 December 2026 · Contact audit on 18 December · Updated 22 December 2026**
 
 [Compare the results](https://grokagora.com/results/#clearance) · [Contact audit](contact-audit.csv) · [Original counts](clearance.csv) · [Check the tables](verify.py) · [Separate friction study](friction/README.md)
 
@@ -71,7 +71,13 @@ All four variants cleared every case. The capped forward path was shorter in all
 
 We varied cube mass, grip friction, finger force and the command limit across 54 settings. Each reused 48 new starts at two readings. Only **12 of 54 settings** kept both motions clean throughout and saved at least 0.5 cm on average at each reading. Across 5,184 pairs, both motions cleared 1,834, only forward cleared 226, only vertical cleared 29 and both failed in 3,095. Forward motion touched the divider in 2,590 runs against 2,356 for vertical. A run can miss its target without touching the divider.
 
-This stress test used pyramidal friction. The [friction comparison](friction/README.md) showed that changing the contact model could reverse a weak-grip result. We have yet to repeat the whole grid under that alternative. We kept the deployed controller unchanged.
+### Which settings passed under both friction models?
+
+The original stress test used pyramidal friction. After a [fixed-command replay](friction/README.md) showed how much a weak grip depended on the friction model, we repeated all 54 settings on 48 fresh starts. This time the controller responded to the gripper’s position throughout each lift.
+
+With a 0.24-second grasp, the same 12 settings passed under both models. Extending the grasp to 0.40 seconds raised that count to 14. Elliptic friction alone would have given 44 passes at the longer wait. [Compare the two models](https://grokagora.com/results/#grip-agreement) or [check the 41,472 simulated lifts](grip-agreement/README.md).
+
+The extra wait lengthened the cycle from 4.00 to 4.16 seconds. In the [four-second timing test](four-seconds/README.md), we started closing the fingers earlier instead. The deployed controller stayed unchanged.
 
 These simulations show a distance saving under specific conditions. People specified the motion family and the search selected parameters within it. Whether AI can invent a better method remains open. Total design and compute costs are unknown. Shorter paths do not establish lower energy use, faster completion or reliable operation on hardware.
 

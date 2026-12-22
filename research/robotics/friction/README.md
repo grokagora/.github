@@ -28,6 +28,10 @@ Earlier trials explored timing, clearance and the lift path. A pilot showed a la
 
 A second implementation of the scene and controller matched the target flags, exact contact steps and final errors rounded to 0.001 cm for all 768 primary runs. Both implementations used the same engine and Fetch robot asset. These checks add no new starts.
 
+## Does the split hold across other grips?
+
+In a [separate comparison](../grip-agreement/README.md), the controller adjusted each lift using position feedback. We tested vertical and forward lifts on 48 fresh starts. With a 0.40-second grasp, 44 of 54 settings passed under elliptic friction and 14 passed under both models. A setting had to keep both paths clean and save travel on the forward path. [Compare the two grasp times](https://grokagora.com/results/#grip-agreement).
+
 ## Reproduce the counts
 
 Run `python3 -I verify.py` here. The check uses the [published summary](https://grokagora.com/research/friction/summary.csv) copied into this directory. It counts runs with both a miss and a contact only once, checks the paired gains against the short grasp and reconstructs the table. The `source` column identifies the live controller or the model that supplied the copied commands.

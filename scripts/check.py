@@ -216,6 +216,7 @@ def check_studies():
     subprocess.run([sys.executable, "-I", ROOT / "research/robotics/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "research/robotics/friction/verify.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "research/robotics/four-seconds/check.py"], check=True)
+    subprocess.run([sys.executable, "-I", ROOT / "research/robotics/grip-agreement/check.py"], check=True)
     subprocess.run([sys.executable, "-I", ROOT / "research/bioacoustics/verify.py"], check=True)
     for study in ("astronomy", "astronomy/c023", "coastal", "lunar", "manufacturing", "mathematics",
                   "mathematics/divisors", "mathematics/advance"):
