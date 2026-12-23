@@ -1,7 +1,8 @@
-"""Recalculate the two four-second comparisons from grouped simulation counts."""
+"""Check the four-second lift studies against grouped simulation results."""
 
 import csv
 from itertools import product
+from math import isfinite
 from pathlib import Path
 from statistics import mean
 
@@ -67,6 +68,43 @@ def recovery():
     print(f'Longer correction: {extra:.2f} mm of extra mean travel')
 
 
+def contact():
+    # The centering control uses two offsets. Changed widths also include the center.
+    sizes = {('nominal', 50): 48, ('offset', 50): 4, ('width', 48): 6, ('width', 52): 6}
+    losses = {('nominal', 50): (96, 0), ('offset', 50): (8, 0),
+              ('width', 48): (12, 12, 0), ('width', 52): (12, 12, 0)}
+    slip = {48: (1.53, 0.48, 0.01), 52: (1.03, 5.06, 0.01)}
+    peaks = {'full': [], 'fixed': [], 'known': []}
+    groups = {}
+    for row in rows('contact.csv'):
+        key = row['test'], int(row['width_mm']), row['closure'], row['approximation']
+        require(key not in groups, f'Duplicate Drake group {key}')
+        reaction = float(row['max_pad_reaction_n'])
+        slip_mm = float(row['max_crossing_slip_mm'])
+        require(isfinite(reaction) and reaction > 0 and isfinite(slip_mm) and slip_mm >= 0,
+                f'Invalid measurements for {key}')
+        groups[key] = row
+    for (test, width), n in sizes.items():
+        modes = ('full', 'fixed', 'known') if test == 'width' else ('full', 'fixed')
+        for index, mode in enumerate(modes):
+            expected = losses[test, width][index]
+            keys = [(test, width, mode, solver) for solver in ('Sap', 'Lagged', 'Similar')]
+            require(all(key in groups for key in keys), f'Missing group for {test} {width} {mode}')
+            batch = [groups.pop(key) for key in keys]
+            require(all(int(r['transfers']) == n and int(r['divider_contacts']) == 0 for r in batch),
+                    f'Check transfers for {test} {width} {mode}')
+            counts = [int(r['both_pads_lost_contact']) for r in batch]
+            require(counts == [0, expected // 2, expected // 2], f'Check contact for {width} {mode}')
+            if test == 'width':
+                peaks[mode].extend(float(r['max_pad_reaction_n']) for r in batch)
+                worst = max(float(r['max_crossing_slip_mm']) for r in batch)
+                require(round(worst, 2) == slip[width][index], f'Check slip for {width} {mode}')
+            print(f'Drake {test}, {width} mm, {mode}: {sum(counts)}/{3 * n} interrupted')
+    require(not groups, 'Unexpected Drake groups')
+    require([round(max(v)) for v in peaks.values()] == [4060, 1388, 468], 'Check peak reactions')
+
+
 if __name__ == '__main__':
     timing()
     recovery()
+    contact()

@@ -43,10 +43,37 @@ A controlled placement must be clean. Final error and horizontal error at first 
 
 - The longer correction allowed **905** cases with both pads briefly unloaded before release. In **197**, neither pad had a contact record for at least one step. The longest interruption in load before release was 38 ms. Simulated pad reactions reached 1,276 N despite the motor limit.
 - At 2.5 kg in a separate stress grid, the shorter correction scored **92/96** and the longer one **90/96**. With delays and bias in the height signal, both scored **959/960**. These follow-up comparisons reused earlier conditions.
-- A separate Drake gripper test found that braking the fingers before contact reduced interruptions from 96/144 to zero. Both schedules already cleared the divider in all 144 cases. This different model did not reproduce the severe gradual slip or test the full recovery controller. See [MuJoCo on slip](https://mujoco.readthedocs.io/en/3.3.7/modeling.html#preventing-slip).
+- A separate Drake simulation tested whether a brake set for one box width still protected the grip at another width.
+
+## How much did the brake depend on box width?
+
+**Drake simulation · Report updated 23 December 2026** · [Grouped measurements](contact.csv)
+
+Slowing the fingers just before contact prevented brief interruptions on a 50 mm cube. **Changing the width by 2 mm in either direction removed that advantage.** The brake still reduced peak pad reaction.
+
+We compared full closure with a command that slowed each jaw before it reached the expected surface. We counted a transfer once if neither pad touched the box for at least one physics step after lift began at 1.20 s through release at 3.32 s. This differs from the MuJoCo load threshold above. All 420 transfers below cleared the divider.
+
+| Width and starting position | Full closure | Brake set for 50 mm | Brake recalculated for the new width |
+| --- | ---: | ---: | ---: |
+| 50 mm, centered | 96/144 | 0/144 | — |
+| 50 mm, shifted 1 mm either way | 8/12 | 0/12 | — |
+| 48 mm, three positions | 12/18 | 12/18 | 0/18 |
+| 52 mm, three positions | 12/18 | 12/18 | 0/18 |
+
+Each cell shows interrupted transfers out of the number attempted. The original 50 mm comparison paired two paths, three divider heights, two layouts, two friction values, two time steps and three contact approximations. The follow-up used one diagonal path, a 160 mm divider, a reading 5 mm low and grip friction 0.5. We changed only the dimension along the closing axis. At each new width we tested offsets of −1, 0 and +1 mm with 1 and 2 ms time steps.
+
+At each new width, full closure and the fixed brake both lost contact in all six Lagged and all six Similar cases and none of the six SAP cases. These are [three contact approximations in one engine](https://drake.mit.edu/pydrake/pydrake.multibody.plant.html#pydrake.multibody.plant.DiscreteContactApproximation). The cases are paired simulation settings.
+
+Across the 36 changed-width cases the highest pad reaction fell from 4,060 N to 1,388 N with the fixed brake. The worst downward slip during crossing fell from 1.53 to 0.48 mm on the narrower box but rose from 1.03 to 5.06 mm on the wider one. Slip measures how far the box fell relative to the wrist compared with the last 40 ms before lift.
+
+We supplied the exact width **after seeing the failures** and recalculated the jaw targets for the first 320 ms of closure. At least one pad stayed in contact at every measured step in all 36 reruns. This follow-up did not test automatic width estimation or performance on another unseen width.
+
+The four-second model moved a 2 kg box with a Cartesian wrist, 10 MPa pads and a 150 N motor limit on each jaw. Impact reactions can exceed the motor limit. The wrist had no force limit. This simulation did not test the full Fetch recovery controller or reproduce the same slow [slip seen in MuJoCo](https://mujoco.readthedocs.io/en/3.3.7/modeling.html#preventing-slip). We have no hardware validation.
 
 ## What the evidence supports
 
-The task, time budget and scoring rules were specified for these tests. The candidate changes were explicit timing and feedback rules. The record does not isolate an AI contribution to their design. Discovery cost, tuning compute, energy and cost per reuse are unknown. Repeated conditions on the same starts are paired comparisons. Neither study establishes an efficiency advantage for an AI search method, continuous grip or performance on hardware.
+The task, time budget and scoring rules were specified for these tests. The candidate changes were explicit timing and feedback rules. The record does not isolate an AI contribution to their design. Discovery cost, tuning compute, energy and cost per reuse are unknown. Repeated conditions on the same starts are paired comparisons. These tests do not establish an efficiency advantage for an AI search method, continuous grip or performance on hardware.
 
-Run `python3 -I check.py` in this folder with Python 3.11 or later. The [checker](check.py) verifies the group structure, counts and travel comparisons in the two CSV files. Each row groups 48 timing cases or 192 recovery cases. In the recovery table, a negative clearance bound indicates overlapping projections. The checker cannot replay the simulations, reconstruct individual trajectories or independently validate the auxiliary stress tests.
+Run `python3 -I check.py` in this folder with Python 3.11 or later. The [checker](check.py) verifies the group structure, counts and travel comparisons. Rows group 48 timing cases, 192 recovery cases or 4, 6 or 48 Drake transfers. In the recovery table, a negative clearance bound indicates overlapping projections.
+
+In [contact.csv](contact.csv), `full` means full closure, `fixed` uses the 50 mm setting and `known` uses the supplied width. The checker sums interrupted transfers and takes the maximum of each group’s peak reaction and slip. The grouped files cannot reconstruct individual trajectories or independently validate the simulations.
