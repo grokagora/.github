@@ -19,9 +19,9 @@ Our team selected the first four robotics studies. The lab can also search X thr
 
 Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
 
-**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** with two divider contacts. Calibration gave **4/4** with none. A future Grok Bot replay would check these original measurements.
+**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** and calibration gave **4/4**. Checking every physics step confirmed both scores.
 
-[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Read the study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements)
+[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Original study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements) · [Contact audit](https://github.com/grokagora/.github/blob/main/research/README.md#contact-audit)
 
 ## Recent findings
 
@@ -79,15 +79,15 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 A gripper learns to lift a cube over a divider. When the divider changes height, should the gripper repeat the lift or preserve the clearance it learned?
 
-Across four comparisons in simulation, the cube reached its target in **32 of 32 runs**. We detected divider contact in **5 runs**. Measuring only the final position would have hidden every one of those contacts.
+Across four comparisons in simulation, the cube reached its target in **32 of 32 runs**. We detected divider contact in **5 runs at 25 Hz** and **8 runs at 500 Hz**. The extra checks caught one more run with contact under the local rule and two more under the adaptive rule.
 
-[Read the experiment](https://github.com/grokagora/.github/tree/main/research) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
+[Check the contact counts](https://github.com/grokagora/.github/blob/main/research/README.md#contact-audit) · [Inspect all 16 paired trials](https://github.com/grokagora/.github/blob/main/research/trials.csv)
 
-In our [corrected comparison](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin still cleared all 72 placements. Checking at 500 Hz caught 27 contacts for the local rule and 33 for the tree. The original 25 Hz check caught nine for each.
+In a [separate comparison of 216 runs](https://github.com/grokagora/.github/tree/main/research/robotics), the fixed 3.25 cm margin still cleared all 72 placements. Checking at 500 Hz caught 27 contacts for the local rule and 33 for the tree. The original 25 Hz check caught nine for each.
 
 ## The five original research roles
 
-The calibration example shows the five original roles. A clean placement requires the cube to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
+The calibration example shows the five original roles. A placement counts as clean if the cube finishes less than 5 cm from its target and the simulator records no divider contact. Testing fresh placements would be a new experiment.
 
 <picture>
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/grokagora/.github/main/assets/research-workflow-mobile.webp">

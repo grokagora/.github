@@ -125,19 +125,51 @@ def check_workflow(calibration, contacts):
     print("Verified the planned team diagrams and calibration evidence links")
 
 
+def contact_steps(cell):
+    steps = []
+    for token in cell.split():
+        if not re.fullmatch(r"[1-9]\d{0,3}(-[1-9]\d{0,3})?", token):
+            raise ValueError(f"Invalid contact step {token}")
+        first, _, last = token.partition("-")
+        start, stop = int(first), int(last or first)
+        if stop > 2000 or (last and stop <= start) or (steps and start <= steps[-1]):
+            raise ValueError(f"Invalid contact range in {cell}")
+        steps.extend(range(start, stop + 1))
+    return steps
+
+
+def read_audit():
+    audit = {}
+    with (ROOT / "research/scout-contact.csv").open(newline="", encoding="utf-8") as source:
+        rows = csv.reader(source)
+        header = ["comparison", "method", "trial_1", "trial_2", "trial_3", "trial_4"]
+        if next(rows, []) != header:
+            raise ValueError("Check the Scout contact table header")
+        for name, side, *cells in rows:
+            if side not in ("baseline", "candidate") or len(cells) != 4 or (name, side) in audit:
+                raise ValueError(f"Invalid contact row for {name} {side}")
+            audit[name, side] = [contact_steps(cell) for cell in cells]
+    return audit
+
+
 def check_trials():
+    audit = read_audit()
     pairs = defaultdict(list)
     seeds = set()
-    hits = contacts = 0
+    hits = contacts = fine_contacts = 0
+    samples = steps = 0
+    missed = set()
     calibration_contacts = [0, 0]
     with (ROOT / "research/trials.csv").open(newline="", encoding="utf-8") as source:
         for i, row in enumerate(csv.DictReader(source), start=2):
             name = row["comparison"]
             seed = int(row["seed"])
-            if not name or seed in seeds or int(row["trial"]) != len(pairs[name]) + 1:
+            trial = int(row["trial"])
+            if not name or seed in seeds or trial != len(pairs[name]) + 1 or trial > 4:
                 raise ValueError(f"Invalid trial or duplicate seed on row {i}")
             seeds.add(seed)
             scores = []
+            corrected = []
             for index, side in enumerate(("baseline", "candidate")):
                 error = float(row[f"{side}_final_error_cm"])
                 contact = int(row[f"{side}_contact_sample"])
@@ -146,30 +178,47 @@ def check_trials():
                 clean = error < 5 and not contact
                 if int(row[f"{side}_clean"]) != clean:
                     raise ValueError(f"Incorrect {side} score on row {i}")
+                events = audit[name, side][trial - 1]
+                observed = sum(step % 20 == 0 for step in events)
+                if bool(observed) != contact:
+                    raise ValueError(f"Contact samples disagree for {name} {side} trial {trial}")
+                if events and not contact:
+                    missed.add((name, side, trial))
+                samples += observed
+                steps += len(events)
                 hits += error < 5
                 contacts += contact
+                fine_contacts += bool(events)
                 if name == "Reference calibration":
                     calibration_contacts[index] += contact
                 scores.append(clean)
-            pairs[name].append(scores)
+                corrected.append(error < 5 and not events)
+            pairs[name].append(scores + corrected)
+
+    if len(seeds) != 16 or len(audit) != 8 or (samples, steps) != (11, 201):
+        raise ValueError("Check the Scout trial and contact step totals")
+    if missed != {("Local clearance", "candidate", 2), ("Adaptive clearance", "candidate", 2),
+                  ("Adaptive clearance", "candidate", 3)}:
+        raise ValueError("Check which runs had contact between samples")
 
     report = (ROOT / "research/README.md").read_text(encoding="utf-8")
     expected = []
     for name, trials in pairs.items():
-        total = len(trials)
-        baseline, candidate = map(sum, zip(*trials))
-        expected.append(f"| {name} | {baseline}/{total} | {candidate}/{total} |")
-    table = re.findall(r"^\| .+? \| \d+/\d+ \| \d+/\d+ \|$", report, re.M)
-    if not expected or table != expected:
+        scores = " | ".join(f"{sum(column)}/{len(trials)}" for column in zip(*trials))
+        expected.append(f"| {name} | {scores} |")
+    table = re.findall(r"^\| .+? (?:\| \d+/\d+ ){4}\|$", report, re.M)
+    if table != expected:
         raise ValueError("Placement table differs from the trial data\n" + "\n".join(expected))
 
-    calibration = pairs["Reference calibration"]
+    calibration = [pair[:2] for pair in pairs["Reference calibration"]]
     check_workflow(calibration, calibration_contacts)
     runs = 2 * len(seeds)
-    profile = (ROOT / "profile/README.md").read_text(encoding="utf-8")
-    if f"**{hits} of {runs} runs**" not in profile or f"**{contacts} runs**" not in profile:
-        raise ValueError("Update the profile totals to match the measurements")
-    print(f"Checked {runs} runs, {hits} on target, {contacts} with contact")
+    totals = f"**{contacts} runs at 25 Hz** and **{fine_contacts} runs at 500 Hz**"
+    for name in ("README.md", "profile/README.md", "research/README.md"):
+        page = (ROOT / name).read_text(encoding="utf-8")
+        if f"**{hits} of {runs} runs**" not in page or totals not in page:
+            raise ValueError(f"Update the Scout totals in {name}")
+    print(f"Checked {runs} runs, {hits} on target, {contacts} with contact at 25 Hz and {fine_contacts} at 500 Hz")
 
 
 def check_orbit_tests():
