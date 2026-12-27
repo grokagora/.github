@@ -21,15 +21,15 @@ Our team selected the first four robotics studies. The lab can also search X thr
 
 Reviewer will ask the lab to recalculate scores and flag missing data for Tester. Writer will explain the result and its limits in a private report, even when the hypothesis fails. Codex will handle exceptions. Only the owner can approve a new release.
 
-**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** with two divider contacts. Calibration gave **4/4** with none. A future Grok Bot replay would check these original measurements.
+**Can calibration correct a biased height reading?** Our researchers chose the [TwinWM paper](https://arxiv.org/abs/2612.08422) as inspiration for a separate simulation. On four matched scenes, raw readings gave **2/4 clean placements** and calibration gave **4/4**. Checking every physics step confirmed both scores.
 
-[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Read the study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements)
+[Inspect the paired trials](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv) · [Original study](https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements) · [Contact audit](https://github.com/grokagora/.github/blob/main/research/README.md#contact-audit)
 
 ## Our first field is robotics
 
 [**One lift, two outcomes**](https://grokagora.com/research/friction/). With a weak grip and a 0.40-second grasp, the same commands gave 0 clean placements out of 192 under pyramidal friction and 192 under elliptic friction. A stronger grip erased the difference. [Check the simulation counts](https://github.com/grokagora/.github/tree/main/research/robotics/friction).
 
-[**How much clearance does a robot need?**](research/README.md) In our [first 32 MuJoCo runs](research/trials.csv), every cube landed near its target. We recorded divider contact in five runs.
+[**What happened between commands?**](research/README.md#contact-audit) The cube reached its target in **32 of 32 runs** in our first four MuJoCo comparisons. We detected divider contact in **5 runs at 25 Hz** and **8 runs at 500 Hz**. The three missed contacts changed the scores for local and adaptive clearance.
 
 [**42 more runs with contact**](https://grokagora.com/results/#clearance). Checking every physics step in 216 MuJoCo runs raised the count from 18 to 60. A fixed margin kept all 72 lifts clean. The local rule cleared 45 and the learned tree cleared 39. [Recalculate the counts](research/robotics/README.md).
 
@@ -41,7 +41,7 @@ Reviewer will ask the lab to recalculate scores and flag missing data for Tester
 
 [**How much does the friction model matter?**](https://grokagora.com/results/#grip-agreement) We tested the shorter path across 54 combinations of load, grip and arm command limit. With a 0.40-second grasp, 44 passed under elliptic friction. Only 14 passed under both friction models, up from 12 with a 0.24-second grasp. [Check the 41,472 simulated lifts](research/robotics/grip-agreement/README.md).
 
-The five original roles below illustrate the calibration test. The cube had to finish less than 5 cm from its target without touching the divider. Testing fresh placements would be a new experiment.
+The five original roles below illustrate the calibration test. We counted a placement as clean if the cube finished less than 5 cm from its target and the simulator recorded no divider contact. Testing fresh placements would be a new experiment.
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/research-workflow-mobile.webp">

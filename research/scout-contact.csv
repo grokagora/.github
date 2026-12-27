@@ -1,0 +1,9 @@
+comparison,method,trial_1,trial_2,trial_3,trial_4
+Reference calibration,baseline,1028-1075,,,1056-1066 1074-1113 1117-1119 1123 1125 1128-1129 1134
+Reference calibration,candidate,,,,
+Relative lift,baseline,,,,1058-1064 1071-1111 1119-1120 1124 1129 1133
+Relative lift,candidate,,,,
+Local clearance,baseline,,,,
+Local clearance,candidate,,1087-1089,1065-1068 1072-1073 1076-1077 1080-1081,
+Adaptive clearance,baseline,,,,
+Adaptive clearance,candidate,,1088-1089,1061-1068,1080-1097

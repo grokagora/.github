@@ -1,6 +1,6 @@
 # How much clearance does a robot need?
 
-We tested four ways to carry a 5 cm cube over a divider in MuJoCo. All 32 runs landed the cube within 5 cm of the target. We detected divider contact in 5 runs. Checking the final position alone would have missed every difference in the placement scores.
+We tested four ways to carry a 5 cm cube over a divider in MuJoCo. The cube finished less than 5 cm from the target in **32 of 32 runs**. We detected divider contact in **5 runs at 25 Hz** and **8 runs at 500 Hz**. The [contact audit](#contact-audit) changed the scores for local and adaptive clearance.
 
 In a [separate 216-run test](robotics/README.md), every cube again landed on target. Our original check at 25 Hz caught 18 runs with contact. At 500 Hz we found 60. The fixed 3.25 cm margin cleared all 72 placements, the local rule cleared 45 and the learned tree cleared 39. [Compare the two sampling rates](https://grokagora.com/results/#clearance).
 
@@ -12,14 +12,28 @@ The [right whale ranking study](bioacoustics/upcalls/README.md) compares four wa
 
 In the original 32 runs, each comparison pairs a baseline with a candidate on four scenes. The two runs in a pair share the same starting position, target, divider height and layout. Each comparison uses a different set of scenes.
 
-| Comparison | Baseline | Candidate |
-| --- | --- | --- |
-| Reference calibration | 2/4 | 4/4 |
-| Relative lift | 3/4 | 4/4 |
-| Local clearance | 4/4 | 3/4 |
-| Adaptive clearance | 4/4 | 3/4 |
+A clean placement requires a final error below 5 cm and no recorded divider contact. The first two columns of scores use the original check after each command. The last two use every physics step of the same lifts.
 
-[Inspect all 16 pairs in the trial data](trials.csv)
+| Comparison | Baseline at 25 Hz | Candidate at 25 Hz | Baseline at 500 Hz | Candidate at 500 Hz |
+| --- | --- | --- | --- | --- |
+| Reference calibration | 2/4 | 4/4 | 2/4 | 4/4 |
+| Relative lift | 3/4 | 4/4 | 3/4 | 4/4 |
+| Local clearance | 4/4 | 3/4 | 4/4 | 2/4 |
+| Adaptive clearance | 4/4 | 3/4 | 4/4 | 1/4 |
+
+## Contact audit
+
+**27 December 2026.** We replayed the [16 original pairs](trials.csv) in MuJoCo 3.3.7, keeping the recorded lift height for each run. Each four-second lift used 100 commands. The simulator took 20 physics steps of 2 ms per command. The original check saw only the last step of each command.
+
+The cube touched the divider between samples in three more runs. In local clearance trial 2, the simulator registered contact on steps 1,087–1,089. The neighboring checks at steps 1,080 and 1,100 both missed it. The adaptive lifts touched the divider on steps 1,088–1,089 in trial 2 and 1,061–1,068 in trial 3. Across all four comparisons, the clean count fell from 27 to 24.
+
+We checked contact after each step and independently recorded it through a native MuJoCo callback while keeping the original command timing. Both checks used the same simulator. The replay reproduced the original contact flags, peak heights, path lengths and final errors at the published precision. These checks cover recorded commands on the original scenes. They do not measure performance on new placements or on a physical robot.
+
+The [contact table](scout-contact.csv) lists physics steps from 1 to 2,000 for each run. Columns follow the original trial order within each comparison. A blank cell means no recorded contact. Spaces separate single steps or inclusive ranges.
+
+To recover the 25 Hz contact count, count cells that include a multiple of 20. For 500 Hz, count all nonempty cells. Each cell represents one run, however many times the cube or gripper touched the divider. Of 64,000 physics steps, 201 showed contact. Eleven of those coincided with the original sample points.
+
+Run `python3 -I scripts/check.py` from the repository root to verify the ranges, compare all 32 flags with the original table and recalculate both sets of scores offline. This checks the published measurements without running the simulator.
 
 ## What changed
 
@@ -27,9 +41,9 @@ In the original 32 runs, each comparison pairs a baseline with a candidate on fo
 
 **Relative lift.** The baseline replayed a 23.978 cm lift learned at a 19.5 cm divider. The candidate preserved the 4.478 cm margin at each new height. It shortened the gripper path over the three lower dividers and raised the lift enough to avoid contact at the 22.1 cm divider.
 
-**Local clearance.** The baseline added 3.25 cm to the divider height. The candidate added 0.25 cm to the largest clearance that had failed at the two nearest training heights for the same layout. At the 17.3 cm divider, reducing the margin to 3 cm led to contact.
+**Local clearance.** The baseline added 3.25 cm to the divider height. The candidate added 0.25 cm to the largest clearance that had failed at the two nearest training heights for the same layout. The simulator recorded contact with a 3 cm margin at both the 12.1 cm and 17.3 cm dividers. Only the second appeared in the original samples.
 
-**Adaptive clearance.** Both methods started with a 3.25 cm margin. The baseline kept it fixed. The candidate reduced the margin by 0.25 cm after each clean placement and would increase it by 0.5 cm after contact or a missed target. Three clean placements brought the margin to 2.5 cm. The fourth run touched the divider.
+**Adaptive clearance.** Both methods started with a 3.25 cm margin. The baseline kept it fixed. The candidate reduced the margin by 0.25 cm after each clean placement and would increase it by 0.5 cm after contact or a missed target. The original samples showed three clean placements, so the fourth lift used a 2.5 cm margin. The audit rescored that fixed sequence. If the controller had seen the contact in trial 2, it would have used a 3.5 cm margin in trial 3 instead of 2.75 cm. We did not test that feedback sequence.
 
 ## Reading the data
 
@@ -42,8 +56,8 @@ Each row in [trials.csv](trials.csv) records a pair in trial order. The seed det
 | `carry_cm`, `lift_peak_cm` | Commanded gripper height and highest measured gripper position during the lift, both relative to the table |
 | `path_cm` | Total distance the gripper traveled during the four-second run |
 | `final_error_cm` | Final three-dimensional distance from the cube center to the target center |
-| `contact_sample` | 1 if any sample recorded contact with the divider, otherwise 0 |
-| `clean` | 1 if the final error was less than 5 cm and no sample recorded contact, otherwise 0 |
+| `contact_sample` | 1 if any 25 Hz sample recorded contact with the divider, otherwise 0 |
+| `clean` | 1 if the final error was less than 5 cm and no 25 Hz sample recorded contact, otherwise 0 |
 
 The `baseline_` and `candidate_` prefixes distinguish the two runs. Contact sampling at 25 Hz can miss brief collisions. A shorter gripper path alone says little about energy use or execution time.
 
